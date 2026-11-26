@@ -1,0 +1,35 @@
+{
+  "plantilla": "fusion",
+  "id": "2026-11-26-fusion-2048",
+  "titulo": "Same numbers merge… will it reach 2048? 🤯 #satisfying #simulation #2048 #asmr #shorts",
+  "descripcion": "Every time two balls with the same number touch, they merge into one with double the value. 2, 4, 8, 16… can it reach 2048? Pure physics simulation, no edits.\n\n#satisfying #simulation #2048 #asmr #shorts",
+  "hashtags": [
+    "#satisfying",
+    "#simulation",
+    "#2048",
+    "#asmr",
+    "#shorts"
+  ],
+  "localizaciones": {
+    "es": {
+      "titulo": "Los números iguales se fusionan… ¿llega a 2048? 🤯 #satisfying #simulacion #2048 #shorts",
+      "descripcion": "Cada vez que dos bolas con el mismo número se tocan, se funden en una con el doble. 2, 4, 8, 16… ¿llega a 2048? Simulación de física pura, sin edición.\n\n#satisfying #simulacion #2048 #asmr #shorts"
+    }
+  },
+  "props": {
+    "id": "2026-11-26-fusion-2048",
+    "gancho": "Reach 2048?",
+    "recipiente": "caja",
+    "base": 2,
+    "peldanos": 11,
+    "paleta": "neon",
+    "semilla": 67,
+    "fisica": {
+      "intervalo": 0.3,
+      "desfase": 1,
+      "ayuda": 0.8,
+      "gravedad": 2600,
+      "restitucion": 0.8
+    }
+  }
+}

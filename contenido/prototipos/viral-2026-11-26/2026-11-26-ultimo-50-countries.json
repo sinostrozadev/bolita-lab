@@ -1,0 +1,227 @@
+{
+  "plantilla": "ultimo",
+  "id": "2026-11-26-ultimo-50-countries",
+  "titulo": "50 Countries Marble Race – Last One Standing | Which Country Survives?",
+  "descripcion": "50 countries, 49 stages, 1 survivor. Every stage all remaining marbles drop through a new obstacle course and the LAST one to cross the finish line is eliminated. Real physics simulation with a fixed random seed: nobody is favored and the result is not scripted. Which country did you pick? Comment it 👇\n\nFlags: Noto Color Emoji (Google, SIL Open Font License 1.1). Physics, graphics and sound made by Bolita Lab.\n\n#marblerace #countries #lastonestanding",
+  "localizaciones": {
+    "es": {
+      "title": "50 países en carrera de bolitas: el último queda fuera | ¿Cuál sobrevive?",
+      "description": "50 países, 49 etapas, 1 sobreviviente. En cada etapa todas las bolitas que quedan bajan por una pista nueva y la ÚLTIMA en cruzar la meta queda eliminada. Simulación física real con semilla fija: nadie está favorecido y el resultado no está guionado. ¿Cuál elegiste? Coméntalo 👇\n\nBanderas: Noto Color Emoji (Google, SIL OFL 1.1). Física, gráficos y sonido: Bolita Lab.\n\n#bolitalab #carreradebolitas #paises"
+    }
+  },
+  "hashtags": [
+    "#marblerace",
+    "#countries",
+    "#lastonestanding",
+    "#bolitalab",
+    "#algodoo"
+  ],
+  "categoria": "24",
+  "props": {
+    "id": "2026-11-26-ultimo-50-countries",
+    "pregunta": "WHICH COUNTRY SURVIVES?",
+    "semilla": 1,
+    "participantes": [
+      {
+        "nombre": "CHILE",
+        "bandera": "🇨🇱"
+      },
+      {
+        "nombre": "ARGENTINA",
+        "bandera": "🇦🇷"
+      },
+      {
+        "nombre": "MEXICO",
+        "bandera": "🇲🇽"
+      },
+      {
+        "nombre": "BRAZIL",
+        "bandera": "🇧🇷"
+      },
+      {
+        "nombre": "COLOMBIA",
+        "bandera": "🇨🇴"
+      },
+      {
+        "nombre": "PERU",
+        "bandera": "🇵🇪"
+      },
+      {
+        "nombre": "VENEZUELA",
+        "bandera": "🇻🇪"
+      },
+      {
+        "nombre": "ECUADOR",
+        "bandera": "🇪🇨"
+      },
+      {
+        "nombre": "BOLIVIA",
+        "bandera": "🇧🇴"
+      },
+      {
+        "nombre": "URUGUAY",
+        "bandera": "🇺🇾"
+      },
+      {
+        "nombre": "PARAGUAY",
+        "bandera": "🇵🇾"
+      },
+      {
+        "nombre": "SPAIN",
+        "bandera": "🇪🇸"
+      },
+      {
+        "nombre": "CUBA",
+        "bandera": "🇨🇺"
+      },
+      {
+        "nombre": "DOMINICAN REP.",
+        "bandera": "🇩🇴"
+      },
+      {
+        "nombre": "PUERTO RICO",
+        "bandera": "🇵🇷"
+      },
+      {
+        "nombre": "GUATEMALA",
+        "bandera": "🇬🇹"
+      },
+      {
+        "nombre": "HONDURAS",
+        "bandera": "🇭🇳"
+      },
+      {
+        "nombre": "EL SALVADOR",
+        "bandera": "🇸🇻"
+      },
+      {
+        "nombre": "NICARAGUA",
+        "bandera": "🇳🇮"
+      },
+      {
+        "nombre": "COSTA RICA",
+        "bandera": "🇨🇷"
+      },
+      {
+        "nombre": "PANAMA",
+        "bandera": "🇵🇦"
+      },
+      {
+        "nombre": "USA",
+        "bandera": "🇺🇸"
+      },
+      {
+        "nombre": "CANADA",
+        "bandera": "🇨🇦"
+      },
+      {
+        "nombre": "PORTUGAL",
+        "bandera": "🇵🇹"
+      },
+      {
+        "nombre": "FRANCE",
+        "bandera": "🇫🇷"
+      },
+      {
+        "nombre": "ITALY",
+        "bandera": "🇮🇹"
+      },
+      {
+        "nombre": "GERMANY",
+        "bandera": "🇩🇪"
+      },
+      {
+        "nombre": "UNITED KINGDOM",
+        "bandera": "🇬🇧"
+      },
+      {
+        "nombre": "NETHERLANDS",
+        "bandera": "🇳🇱"
+      },
+      {
+        "nombre": "BELGIUM",
+        "bandera": "🇧🇪"
+      },
+      {
+        "nombre": "SWITZERLAND",
+        "bandera": "🇨🇭"
+      },
+      {
+        "nombre": "CROATIA",
+        "bandera": "🇭🇷"
+      },
+      {
+        "nombre": "GREECE",
+        "bandera": "🇬🇷"
+      },
+      {
+        "nombre": "SWEDEN",
+        "bandera": "🇸🇪"
+      },
+      {
+        "nombre": "NORWAY",
+        "bandera": "🇳🇴"
+      },
+      {
+        "nombre": "POLAND",
+        "bandera": "🇵🇱"
+      },
+      {
+        "nombre": "IRELAND",
+        "bandera": "🇮🇪"
+      },
+      {
+        "nombre": "TURKEY",
+        "bandera": "🇹🇷"
+      },
+      {
+        "nombre": "MOROCCO",
+        "bandera": "🇲🇦"
+      },
+      {
+        "nombre": "EGYPT",
+        "bandera": "🇪🇬"
+      },
+      {
+        "nombre": "NIGERIA",
+        "bandera": "🇳🇬"
+      },
+      {
+        "nombre": "SOUTH AFRICA",
+        "bandera": "🇿🇦"
+      },
+      {
+        "nombre": "JAPAN",
+        "bandera": "🇯🇵"
+      },
+      {
+        "nombre": "SOUTH KOREA",
+        "bandera": "🇰🇷"
+      },
+      {
+        "nombre": "CHINA",
+        "bandera": "🇨🇳"
+      },
+      {
+        "nombre": "INDIA",
+        "bandera": "🇮🇳"
+      },
+      {
+        "nombre": "AUSTRALIA",
+        "bandera": "🇦🇺"
+      },
+      {
+        "nombre": "NEW ZEALAND",
+        "bandera": "🇳🇿"
+      },
+      {
+        "nombre": "SAUDI ARABIA",
+        "bandera": "🇸🇦"
+      },
+      {
+        "nombre": "FINLAND",
+        "bandera": "🇫🇮"
+      }
+    ]
+  }
+}

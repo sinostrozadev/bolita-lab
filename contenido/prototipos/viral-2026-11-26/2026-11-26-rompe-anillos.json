@@ -1,0 +1,21 @@
+{
+  "plantilla": "rompe",
+  "id": "2026-11-26-rompe-anillos",
+  "titulo": "Will the ball break out? 💥 #satisfying #simulation #asmr #bouncingball #shorts",
+  "descripcion": "A ball trapped inside 6 layers. Every hit takes life off a brick. Will it break out?",
+  "hashtags": ["#satisfying", "#simulation", "#asmr", "#bouncingball", "#shorts"],
+  "localizaciones": { "es": { "titulo": "¿Logra romper todo y salir? 💥", "descripcion": "Una bola atrapada en 6 capas. Cada golpe le quita vida a un ladrillo. ¿Logra salir?" } },
+  "props": {
+    "id": "2026-11-26-rompe-anillos",
+    "texto": "Will it break out?",
+    "forma": "ladrillos",
+    "paleta": "arcoiris",
+    "capas": 6,
+    "vidas": [2, 6, 12, 32, 64, 128],
+    "danos": [1, 2, 4, 16, 16, 32],
+    "ladrillos": [4, 5, 6, 6, 7, 7],
+    "velocidades": [1200, 1550, 2000, 2600, 3300, 4100],
+    "giro": 0.35,
+    "semilla": 672
+  }
+}
