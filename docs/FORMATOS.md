@@ -39,6 +39,22 @@
 | 16 | **Adivina la canción en bucle (20 s)** | `bola` + `juego: bucle` | 1 bola, ~19–20 s, cada rebote cae en el tiempo exacto de la nota (1.ª a 0,1 s), pregunta fija "¿Qué canción toca la bolita? 🎵", sin respuesta en pantalla, último fotograma = primero (bucle); modelo: bouncyball 8,46 M | 11-23 | en prueba: 5 Shorts 18:00 (lun 11-23 Elisa `xJqtrarA79w`; mié 25 Rey de la montaña; vie 27 Oda; dom 29 Marcha turca; lun 30 Nachtmusik; ids de los 4 últimos en `salida/bandeja/*bucle*.json` al terminar `salida/pruebas/bucle-pipeline.sh`) |
 | 14 | ~~Compilación~~ | `compilar.mts` | largo 16:9 con Shorts | — | descartado (2026-11-12): los largos son nativos |
 
+## Mecánicas de outliers (2026-11-26) — reglas para todo Short nuevo
+Fuente: anatomía de 13 outliers (`/home/santiago/projects/yt/lab/viral-bolita-2026-11-26/ANATOMIA-OUTLIERS.md`, hojas en `hojas/`).
+1. **Cambio de estado visible antes de 1 s** (un número que sube/baja, algo que se rompe o muere). Nuestros Shorts mostraban el mismo cuadro de t=0 a t=10 s.
+2. **La regla se entiende sin leer** y hay **un número que cambia todo el video** (contador, vida, escalera de progreso).
+3. **Pregunta de resultado** que el video responde ("Will it break out?", "How long until it explodes?"), no "comenta/vota". ≤ 12 palabras en pantalla, en inglés.
+4. **Sin marca de agua ni tarjeta final; corte en bucle** al estado inicial.
+5. Mecánicas con evidencia: contador exponencial hasta reventar (6,4 M · 7,0 M · 5,8 M) · romper/progreso numérico (11,6 M · 3,2 M) · pincho que mata + cementerio + escape (10,3 M) · lista de canciones que se llena con puntaje (15,1 M) · "let the marbles decide" sobre un dilema (16,7 M). El tráiler-al-largo rinde poco (×4).
+
+| # | Formato | Plantilla | Qué es | Estado |
+|---|---|---|---|---|
+| 18 | **Rompe** | `rompe` (entrada propia) | bola encerrada en anillos de ladrillos con vida numerada; rompe capa a capa y escapa | privado `ReNiHFlxUOQ` (espera OK) |
+| 19 | **Dobla** | `dobla` (entrada propia) | cada rebote duplica; contador 1→978; el recipiente revienta | privado `5pPy1ees-Jw` (v2 pendiente: revienta viéndose medio lleno) |
+| 20 | **Fusión 2048** | `fusion` (entrada propia) | iguales se fusionan; escalera 2…2048 arriba | privado `gRzaiLFkrOg` (espera OK) |
+| 21 | **Largo · Last One Standing** | `ultimo` (entrada propia) | 50 países en pantalla, la última de cada etapa queda eliminada con cartel; 49 etapas, 22 min, inglés | escrito y simulado; sin render |
+Umbral del experimento: ≥ 3.000 vistas a 48 h o "se queda" ≥ 65 % → 3 piezas más en 7 días; si no, se archiva.
+
 ## Experimento "una canción, siete formatos" (11-16 → 11-22, 07:00)
 Misma canción (transcripción de Santiago, compases 1–8 ×2, 80 bpm) en: bola adivina, bola apuesta, ritmo plano, ritmo figuras, máquina 3D, carrera v2 (cama musical) y colores (cama musical). Uno por día, siempre 07:00, del **11-11 al 11-17** (máquina el 11-15). Los 07:00 que ocupaban se movieron al 11-18/19/20/21. Se compara vistas 48 h, "se queda a ver" y comentarios: la única variable es el formato.
 
