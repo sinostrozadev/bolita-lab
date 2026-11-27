@@ -1,0 +1,208 @@
+{
+ "nombre": "Noche de paz (Stille Nacht)",
+ "autor": "Franz Xaver Gruber (1818)",
+ "fuente": "Mutopia Project, \"Stille Nacht\" (hymntune) para coro SATB, dominio público; soprano",
+ "url_pieza": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1295",
+ "midi": "https://www.mutopiaproject.org/ftp/GruberFX/stille_nacht/stille_nacht.mid",
+ "pasaje": "Estrofa completa (12 compases en 6/8, contados en negras: 3 pulsos por compás)",
+ "tempo_bpm": 108,
+ "tempo_original_mutopia": "60 bpm (negra)",
+ "repeticiones": 1,
+ "transposicion_semitonos": 12,
+ "verificacion": "Notas y ritmo extraídos por script del MIDI de dominio público de Mutopia (voz superior de la pista de la melodía por instante de ataque; duración = distancia al ataque siguiente) el 2026-11-26 y contrastados a mano contra la melodía conocida (secuencia de alturas en nombres_notas).  Derechos: composición de dominio público (autor fallecido hace más de 70 años o tradicional); edición Mutopia de dominio público; síntesis propia.",
+ "nombres_notas": "F5 G5 F5 D5 F5 G5 F5 D5 C6 C6 A5 A#5 A#5 F5 G5 G5 A#5 A5 G5 F5 G5 F5 D5 G5 G5 A#5 A5 G5 F5 G5 F5 D5 C6 C6 D#6 C6 A5 A#5 D6 A#5 F5 D5 F5 D#5 C5 A#4",
+ "pulsos": 36.0,
+ "segundos": 20.0,
+ "melodiaNotas": {
+  "bpm": 108,
+  "compas": 3,
+  "tonica": 10,
+  "menor": false,
+  "notas": [
+   [
+    77,
+    0.75
+   ],
+   [
+    79,
+    0.25
+   ],
+   [
+    77,
+    0.5
+   ],
+   [
+    74,
+    1.5
+   ],
+   [
+    77,
+    0.75
+   ],
+   [
+    79,
+    0.25
+   ],
+   [
+    77,
+    0.5
+   ],
+   [
+    74,
+    1.5
+   ],
+   [
+    84,
+    1.0
+   ],
+   [
+    84,
+    0.5
+   ],
+   [
+    81,
+    1.5
+   ],
+   [
+    82,
+    1.0
+   ],
+   [
+    82,
+    0.5
+   ],
+   [
+    77,
+    1.5
+   ],
+   [
+    79,
+    1.0
+   ],
+   [
+    79,
+    0.5
+   ],
+   [
+    82,
+    0.75
+   ],
+   [
+    81,
+    0.25
+   ],
+   [
+    79,
+    0.5
+   ],
+   [
+    77,
+    0.75
+   ],
+   [
+    79,
+    0.25
+   ],
+   [
+    77,
+    0.5
+   ],
+   [
+    74,
+    1.5
+   ],
+   [
+    79,
+    1.0
+   ],
+   [
+    79,
+    0.5
+   ],
+   [
+    82,
+    0.75
+   ],
+   [
+    81,
+    0.25
+   ],
+   [
+    79,
+    0.5
+   ],
+   [
+    77,
+    0.75
+   ],
+   [
+    79,
+    0.25
+   ],
+   [
+    77,
+    0.5
+   ],
+   [
+    74,
+    1.5
+   ],
+   [
+    84,
+    1.0
+   ],
+   [
+    84,
+    0.5
+   ],
+   [
+    87,
+    0.75
+   ],
+   [
+    84,
+    0.25
+   ],
+   [
+    81,
+    0.5
+   ],
+   [
+    82,
+    1.5
+   ],
+   [
+    86,
+    1.5
+   ],
+   [
+    82,
+    0.75
+   ],
+   [
+    77,
+    0.25
+   ],
+   [
+    74,
+    0.5
+   ],
+   [
+    77,
+    0.75
+   ],
+   [
+    75,
+    0.25
+   ],
+   [
+    72,
+    0.5
+   ],
+   [
+    70,
+    3.0
+   ]
+  ]
+ }
+}

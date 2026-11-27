@@ -8,13 +8,31 @@
 > **Manda el bloque JSON del final** (lo leen `estado.mts` y el panel de Santiago); la tabla es su vista legible.
 > Meta de calidad contra la que se mide cada ranura: `docs/META-REFERENTE.md`.
 
-## Esqueleto semana lun 2026-11-30 → dom 2026-12-06 (se llena el jue 26-11 17:00)
+## 🔒 Hito del jue 2026-11-26 → semana asegurada lun 2026-11-30 → dom 2026-12-06
+
+> Ritual hecho el jue 26-11 noche (agente de producción). **Cierre de la semana 23→29 (lectura de 48 h):** gana el bucle
+> "¿Qué canción toca la bolita?" (Para Elisa `xJqtrarA79w` 1.157 vistas, 84 % visto, se queda 56,6 %; Montaña `d5aguS65OdI`
+> 1.000 vistas, se queda 54,4 %) sobre "Elige tu color" con remontada (`JOzAjFGWNew` 493 vistas, 0 comentarios, se queda 27,8 %).
+> Por eso la semana 30-11 → 06-12 es **1 Short/día 18:00, todo bucle**, con melodías nuevas de dominio público (verificadas nota a nota
+> contra el MIDI de Mutopia; fichas en `contenido/partituras/bucle-*.json`), primera nota a 0,1 s. Revisor independiente (Sonnet): 6/6
+> aprobados tras la ronda 2 (Estrellita descartada por "infantil" → reemplazada por la Marcha nupcial; Noche de paz cambió el sufijo
+> del título porque regalaba la respuesta). Veredictos en `salida/revisiones/guiones/`. Ojo "se queda a ver": `retencion-studio.mjs`
+> imprime en "stayed" el % de "Swiped away" (Studio pone el número ANTES de la etiqueta): los valores de arriba están corregidos a mano.
 
 | Ranura | Formato | Estado |
 |---|---|---|
-| lun 11-30 18:00 | Short · ¿Qué canción toca la bolita? · Nachtmusik | programado `JR6eqkaAoBI` |
-| mar 12-01 → dom 12-06 18:00 | 1 Short/día: el formato que gane la lectura de 48 h ("¿Qué canción…?" vs "Elige tu color"); temas sin marcas | idea (guiones el jue 26) |
-| sáb 12-05 19:00 | Largo · 2.º de eliminación (50 países parte 2 / por continente) — solo si el de 50 países pasa el umbral (lectura 48 h lun 23, final sáb 28) | condicional |
+| lun 11-30 18:00 | Short · ¿Qué canción toca la bolita? · Pequeña serenata nocturna | programado `JR6eqkaAoBI` (verificado API 26-11) |
+| mar 12-01 18:00 | Short · ¿Qué canción toca la bolita? (bucle 20 s) · Marcha nupcial (Mendelssohn) | revisor ✓ · render ✓ · programado `GvE6pD-WxdY` |
+| mié 12-02 18:00 | Short · ¿Qué canción toca la bolita? (bucle 20 s) · The Entertainer (Joplin) | revisor ✓ · render ✓ · programado `1vL9XGTqwso` |
+| jue 12-03 18:00 | Short · ¿Qué canción toca la bolita? (bucle 20 s) · Canción de cuna (Brahms) | revisor ✓ · render ✓ · programado `uc8gE2EvEfE` |
+| vie 12-04 18:00 | Short · ¿Qué canción toca la bolita? (bucle 20 s) · Minueto en Sol (BWV Anh. 114) | revisor ✓ · render ✓ · programado `vv0pnCu23jU` |
+| sáb 12-05 18:00 | Short · ¿Qué canción toca la bolita? (bucle 20 s) · Greensleeves (tradicional) | revisor ✓ · render ✓ · programado `UEQ4WMUfhbo` |
+| dom 12-06 18:00 | Short · ¿Qué canción toca la bolita? (bucle 20 s) · Noche de paz (Gruber), timbre campana | revisor ✓ · render ✓ · programado `QN4lOKkU-Zg` |
+| vie 12-04 12:00 · sáb 12-05 12:00 | **Reservadas** para los prototipos de mecánicas nuevas (fusión `gRzaiLFkrOg`, rompe `ReNiHFlxUOQ`, dobla `5pPy1ees-Jw`) **solo si Santiago los aprueba**; hoy privados sin fecha, fuera del plan | reserva (decisión de Santiago) |
+| sáb 12-05 19:00 | Largo · 2.º de eliminación | **no se construye** esta semana: el de 50 países `Sz2GoSvspmA` se lee el sáb 28-11 (≥ 3.000 impresiones y CTR ≥ 5 %); a 26-11 tenía 15 vistas. Si pasara, se decide en el ritual del jue 03-12 | condicional (sin construir) |
+
+Medición de la semana: bucle con % visto ≥ 90 % y "se queda" ≥ 60 %; vistas ≥ 3.000 en 2 de 7 (lectura lote mié 09-12). Si "se queda"
+sigue < 60 % en 5 de 7: el bucle no basta y el cupo de Shorts pasa a la mecánica nueva que apruebe Santiago.
 
 ## 🔒 Hito del jue 2026-11-19 17:00 → semana asegurada lun 2026-11-23 → dom 2026-11-29
 
@@ -182,16 +200,16 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
   "version": 1,
   "canal": "bolita-lab",
   "zona": "America/Santiago",
-  "actualizado": "2026-11-19T17:10:00Z",
+  "actualizado": "2026-11-27T02:00:00Z",
   "semanas": [
-    {
-      "inicio": "2026-11-16",
-      "fin": "2026-11-22",
-      "rol": "en-curso"
-    },
     {
       "inicio": "2026-11-23",
       "fin": "2026-11-29",
+      "rol": "en-curso"
+    },
+    {
+      "inicio": "2026-11-30",
+      "fin": "2026-12-06",
       "rol": "siguiente"
     }
   ],
@@ -1041,20 +1059,116 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
       "bloqueo": null
     },
     {
+      "fecha": "2026-12-01",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "bola",
+      "tema": "¿Qué canción toca la bolita? (bucle) · Marcha nupcial (Mendelssohn)",
+      "tipo": "evergreen",
+      "serie": "bucle-adivina",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/guiones/2026-12-01-bola-bucle-marcha-nupcial.json",
+      "videoId": "GvE6pD-WxdY",
+      "referente": "bouncyball (eX5dtXBbDgU, 8,46 M)",
+      "porQue": "gana la lectura de 48 h de la semana 23→29 (bucle > remontada); melodía de dominio público verificada contra MIDI de Mutopia; revisor ✓",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-02",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "bola",
+      "tema": "¿Qué canción toca la bolita? (bucle) · The Entertainer (Joplin)",
+      "tipo": "evergreen",
+      "serie": "bucle-adivina",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/guiones/2026-12-02-bola-bucle-entertainer.json",
+      "videoId": "1vL9XGTqwso",
+      "referente": "bouncyball (eX5dtXBbDgU, 8,46 M)",
+      "porQue": "gana la lectura de 48 h de la semana 23→29 (bucle > remontada); melodía de dominio público verificada contra MIDI de Mutopia; revisor ✓",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-03",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "bola",
+      "tema": "¿Qué canción toca la bolita? (bucle) · Canción de cuna (Brahms)",
+      "tipo": "evergreen",
+      "serie": "bucle-adivina",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/guiones/2026-12-03-bola-bucle-cuna-brahms.json",
+      "videoId": "uc8gE2EvEfE",
+      "referente": "bouncyball (eX5dtXBbDgU, 8,46 M)",
+      "porQue": "gana la lectura de 48 h de la semana 23→29 (bucle > remontada); melodía de dominio público verificada contra MIDI de Mutopia; revisor ✓",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-04",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "bola",
+      "tema": "¿Qué canción toca la bolita? (bucle) · Minueto en Sol (BWV Anh. 114)",
+      "tipo": "evergreen",
+      "serie": "bucle-adivina",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/guiones/2026-12-04-bola-bucle-minueto-sol.json",
+      "videoId": "vv0pnCu23jU",
+      "referente": "bouncyball (eX5dtXBbDgU, 8,46 M)",
+      "porQue": "gana la lectura de 48 h de la semana 23→29 (bucle > remontada); melodía de dominio público verificada contra MIDI de Mutopia; revisor ✓",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-05",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "bola",
+      "tema": "¿Qué canción toca la bolita? (bucle) · Greensleeves (tradicional)",
+      "tipo": "evergreen",
+      "serie": "bucle-adivina",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/guiones/2026-12-05-bola-bucle-greensleeves.json",
+      "videoId": "UEQ4WMUfhbo",
+      "referente": "bouncyball (eX5dtXBbDgU, 8,46 M)",
+      "porQue": "gana la lectura de 48 h de la semana 23→29 (bucle > remontada); melodía de dominio público verificada contra MIDI de Mutopia; revisor ✓",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-06",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "bola",
+      "tema": "¿Qué canción toca la bolita? (bucle) · Noche de paz (Gruber), timbre campana",
+      "tipo": "contingente",
+      "serie": "bucle-adivina",
+      "contingencia": "inicio de diciembre (Navidad)",
+      "estado": "programado",
+      "guion": "contenido/guiones/2026-12-06-bola-bucle-noche-de-paz.json",
+      "videoId": "QN4lOKkU-Zg",
+      "referente": "bouncyball (eX5dtXBbDgU, 8,46 M)",
+      "porQue": "gana la lectura de 48 h de la semana 23→29 (bucle > remontada); melodía de dominio público verificada contra MIDI de Mutopia; revisor ✓",
+      "bloqueo": null
+    },
+    {
       "fecha": "2026-12-05",
       "hora": "19:00",
       "formato": "largo",
       "plantilla": "eliminacion",
-      "tema": "2.º largo de eliminación (50 países parte 2 / por continente)",
+      "tema": "2.º largo de eliminación",
       "tipo": "evergreen",
       "serie": null,
       "contingencia": null,
       "estado": "idea",
       "guion": null,
       "videoId": null,
-      "referente": "bouncyball / MarbleDecide (META 2026-11-18)",
-      "porQue": "condicional al umbral del largo del 21-11",
-      "bloqueo": null
+      "referente": "AlgoRaces / Alfa Marbles",
+      "porQue": "no se construye: depende de la lectura del sáb 28-11 de Sz2GoSvspmA (15 vistas al 26-11)",
+      "bloqueo": "lectura sáb 28-11"
     }
   ]
 }

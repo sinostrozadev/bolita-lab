@@ -108,7 +108,13 @@ Misma canción (transcripción de Santiago, compases 1–8 ×2, 80 bpm) en: bola
     { "formato": 16, "id": "d5aguS65OdI", "fecha": "2026-11-25", "nota": "bucle 20 s · En la gruta del rey de la montaña (Grieg), 18:00" },
     { "formato": 16, "id": "8qARUo-q1M8", "fecha": "2026-11-27", "nota": "bucle 20 s · Oda a la alegría, 18:00" },
     { "formato": 16, "id": "8SOnngr9G-g", "fecha": "2026-11-29", "nota": "bucle 20 s · Marcha turca, 18:00" },
-    { "formato": 16, "id": "JR6eqkaAoBI", "fecha": "2026-11-30", "nota": "bucle 20 s · Pequeña serenata nocturna, 18:00" }
+    { "formato": 16, "id": "JR6eqkaAoBI", "fecha": "2026-11-30", "nota": "bucle 20 s · Pequeña serenata nocturna, 18:00" },
+    { "formato": 16, "id": "GvE6pD-WxdY", "fecha": "2026-12-01", "nota": "bucle 20 s · Marcha nupcial (Mendelssohn), 18:00" },
+    { "formato": 16, "id": "1vL9XGTqwso", "fecha": "2026-12-02", "nota": "bucle 20 s · The Entertainer (Joplin), 18:00" },
+    { "formato": 16, "id": "uc8gE2EvEfE", "fecha": "2026-12-03", "nota": "bucle 20 s · Canción de cuna (Brahms), 18:00" },
+    { "formato": 16, "id": "vv0pnCu23jU", "fecha": "2026-12-04", "nota": "bucle 20 s · Minueto en Sol (BWV Anh. 114), 18:00" },
+    { "formato": 16, "id": "UEQ4WMUfhbo", "fecha": "2026-12-05", "nota": "bucle 20 s · Greensleeves, 18:00" },
+    { "formato": 16, "id": "QN4lOKkU-Zg", "fecha": "2026-12-06", "nota": "bucle 20 s · Noche de paz (Gruber), campana, 18:00" }
   ]
 }
 ```

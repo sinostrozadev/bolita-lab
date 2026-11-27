@@ -1,0 +1,133 @@
+{
+ "nombre": "Canción de cuna (Wiegenlied, op. 49 n.º 4)",
+ "autor": "Johannes Brahms (1868)",
+ "fuente": "Mutopia Project, \"Canción de Cuna\" (Brahms) para flauta dulce y guitarra, dominio público; flauta (melodía)",
+ "url_pieza": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=481",
+ "midi": "https://www.mutopiaproject.org/ftp/BrahmsJ/LullabyBrahms-C/LullabyBrahms-C.mid",
+ "pasaje": "Estrofa completa (anacrusa + 8 compases en 3/4): E E G · E E G · E G C B A A G · D E F D · D E F · D F B A G B C",
+ "tempo_bpm": 72,
+ "tempo_original_mutopia": "80 bpm (negra)",
+ "repeticiones": 1,
+ "transposicion_semitonos": 12,
+ "verificacion": "Notas y ritmo extraídos por script del MIDI de dominio público de Mutopia (voz superior de la pista de la melodía por instante de ataque; duración = distancia al ataque siguiente) el 2026-11-26 y contrastados a mano contra la melodía conocida (secuencia de alturas en nombres_notas).  Derechos: composición de dominio público (autor fallecido hace más de 70 años o tradicional); edición Mutopia de dominio público; síntesis propia.",
+ "nombres_notas": "E5 E5 G5 E5 E5 G5 E5 G5 C6 B5 A5 A5 G5 D5 E5 F5 D5 D5 E5 F5 D5 F5 B5 A5 G5 B5 C6",
+ "pulsos": 24.0,
+ "segundos": 20.0,
+ "melodiaNotas": {
+  "bpm": 72,
+  "compas": 3,
+  "anacrusa": 1,
+  "tonica": 0,
+  "menor": false,
+  "notas": [
+   [
+    76,
+    0.5
+   ],
+   [
+    76,
+    0.5
+   ],
+   [
+    79,
+    1.5
+   ],
+   [
+    76,
+    0.5
+   ],
+   [
+    76,
+    1.0
+   ],
+   [
+    79,
+    2.0
+   ],
+   [
+    76,
+    0.5
+   ],
+   [
+    79,
+    0.5
+   ],
+   [
+    84,
+    1.0
+   ],
+   [
+    83,
+    1.5
+   ],
+   [
+    81,
+    0.5
+   ],
+   [
+    81,
+    1.0
+   ],
+   [
+    79,
+    1.0
+   ],
+   [
+    74,
+    0.5
+   ],
+   [
+    76,
+    0.5
+   ],
+   [
+    77,
+    1.0
+   ],
+   [
+    74,
+    1.0
+   ],
+   [
+    74,
+    0.5
+   ],
+   [
+    76,
+    0.5
+   ],
+   [
+    77,
+    2.0
+   ],
+   [
+    74,
+    0.5
+   ],
+   [
+    77,
+    0.5
+   ],
+   [
+    83,
+    0.5
+   ],
+   [
+    81,
+    0.5
+   ],
+   [
+    79,
+    1.0
+   ],
+   [
+    83,
+    1.0
+   ],
+   [
+    84,
+    2.0
+   ]
+  ]
+ }
+}

@@ -1,0 +1,144 @@
+{
+  "plantilla": "bola",
+  "id": "2026-12-01-bola-bucle-marcha-nupcial",
+  "titulo": "¿Qué canción toca la bolita? 🎵 · a la primera",
+  "descripcion": "Cada rebote de la bolita de neón toca la siguiente nota de una melodía de dominio público. ¿Cuál es? Escríbela en los comentarios 👇 (la respuesta, en el comentario fijado). Mira cómo se repite en bucle y vuelve a escucharla.\nSimulación hecha en Bolita Lab. #Shorts",
+  "hashtags": [
+    "#shorts",
+    "#adivinalacancion",
+    "#musica",
+    "#bolita",
+    "#satisfying",
+    "#neon"
+  ],
+  "props": {
+    "id": "2026-12-01-bola-bucle-marcha-nupcial",
+    "gancho": "¿Qué canción toca la bolita? 🎵",
+    "modo": "crecer",
+    "bolas": 1,
+    "timbre": "piano",
+    "juego": {
+      "tipo": "bucle"
+    },
+    "melodiaNotas": {
+      "bpm": 96,
+      "compas": 4,
+      "tonica": 0,
+      "menor": false,
+      "notas": [
+        [
+          84,
+          2.0
+        ],
+        [
+          83,
+          1.5
+        ],
+        [
+          78,
+          0.5
+        ],
+        [
+          81,
+          1.0
+        ],
+        [
+          79,
+          1.0
+        ],
+        [
+          77,
+          1.0
+        ],
+        [
+          74,
+          1.0
+        ],
+        [
+          72,
+          2.0
+        ],
+        [
+          74,
+          1.0
+        ],
+        [
+          67,
+          0.75
+        ],
+        [
+          74,
+          0.25
+        ],
+        [
+          76,
+          2.5
+        ],
+        [
+          72,
+          0.5
+        ],
+        [
+          76,
+          0.5
+        ],
+        [
+          79,
+          0.5
+        ],
+        [
+          84,
+          2.0
+        ],
+        [
+          83,
+          1.5
+        ],
+        [
+          78,
+          0.5
+        ],
+        [
+          81,
+          1.0
+        ],
+        [
+          79,
+          1.0
+        ],
+        [
+          77,
+          1.0
+        ],
+        [
+          74,
+          1.0
+        ],
+        [
+          72,
+          2.0
+        ],
+        [
+          76,
+          1.0
+        ],
+        [
+          74,
+          0.75
+        ],
+        [
+          76,
+          0.25
+        ],
+        [
+          74,
+          2.0
+        ],
+        [
+          72,
+          2.0
+        ]
+      ]
+    }
+  }
+}

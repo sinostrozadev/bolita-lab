@@ -1,0 +1,136 @@
+{
+ "nombre": "Marcha nupcial (El sueño de una noche de verano, op. 61)",
+ "autor": "Felix Mendelssohn (1842)",
+ "fuente": "Mutopia Project, \"Marche nuptiale\" op. 61 para órgano, dominio público; voz superior del manual",
+ "url_pieza": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2198",
+ "midi": "https://www.mutopiaproject.org/ftp/Mendelssohn-BartholdyF/O61/Sommernachtstraum-wedding-march/Sommernachtstraum-wedding-march.mid",
+ "pasaje": "Tema tras la fanfarria (compases 6-13 en 4/4): C B F# A G F D C D G D E · C E G · C B F# A G F D C E D E D C; sin los 2 adornos (grupetos de 1/16 de pulso)",
+ "tempo_bpm": 96,
+ "tempo_original_mutopia": "130 bpm (negra)",
+ "repeticiones": 1,
+ "transposicion_semitonos": 0,
+ "verificacion": "Notas y ritmo extraídos por script del MIDI de dominio público de Mutopia (voz superior de la pista de la melodía por instante de ataque; duración = distancia al ataque siguiente) el 2026-11-26 y contrastados a mano contra la melodía conocida (secuencia de alturas en nombres_notas).  Derechos: composición de dominio público (autor fallecido hace más de 70 años o tradicional); edición Mutopia de dominio público; síntesis propia.",
+ "nombres_notas": "C6 B5 F#5 A5 G5 F5 D5 C5 D5 G4 D5 E5 C5 E5 G5 C6 B5 F#5 A5 G5 F5 D5 C5 E5 D5 E5 D5 C5",
+ "pulsos": 32.0,
+ "segundos": 20.0,
+ "melodiaNotas": {
+  "bpm": 96,
+  "compas": 4,
+  "tonica": 0,
+  "menor": false,
+  "notas": [
+   [
+    84,
+    2.0
+   ],
+   [
+    83,
+    1.5
+   ],
+   [
+    78,
+    0.5
+   ],
+   [
+    81,
+    1.0
+   ],
+   [
+    79,
+    1.0
+   ],
+   [
+    77,
+    1.0
+   ],
+   [
+    74,
+    1.0
+   ],
+   [
+    72,
+    2.0
+   ],
+   [
+    74,
+    1.0
+   ],
+   [
+    67,
+    0.75
+   ],
+   [
+    74,
+    0.25
+   ],
+   [
+    76,
+    2.5
+   ],
+   [
+    72,
+    0.5
+   ],
+   [
+    76,
+    0.5
+   ],
+   [
+    79,
+    0.5
+   ],
+   [
+    84,
+    2.0
+   ],
+   [
+    83,
+    1.5
+   ],
+   [
+    78,
+    0.5
+   ],
+   [
+    81,
+    1.0
+   ],
+   [
+    79,
+    1.0
+   ],
+   [
+    77,
+    1.0
+   ],
+   [
+    74,
+    1.0
+   ],
+   [
+    72,
+    2.0
+   ],
+   [
+    76,
+    1.0
+   ],
+   [
+    74,
+    0.75
+   ],
+   [
+    76,
+    0.25
+   ],
+   [
+    74,
+    2.0
+   ],
+   [
+    72,
+    2.0
+   ]
+  ]
+ }
+}

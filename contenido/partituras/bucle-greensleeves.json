@@ -1,0 +1,173 @@
+{
+ "nombre": "Greensleeves",
+ "autor": "Tradicional inglés (s. XVI)",
+ "fuente": "Mutopia Project, \"Greensleeves\" (hymntune, Traditional) para coro SATB, dominio público; soprano",
+ "url_pieza": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1247",
+ "midi": "https://www.mutopiaproject.org/ftp/Traditional/greensleeves/greensleeves.mid",
+ "pasaje": "Primera mitad (anacrusa + 8 compases en 3/4), hasta antes del estribillo; la última nota se acorta de 1,5 a 1 pulso para que el bucle vuelva a la anacrusa en su lugar",
+ "tempo_bpm": 72,
+ "tempo_original_mutopia": "60 bpm (negra)",
+ "repeticiones": 1,
+ "transposicion_semitonos": 12,
+ "verificacion": "Notas y ritmo extraídos por script del MIDI de dominio público de Mutopia (voz superior de la pista de la melodía por instante de ataque; duración = distancia al ataque siguiente) el 2026-11-26 y contrastados a mano contra la melodía conocida (secuencia de alturas en nombres_notas).  Derechos: composición de dominio público (autor fallecido hace más de 70 años o tradicional); edición Mutopia de dominio público; síntesis propia.",
+ "nombres_notas": "E5 G5 A5 B5 C6 B5 A5 F#5 D5 E5 F#5 G5 E5 E5 D#5 E5 F#5 B4 E5 G5 A5 B5 C6 B5 A5 F#5 D5 E5 F#5 G5 F#5 E5 D#5 C#5 D#5 E5 E5",
+ "pulsos": 24.0,
+ "segundos": 20.0,
+ "melodiaNotas": {
+  "bpm": 72,
+  "compas": 3,
+  "anacrusa": 0.5,
+  "tonica": 4,
+  "menor": true,
+  "notas": [
+   [
+    76,
+    0.5
+   ],
+   [
+    79,
+    1.0
+   ],
+   [
+    81,
+    0.5
+   ],
+   [
+    83,
+    0.75
+   ],
+   [
+    84,
+    0.25
+   ],
+   [
+    83,
+    0.5
+   ],
+   [
+    81,
+    1.0
+   ],
+   [
+    78,
+    0.5
+   ],
+   [
+    74,
+    0.75
+   ],
+   [
+    76,
+    0.25
+   ],
+   [
+    78,
+    0.5
+   ],
+   [
+    79,
+    1.0
+   ],
+   [
+    76,
+    0.5
+   ],
+   [
+    76,
+    0.75
+   ],
+   [
+    75,
+    0.25
+   ],
+   [
+    76,
+    0.5
+   ],
+   [
+    78,
+    1.5
+   ],
+   [
+    71,
+    1.0
+   ],
+   [
+    76,
+    0.5
+   ],
+   [
+    79,
+    1.0
+   ],
+   [
+    81,
+    0.5
+   ],
+   [
+    83,
+    0.75
+   ],
+   [
+    84,
+    0.25
+   ],
+   [
+    83,
+    0.5
+   ],
+   [
+    81,
+    1.0
+   ],
+   [
+    78,
+    0.5
+   ],
+   [
+    74,
+    0.75
+   ],
+   [
+    76,
+    0.25
+   ],
+   [
+    78,
+    0.5
+   ],
+   [
+    79,
+    0.75
+   ],
+   [
+    78,
+    0.25
+   ],
+   [
+    76,
+    0.5
+   ],
+   [
+    75,
+    0.75
+   ],
+   [
+    73,
+    0.25
+   ],
+   [
+    75,
+    0.5
+   ],
+   [
+    76,
+    1.5
+   ],
+   [
+    76,
+    1.0
+   ]
+  ]
+ }
+}
