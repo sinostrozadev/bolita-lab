@@ -187,7 +187,8 @@ const dibujar = (ctx: CanvasRenderingContext2D, sim: SimRompe, pre: Precalc, f: 
     const c = sim.capas[k];
     const grosor = sim.radios[k + 1] - sim.radios[k];
     const arco = (2 * Math.PI * (sim.radios[k] + grosor / 2)) / c.n;
-    return Math.min(grosor * 0.86, arco * 0.5, 62);
+    // 2026-12-01: números más grandes (antes min(grosor·0,86, arco·0,5, 62) → en el celular se leían chicos).
+    return Math.min(grosor * 1.0, arco * 0.55, 86);
   };
   const numeros: { x: number; y: number; txt: string; tam: number; pop: number }[] = [];
   for (let k = 0; k < K; k++) {

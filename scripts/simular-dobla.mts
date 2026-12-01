@@ -43,10 +43,13 @@ const REPOSO = 0.45;
 /** Abanico de la división: semiángulo (grados) entre min y max, al azar por división. */
 const ABANICO_MIN = 20;
 const ABANICO_MAX = 42;
-const RADIO_MIN = 11;
+/** 2026-12-01 (v2): 11 → 15 px. Con 11 px el fondo se volvía "arena" rosada comprimida y el recipiente reventaba viéndose medio vacío. */
+const RADIO_MIN = 15;
 const TOPE_BOLAS = 2600;
-/** Fracción del área del recipiente cubierta por bolas a la que revienta. */
-export const LLENO_META = 0.72;
+/** v2 (2026-12-01): el llenado ya NO es la suma de áreas de las bolas (con el montón comprimido la suma llegaba al 72 %
+ * con el recipiente lleno solo hasta la mitad: el defecto de la v1). Ahora es la fracción del recipiente que queda
+ * TAPADA DE VERDAD por bolas (rejilla de 18 px; lo solapado no cuenta doble = lo que el ojo ve lleno). Revienta en LLENO_META. */
+export const LLENO_META = 0.8;
 /** Cuadros del estallido (bolas despedidas) antes de cortar al cuadro 0. */
 const FRAMES_ESTALLIDO = 78;
 /** Duración aceptable hasta el estallido (s). */
@@ -256,6 +259,38 @@ export const simular = (props: GuionDoblaValidado, semilla: number, soloMedir = 
   };
 
   const metaArea = LLENO_META * geo.area;
+  // Cobertura VISUAL: rejilla de 18 px sobre el recipiente; una celda cuenta si su centro está dentro del recipiente y
+  // tapado por alguna bola. Las bolas que se solapan (montón comprimido) no cuentan doble: mide lo que el ojo ve lleno.
+  const CEL = 18;
+  const fondoGeo = geo.lados ? geo.apotema : geo.r;
+  const colsC = Math.ceil((2 * fondoGeo) / CEL), x0C = CX - fondoGeo, y0C = CY - fondoGeo;
+  const dentro = new Uint8Array(colsC * colsC);
+  let totalC = 0;
+  for (let f = 0; f < colsC; f++) for (let c = 0; c < colsC; c++) {
+    const px = x0C + (c + 0.5) * CEL, py = y0C + (f + 0.5) * CEL;
+    let ok: boolean;
+    if (!geo.lados) ok = Math.hypot(px - CX, py - CY) <= geo.r;
+    else ok = geo.normales.every(([nx, ny]) => (px - CX) * nx + (py - CY) * ny <= geo.apotema);
+    if (ok) { dentro[f * colsC + c] = 1; totalC++; }
+  }
+  const tapada = new Uint8Array(colsC * colsC);
+  let llenoVisto = 0;
+  const medirLleno = () => {
+    tapada.fill(0);
+    let cub = 0;
+    for (let i = 0; i < n; i++) {
+      const r = radios[gen[i]];
+      const c0 = Math.max(0, Math.floor((x[i] - r - x0C) / CEL)), c1 = Math.min(colsC - 1, Math.floor((x[i] + r - x0C) / CEL));
+      const f0 = Math.max(0, Math.floor((y[i] - r - y0C) / CEL)), f1 = Math.min(colsC - 1, Math.floor((y[i] + r - y0C) / CEL));
+      for (let f = f0; f <= f1; f++) for (let c = c0; c <= c1; c++) {
+        const k = f * colsC + c;
+        if (tapada[k] || !dentro[k]) continue;
+        const dx = x0C + (c + 0.5) * CEL - x[i], dy = y0C + (f + 0.5) * CEL - y[i];
+        if (dx * dx + dy * dy <= r * r) { tapada[k] = 1; cub++; }
+      }
+    }
+    return cub / totalC;
+  };
   const conteoPorFrame: number[] = [];
   let frame = 0;
   for (; ; frame++) {
@@ -263,8 +298,9 @@ export const simular = (props: GuionDoblaValidado, semilla: number, soloMedir = 
     // Registrar el estado del cuadro ANTES de avanzarlo (cuadro 0 = posición inicial).
     guardar();
     conteoPorFrame.push(n);
-    llenado.push(Math.round((Math.min(area, metaArea * 1.2) / geo.area) * 1000));
-    if (frameEstallido < 0 && area >= metaArea) {
+    if (frameEstallido < 0) llenoVisto = Math.max(llenoVisto, medirLleno()); // la barra nunca baja
+    llenado.push(Math.round(Math.min(llenoVisto, LLENO_META * 1.2) * 1000));
+    if (frameEstallido < 0 && llenoVisto >= LLENO_META) {
       frameEstallido = frame;
       // ¡Revienta! Empuje radial a todas las bolas.
       for (let i = 0; i < n; i++) {

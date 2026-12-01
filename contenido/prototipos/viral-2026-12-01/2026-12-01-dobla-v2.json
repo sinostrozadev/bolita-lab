@@ -1,0 +1,30 @@
+{
+  "plantilla": "dobla",
+  "id": "2026-12-01-dobla-v2",
+  "titulo": "Every bounce doubles the balls… will it fill up? 🤯 #satisfying #simulation #shorts",
+  "descripcion": "One ball. Every time a ball hits the wall, it splits in two. 1 → 2 → 4 → 8 → … How long until the container is full? Real physics, no editing tricks.\n\nUna bola. Cada vez que una bola choca con la pared, se parte en dos. 1 → 2 → 4 → 8 → … ¿Cuánto falta para que se llene? Física real.",
+  "hashtags": [
+    "#satisfying",
+    "#simulation",
+    "#asmr",
+    "#bouncingball",
+    "#shorts"
+  ],
+  "localizaciones": {
+    "es": {
+      "titulo": "Cada rebote duplica las bolitas… ¿se llena? 🤯",
+      "descripcion": "Una bola. Cada vez que una bola choca con la pared, se parte en dos. 1 → 2 → 4 → 8 → … ¿Cuánto falta para que se llene? Física real, sin trucos."
+    }
+  },
+  "props": {
+    "id": "2026-12-01-dobla-v2",
+    "gancho": "Every bounce = ×2",
+    "forma": "circulo",
+    "paleta": "arcoiris",
+    "regla": "x2",
+    "radio": 70,
+    "achique": 0.88,
+    "tonica": 60,
+    "semilla": 12
+  }
+}
