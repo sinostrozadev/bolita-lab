@@ -24,8 +24,8 @@ avance en % hacia una meta, primer cambio de estado antes de 1 s.
 - Rebote cuenta si la velocidad normal ≥ 320 px/s y la bola no se partió hace < 0,55 s. Una bola QUIETA apoyada en la
   pared también se parte tras 0,45 s extra (si no, al formarse el montón la cosa se estanca y nunca se llena).
 - Al partirse, las mitades salen a ≥ 1.400 px/s en abanico de ±20–42° desde la dirección de rebote (hacia adentro si
-  venía quieta). Radio por generación: `radio · achique^g`, mínimo 11 px. Tope 2.600 bolas.
-- Revienta al cubrir `LLENO_META` = 72 % del área; 78 cuadros de estallido (empuje radial, sin pared).
+  venía quieta). Radio por generación: `radio · achique^g`, mínimo 15 px (v2; antes 11). Tope 2.600 bolas.
+- Revienta cuando la **cobertura visual** llega a `LLENO_META` = 80 % (v2, 01-12: rejilla de 18 px sobre el recipiente; una celda cuenta si una bola la tapa; lo solapado no cuenta doble. La v1 sumaba áreas y reventaba viéndose medio vacía). 78 cuadros de estallido (empuje radial, sin pared).
 
 ## Búsqueda de semilla (`--buscar N [--desde S]`) — criterio de DRAMA
 Obligatorio: primera división ≤ 0,2 s y estallido entre 15,5 y 20 s. Puntaje:
