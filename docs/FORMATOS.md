@@ -120,7 +120,7 @@ Misma canción (transcripción de Santiago, compases 1–8 ×2, 80 bpm) en: bola
 ```
 
 ## Mediciones
-### 2026-11-12 — "Se queda a ver" (Studio, `retencion-studio.mjs`; meta >= 55 %)
+### ⚠ INVERTIDA (corregida 2026-11-30, ver más abajo) — 2026-11-12 — "Se queda a ver" (Studio, `retencion-studio.mjs`; meta >= 55 %)
 | Formato | Video (id) | Se queda a ver | Vistas |
 |---|---|---|---|
 | 2 bola "primer segundo" | vCBxbjwusnc | 43,1 % | 1.0K |
@@ -134,6 +134,23 @@ Misma canción (transcripción de Santiago, compases 1–8 ×2, 80 bpm) en: bola
 | 9 apuesta (DBGT) | iUBhm8a36Dc | 33,3 % | 12 (muy reciente) |
 | 1 bola clásica (vieja) | 6T5zmMoG93A (marcha crecer) | 59,7 % | 956 |
 Lectura: carrera "primer segundo" promedia ~60 % (rango 51-75 %), la mejor; apuesta ~55 % con una muestra; adivina 38-45 %, bajo la meta; bola 43 %. n pequeño: no decide nada hasta la revisión del 11-29.
+
+### 2026-11-30 — CORRECCIÓN: "se queda a ver" re-medido (Studio, script arreglado)
+`retencion-studio.mjs` imprimía en "stayed" el % de "Swiped away" (Studio escribe el número ANTES de la etiqueta: `28.2% / Stayed to watch / 71.8% / Swiped away`). Todas las cifras de la tabla del 11-12 estaban **invertidas** (= desliza). Prueba: `salida/revisiones/capturas/retencion-JOzAjFGWNew.png` (28,2 % bajo "Stayed to watch"; el script ahora imprime 28.2 %). Valores reales a 30-11 (n pequeño; vistas a hoy):
+| Formato | Video (id) | Se queda (real) | antes anotado |
+|---|---|---|---|
+| 2 bola "primer segundo" | vCBxbjwusnc (Para Elisa 2 bolitas) | 56,6 % | 43,1 % |
+| 4 carrera "primer segundo" | 5QFQ3xWI71c (zodiaco) | **24,8 %** | 75,4 % |
+| 4 carrera "primer segundo" | mBG93NTd51c (estaciones) | 45,4 % | 54,2 % |
+| 4 carrera "primer segundo" | CvgoCXRxVCQ (países) | 49,6 % | 50,7 % |
+| 7 adivina | 6u43w_oAtTE (Bella Ciao) | 55,3 % | 44,9 % |
+| 7 adivina | yO7rByQZW2k (Jingle Bells) | 56,5 % | 44,0 % |
+| 7 adivina (DBGT) | fHVj0At4E0U | 62,5 % | 37,9 % |
+| 9 apuesta | pi_-etXwymI (Marcha turca) | 46,1 % | 54,8 % |
+| 9 apuesta (DBGT) | iUBhm8a36Dc | 61,5 % (24 vistas) | 33,3 % |
+| 1 bola clásica (vieja) | 6T5zmMoG93A | 41,4 % | 59,7 % |
+Otros (30-11): bucle "¿Qué canción toca la bolita?" 56,4 / 54,4 / 54,4 / 60,5 / 55,8 % (23→30-11; % visto API 83, 74, 83, —, —); "Elige tu color" con remontada 28,2 / 18,7 / 35,3 %. Datos 11-04→11-08 re-medidos: billón 56,5, mantis 46,7, escape 44,2, consolas 40,2, Cleopatra 36,0, helados 31,2 (las cifras del 11-08 en `salida/revisiones/2026-11-08.md`/META-REFERENTE ya eran de "se queda", no invertidas, salvo diferencias de fecha de lectura).
+**Lectura corregida:** lo que gana es **adivina/canción (55–62 %)**, no carrera. La carrera "primer segundo" promedia ~40 % (25–50 %), la peor, y la apuesta ~46 %. La conclusión del 11-12 ("carrera la mejor, adivina bajo la meta") era **falsa y se invierte**. Las cifras del bucle y de "Elige tu color" anotadas el 26-11 (56,6 / 54,4 / 27,8 %) estaban bien (se corrigieron a mano ese día): la decisión del bucle se sostiene, ahora con más evidencia.
 
 ## Reglas de esta tabla
 - Al programar un video de un formato nuevo o en prueba, se agrega una línea al JSON (formato, id, fecha de publicación, nota).

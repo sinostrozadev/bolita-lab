@@ -16,9 +16,11 @@ for (const id of ids){
   let tx=await texto();
   if(!/Stayed to watch|Swiped away/i.test(tx)){ await esperar(5000); tx=await texto(); }
   const g=(re)=>{const m=tx.match(re);return m?m[1]:'-'};
-  const stayed=g(/Stayed to watch\s*\n?\s*([\d.,]+%)/i);
-  const swiped=g(/Swiped away\s*\n?\s*([\d.,]+%)/i);
-  const vistas=g(/Views\s*\n\s*([\d.,K]+)\s*\n/i); const dur=g(/Average view duration\s*\n\s*([\d:]+)/i);
+  // Studio pone el NÚMERO ANTES de la etiqueta ("28.2%\nStayed to watch\n71.8%\nSwiped away"): corregido 2026-11-30 (antes tomaba el de después = el de "Swiped away").
+  const stayed=g(/([\d.,]+%)\s*\n\s*Stayed to watch/i);
+  const swiped=g(/([\d.,]+%)\s*\n\s*Swiped away/i);
+  const vistas=g(/\bViews\s*\n\s*([\d.,K]+)\s*\n/i); const dur=g(/Average view duration\s*\n\s*([\d:]+)/i);
   const idx=tx.search(/Stayed to watch|Swiped away/i); const clave=idx>=0?tx.slice(Math.max(0,idx-80),idx+60).replace(/\n+/g,' | '):'(sin tarjeta)';
+  if(process.env.CAPTURA_DIR){ await llamar(`/eval?js=${q('[...document.querySelectorAll("*")].find(e=>e.children.length==0&&/Stayed to watch/i.test(e.textContent))?.scrollIntoView({block:"center"})')}`); await esperar(1200); const r=await fetch(B+'/captura'); fs.writeFileSync(path.join(process.env.CAPTURA_DIR,`retencion-${id}.png`),Buffer.from(await r.arrayBuffer())); }
   console.log(`${id} | ${stayed} | ${swiped} | ${vistas} | ${dur} | ${clave.slice(0,140)}`);
 }

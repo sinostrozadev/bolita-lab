@@ -17,7 +17,7 @@
 > contra el MIDI de Mutopia; fichas en `contenido/partituras/bucle-*.json`), primera nota a 0,1 s. Revisor independiente (Sonnet): 6/6
 > aprobados tras la ronda 2 (Estrellita descartada por "infantil" → reemplazada por la Marcha nupcial; Noche de paz cambió el sufijo
 > del título porque regalaba la respuesta). Veredictos en `salida/revisiones/guiones/`. Ojo "se queda a ver": `retencion-studio.mjs`
-> imprime en "stayed" el % de "Swiped away" (Studio pone el número ANTES de la etiqueta): los valores de arriba están corregidos a mano.
+> imprime en "stayed" el % de "Swiped away" (Studio pone el número ANTES de la etiqueta): los valores de arriba están corregidos a mano. **2026-11-30: script arreglado** (número antes de la etiqueta) y re-medido: Para Elisa 56,4 %, Montaña 54,4 %, Elige tu color 28,2 %: las cifras del 26-11 eran correctas. Corregida en cambio la tabla del 11-12 de `docs/FORMATOS.md` (estaba invertida).
 
 | Ranura | Formato | Estado |
 |---|---|---|
@@ -75,7 +75,7 @@ jue 26 Coca/Pepsi/Fanta/Sprite): decidir antes del lun 23 si se dejan (es solo e
 
 | Apuesta | Umbral de éxito | Lectura | Fuente | Si no llega |
 |---|---|---|---|---|
-| Largo 50 países (sáb 21 19:00) | **≥ 3.000 impresiones y CTR ≥ 5 % a 7 días**; duración media ≥ 4 min; ≥ 1.000 vistas a 7 días (Torneo: 392 impresiones, 37 vistas) | parcial lun 23-11 20:00 (48 h) · final sáb 28-11 20:00 | Studio → Analytics del video (Alcance) + `metricas.json` | si a 48 h < 500 impresiones: probar 2.º tema contingente (Libertadores) antes de abandonar el formato; 2 largos bajo umbral → volver a 1 largo cada 2 semanas |
+| Largo 50 países (sáb 21 19:00) — **LECTURA 30-11: NO cumple (541 impresiones, CTR 11,3 %, 86 vistas) → Bolita en piloto automático de Shorts** | **≥ 3.000 impresiones y CTR ≥ 5 % a 7 días**; duración media ≥ 4 min; ≥ 1.000 vistas a 7 días (Torneo: 392 impresiones, 37 vistas) | parcial lun 23-11 20:00 (48 h) · final sáb 28-11 20:00 | Studio → Analytics del video (Alcance) + `metricas.json` | si a 48 h < 500 impresiones: probar 2.º tema contingente (Libertadores) antes de abandonar el formato; 2 largos bajo umbral → volver a 1 largo cada 2 semanas |
 | "¿Qué canción toca la bolita?" (5 Shorts, 23→30) | **% visto ≥ 90 % (bucle)** y **"se queda" ≥ 60 %**; vistas ≥ 3.000 en 2 de 5 | cada uno a 48 h; lote completo mié 02-12 | Analytics API `averageViewPercentage` + `retencion-studio.mjs` | si % visto < 70 % en 3 de 5: acortar a 15 s y cambiar de melodías |
 | "Elige tu color" con remontada (3 Shorts, 24/26/28) | **≥ 10 comentarios por video** y vistas ≥ 3.000 en 2 de 3 | cada uno a 48 h; lote dom 30-11 | Studio (comentarios) + `metricas.json` | si < 3 comentarios: probar disputas más fuertes (clásicos de fútbol) o la mecánica "+1 comentario = +1 obstáculo" (ZenShapes) |
 | Cadencia 1/día | mediana de vistas por Short de la semana 23→29 **≥ mediana 16→22** (hoy ~1.100) con un tercio de videos | lun 30-11 | `metricas.json` (vistas a 7 días) | si cae > 30 %: volver a 2/día (12:00 y 18:00) |
