@@ -23,16 +23,53 @@
 |---|---|---|
 | lun 11-30 18:00 | Short · ¿Qué canción toca la bolita? · Pequeña serenata nocturna | programado `JR6eqkaAoBI` (verificado API 26-11) |
 | mar 12-01 18:00 | Short · ¿Qué canción toca la bolita? (bucle 20 s) · Marcha nupcial (Mendelssohn) | revisor ✓ · render ✓ · programado `GvE6pD-WxdY` |
-| mié 12-02 18:00 | Short · ¿Qué canción toca la bolita? (bucle 20 s) · The Entertainer (Joplin) | revisor ✓ · render ✓ · programado `1vL9XGTqwso` |
+| mié 12-02 18:00 | Short · **EN** "Which song is the ball playing?" (bucle 20 s) · The Entertainer (Joplin) | **programado `FtLksXa4Xzc`** (EN, A/B de idioma; verificado API 01-12). La versión ES `1vL9XGTqwso` quedó privada sin fecha |
 | jue 12-03 18:00 | Short · ¿Qué canción toca la bolita? (bucle 20 s) · Canción de cuna (Brahms) | revisor ✓ · render ✓ · programado `uc8gE2EvEfE` |
-| vie 12-04 18:00 | Short · ¿Qué canción toca la bolita? (bucle 20 s) · Minueto en Sol (BWV Anh. 114) | revisor ✓ · render ✓ · programado `vv0pnCu23jU` |
+| vie 12-04 18:00 | Short · **EN** (bucle 20 s) · Minueto en Sol (BWV Anh. 114) | **programado `G6YFjyviEi0`** (EN; verificado API 01-12). ES `vv0pnCu23jU` privada sin fecha |
 | sáb 12-05 18:00 | Short · ¿Qué canción toca la bolita? (bucle 20 s) · Greensleeves (tradicional) | revisor ✓ · render ✓ · programado `UEQ4WMUfhbo` |
-| dom 12-06 18:00 | Short · ¿Qué canción toca la bolita? (bucle 20 s) · Noche de paz (Gruber), timbre campana | revisor ✓ · render ✓ · programado `QN4lOKkU-Zg` |
-| vie 12-04 12:00 · sáb 12-05 12:00 | **Reservadas** para los prototipos de mecánicas nuevas (fusión `gRzaiLFkrOg`, rompe `ReNiHFlxUOQ`, dobla `5pPy1ees-Jw`) **solo si Santiago los aprueba**; hoy privados sin fecha, fuera del plan | reserva (decisión de Santiago) |
+| dom 12-06 18:00 | Short · **EN** (bucle 20 s) · Noche de paz (Gruber), timbre campana | **programado `niS1LRuVayo`** (EN; verificado API 01-12). ES `QN4lOKkU-Zg` privada sin fecha |
+| vie 12-04 · sáb 12-05 · dom 12-06 12:00 | Mecánicas de outliers (decidido 01-12 por el agente de mejora, con la orden de Santiago del 30-11) | **programados y verificados por API:** fusión `gRzaiLFkrOg` (vie), rompe v2 `DAvJRCSEkUg` (sáb), dobla v2 `Nv4cWb0UlhI` (dom) |
 | sáb 12-05 19:00 | Largo · 2.º de eliminación | **no se construye** esta semana: el de 50 países `Sz2GoSvspmA` se lee el sáb 28-11 (≥ 3.000 impresiones y CTR ≥ 5 %); a 26-11 tenía 15 vistas. Si pasara, se decide en el ritual del jue 03-12 | condicional (sin construir) |
 
 Medición de la semana: bucle con % visto ≥ 90 % y "se queda" ≥ 60 %; vistas ≥ 3.000 en 2 de 7 (lectura lote mié 09-12). Si "se queda"
 sigue < 60 % en 5 de 7: el bucle no basta y el cupo de Shorts pasa a la mecánica nueva que apruebe Santiago.
+
+## 🔁 Mejora diaria (desde mar 01-12; orden de Santiago 30-11: "aplica mejoras cada día… hazme viral")
+
+> Para el agente de mañana: esto es lo único que hay que leer para seguir. Decisión y umbrales completos en `docs/DECISIONES.md` (01-12).
+> **Diagnóstico:** todos los formatos se frenan en ~1.000–1.250 vistas aunque retengan (bucle 83 % visto); el techo es el
+> grupo de prueba (Short en español, canal chico). Los 13 outliers del nicho son en inglés. **Prueba en curso: idioma**
+> (A/B intercalado a las 18:00) + **mecánicas de outliers** a las 12:00.
+
+| Día | 12:00 (mecánicas nuevas, inglés) | 18:00 (bucle "¿qué canción?") | Qué se prueba ese día |
+|---|---|---|---|
+| mar 01-12 | — | ES · Marcha nupcial `GvE6pD-WxdY` | base ES |
+| mié 02-12 | — | **EN** · The Entertainer `FtLksXa4Xzc` (reemplaza a `1vL9XGTqwso`, que queda privado sin fecha) | idioma EN vs mar 01 |
+| jue 03-12 | — | ES · Canción de cuna (Brahms) `uc8gE2EvEfE` | base ES |
+| vie 04-12 | fusión 2048 `gRzaiLFkrOg` | **EN** · Minueto en Sol `G6YFjyviEi0` (reemplaza a `vv0pnCu23jU`) | idioma + 1.ª mecánica |
+| sáb 05-12 | rompe v2 `DAvJRCSEkUg` (números grandes; reemplaza al prototipo `ReNiHFlxUOQ`, privado) | ES · Greensleeves `UEQ4WMUfhbo` | 2.ª mecánica |
+| dom 06-12 | dobla v2 `Nv4cWb0UlhI` (llena de verdad; reemplaza a `5pPy1ees-Jw`, privado) | **EN** · Noche de paz `niS1LRuVayo` (reemplaza a `QN4lOKkU-Zg`) | 3.ª mecánica |
+
+**Comentarios fijados de los bucles (decisión de la sesión principal, 01-12):** el día de salida se fija solo la PREGUNTA (sin
+revelar la canción); la respuesta se fija al día siguiente. En los EN la pregunta va en inglés. Respuestas en `contenido/partituras/bucle-*.json`.
+**Tokens OAuth:** vencen el mié 02-12 ~22:27; NO los renueva el agente del canal, lo hace la sesión principal.
+
+**Qué se lee y cuándo**
+- **jue 03-12 (tarde, ≥ 20:00):** parcial del idioma: vistas, % visto y país de EN mié 02 vs ES mar 01 a 48 h / 24 h
+  (Analytics API `views,averageViewPercentage,subscribersGained` + `country`). Se anota aquí; no se decide con 1 contra 1
+  salvo que EN pase 3.000 (entonces el lote del hito del jue 03-12 ya se escribe en inglés). En el ritual del jue 03-12 los
+  guiones de la semana 07→13 se escriben **en los dos idiomas** (el render en la nube cuesta ~2,5 min por pieza) para poder elegir el lun 07.
+- **lun 07-12 20:00:** lectura final. Idioma: mediana EN (02, 04, 06) vs ES (01, 03, 05). EN ≥ 2× ES o algún EN ≥ 3.000 →
+  todo Short nuevo en inglés con localización es; EN ≈ ES (± 30 %) → el idioma no es la palanca, se vuelve al español;
+  EN < ½ ES → se descarta. Mecánicas: fusión (vie), rompe (sáb), dobla (dom) a 72 h / 48 h / 24 h: ≥ 3.000 vistas a 48 h o
+  se queda ≥ 65 % (`retencion-studio.mjs`) → 3 piezas más de esa mecánica en 7 días (variar forma, paleta, regla, semilla).
+- **Siguiente mejora en cola (si el idioma no mueve la aguja):** en el bucle, un cambio de estado VISIBLE antes de 1 s (la
+  traza cambia de color con cada nota ya existe; falta un contador "nota 1/32" o una figura que se va dibujando) — mecánica
+  de los outliers que el bucle aún no tiene.
+- **Cómo producir sin el PC:** guion en `contenido/prototipos/<carpeta>/` → push → `gh workflow run producir.yml -f guion=<ruta> -f fragmentos=4`
+  (bola y plantillas del diario). Las de entrada propia (fusion/rompe/dobla) aún se renderizan en local (~100 s por Short de 20 s, `flock -w 7200 /tmp/bolita-render.lock`; ver README de cada plantilla).
+  Subida privada: `GUIONES=<carpeta> herramientas/navegador/subir-viral-privado.sh <id> <mp4> "<título TMP>"`; luego título/descr./tags/fecha por API:
+  `npx tsx scripts/publicar-viral.mts <videoId> <guion.json> <ISO>` y reverificar con `scripts/verificar-programado.mts`.
 
 ## 🔒 Hito del jue 2026-11-19 17:00 → semana asegurada lun 2026-11-23 → dom 2026-11-29
 
@@ -1079,15 +1116,15 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
       "hora": "18:00",
       "formato": "short",
       "plantilla": "bola",
-      "tema": "¿Qué canción toca la bolita? (bucle) · The Entertainer (Joplin)",
+      "tema": "EN · ¿Qué canción toca la bolita? (bucle) · The Entertainer (Joplin)",
       "tipo": "evergreen",
       "serie": "bucle-adivina",
       "contingencia": null,
       "estado": "programado",
-      "guion": "contenido/guiones/2026-12-02-bola-bucle-entertainer.json",
-      "videoId": "1vL9XGTqwso",
+      "guion": "contenido/prototipos/bucle-en/2026-12-02-bola-bucle-entertainer-en.json",
+      "videoId": "FtLksXa4Xzc",
       "referente": "bouncyball (eX5dtXBbDgU, 8,46 M)",
-      "porQue": "gana la lectura de 48 h de la semana 23→29 (bucle > remontada); melodía de dominio público verificada contra MIDI de Mutopia; revisor ✓",
+      "porQue": "gana la lectura de 48 h de la semana 23→29 (bucle > remontada); melodía de dominio público verificada contra MIDI de Mutopia; revisor ✓ · 01-12: versión en inglés (A/B de idioma intercalado, DECISIONES 01-12)",
       "bloqueo": null
     },
     {
@@ -1111,15 +1148,15 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
       "hora": "18:00",
       "formato": "short",
       "plantilla": "bola",
-      "tema": "¿Qué canción toca la bolita? (bucle) · Minueto en Sol (BWV Anh. 114)",
+      "tema": "EN · ¿Qué canción toca la bolita? (bucle) · Minueto en Sol (BWV Anh. 114)",
       "tipo": "evergreen",
       "serie": "bucle-adivina",
       "contingencia": null,
       "estado": "programado",
-      "guion": "contenido/guiones/2026-12-04-bola-bucle-minueto-sol.json",
-      "videoId": "vv0pnCu23jU",
+      "guion": "contenido/prototipos/bucle-en/2026-12-04-bola-bucle-minueto-sol-en.json",
+      "videoId": "G6YFjyviEi0",
       "referente": "bouncyball (eX5dtXBbDgU, 8,46 M)",
-      "porQue": "gana la lectura de 48 h de la semana 23→29 (bucle > remontada); melodía de dominio público verificada contra MIDI de Mutopia; revisor ✓",
+      "porQue": "gana la lectura de 48 h de la semana 23→29 (bucle > remontada); melodía de dominio público verificada contra MIDI de Mutopia; revisor ✓ · 01-12: versión en inglés (A/B de idioma intercalado, DECISIONES 01-12)",
       "bloqueo": null
     },
     {
@@ -1143,15 +1180,15 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
       "hora": "18:00",
       "formato": "short",
       "plantilla": "bola",
-      "tema": "¿Qué canción toca la bolita? (bucle) · Noche de paz (Gruber), timbre campana",
+      "tema": "EN · ¿Qué canción toca la bolita? (bucle) · Noche de paz (Gruber), timbre campana",
       "tipo": "contingente",
       "serie": "bucle-adivina",
       "contingencia": "inicio de diciembre (Navidad)",
       "estado": "programado",
-      "guion": "contenido/guiones/2026-12-06-bola-bucle-noche-de-paz.json",
-      "videoId": "QN4lOKkU-Zg",
+      "guion": "contenido/prototipos/bucle-en/2026-12-06-bola-bucle-noche-de-paz-en.json",
+      "videoId": "niS1LRuVayo",
       "referente": "bouncyball (eX5dtXBbDgU, 8,46 M)",
-      "porQue": "gana la lectura de 48 h de la semana 23→29 (bucle > remontada); melodía de dominio público verificada contra MIDI de Mutopia; revisor ✓",
+      "porQue": "gana la lectura de 48 h de la semana 23→29 (bucle > remontada); melodía de dominio público verificada contra MIDI de Mutopia; revisor ✓ · 01-12: versión en inglés (A/B de idioma intercalado, DECISIONES 01-12)",
       "bloqueo": null
     },
     {
@@ -1169,6 +1206,54 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
       "referente": "AlgoRaces / Alfa Marbles",
       "porQue": "no se construye: depende de la lectura del sáb 28-11 de Sz2GoSvspmA (15 vistas al 26-11)",
       "bloqueo": "lectura sáb 28-11"
+    },
+    {
+      "fecha": "2026-12-04",
+      "hora": "12:00",
+      "formato": "short",
+      "plantilla": "fusion",
+      "tema": "Fusión 2048 (mecánica de outliers, inglés)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/prototipos/viral-2026-11-26/2026-11-26-fusion-2048.json",
+      "videoId": "gRzaiLFkrOg",
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "mecánicas con evidencia en outliers (romper/duplicar/fusión); umbral ≥ 3.000 vistas a 48 h o se queda ≥ 65 %",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-05",
+      "hora": "12:00",
+      "formato": "short",
+      "plantilla": "rompe",
+      "tema": "Rompe v2: ¿rompe todo y sale? (inglés)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/prototipos/viral-2026-12-01/2026-12-01-rompe-v2.json",
+      "videoId": "DAvJRCSEkUg",
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "mecánicas con evidencia en outliers (romper/duplicar/fusión); umbral ≥ 3.000 vistas a 48 h o se queda ≥ 65 %",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-06",
+      "hora": "12:00",
+      "formato": "short",
+      "plantilla": "dobla",
+      "tema": "Dobla v2: cada rebote duplica hasta reventar (inglés)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/prototipos/viral-2026-12-01/2026-12-01-dobla-v2.json",
+      "videoId": "Nv4cWb0UlhI",
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "mecánicas con evidencia en outliers (romper/duplicar/fusión); umbral ≥ 3.000 vistas a 48 h o se queda ≥ 65 %",
+      "bloqueo": null
     }
   ]
 }

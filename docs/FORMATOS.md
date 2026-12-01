@@ -49,9 +49,10 @@ Fuente: anatomía de 13 outliers (`/home/santiago/projects/yt/lab/viral-bolita-2
 
 | # | Formato | Plantilla | Qué es | Estado |
 |---|---|---|---|---|
-| 18 | **Rompe** | `rompe` (entrada propia) | bola encerrada en anillos de ladrillos con vida numerada; rompe capa a capa y escapa | privado `ReNiHFlxUOQ` (espera OK) |
-| 19 | **Dobla** | `dobla` (entrada propia) | cada rebote duplica; contador 1→978; el recipiente revienta | privado `5pPy1ees-Jw` (v2 pendiente: revienta viéndose medio lleno) |
-| 20 | **Fusión 2048** | `fusion` (entrada propia) | iguales se fusionan; escalera 2…2048 arriba | privado `gRzaiLFkrOg` (espera OK) |
+| 18 | **Rompe** | `rompe` (entrada propia) | bola encerrada en anillos de ladrillos con vida numerada; rompe capa a capa y escapa | v2 `DAvJRCSEkUg` sáb 05-12 12:00 (5 capas, números +30 %); v1 `ReNiHFlxUOQ` queda privada |
+| 19 | **Dobla** | `dobla` (entrada propia) | cada rebote duplica; contador 1→978; el recipiente revienta | v2 `Nv4cWb0UlhI` dom 06-12 12:00 (llenado = cobertura visual, revienta lleno); v1 `5pPy1ees-Jw` queda privada |
+| 20 | **Fusión 2048** | `fusion` (entrada propia) | iguales se fusionan; escalera 2…2048 arriba | `gRzaiLFkrOg` vie 04-12 12:00 (en prueba) |
+| 22 | **Bucle en inglés** | `bola` + `juego: bucle` (`pregunta`/`cta` en inglés) | el mismo bucle de 20 s con "Which song is the ball playing? 🎵"; A/B de idioma intercalado (EN mié/vie/dom vs ES mar/jue/sáb, 18:00) | en prueba desde 02-12 (DECISIONES 01-12) |
 | 21 | **Largo · Last One Standing** | `ultimo` (entrada propia) | 50 países en pantalla, la última de cada etapa queda eliminada con cartel; 49 etapas, 22 min, inglés | escrito y simulado; sin render |
 Umbral del experimento: ≥ 3.000 vistas a 48 h o "se queda" ≥ 65 % → 3 piezas más en 7 días; si no, se archiva.
 
@@ -110,11 +111,17 @@ Misma canción (transcripción de Santiago, compases 1–8 ×2, 80 bpm) en: bola
     { "formato": 16, "id": "8SOnngr9G-g", "fecha": "2026-11-29", "nota": "bucle 20 s · Marcha turca, 18:00" },
     { "formato": 16, "id": "JR6eqkaAoBI", "fecha": "2026-11-30", "nota": "bucle 20 s · Pequeña serenata nocturna, 18:00" },
     { "formato": 16, "id": "GvE6pD-WxdY", "fecha": "2026-12-01", "nota": "bucle 20 s · Marcha nupcial (Mendelssohn), 18:00" },
-    { "formato": 16, "id": "1vL9XGTqwso", "fecha": "2026-12-02", "nota": "bucle 20 s · The Entertainer (Joplin), 18:00" },
+    { "formato": 16, "id": "1vL9XGTqwso", "fecha": "2026-12-02", "nota": "bucle 20 s · The Entertainer (Joplin), 18:00 · DESPROGRAMADO 01-12 (reemplazado por versión EN)" },
     { "formato": 16, "id": "uc8gE2EvEfE", "fecha": "2026-12-03", "nota": "bucle 20 s · Canción de cuna (Brahms), 18:00" },
-    { "formato": 16, "id": "vv0pnCu23jU", "fecha": "2026-12-04", "nota": "bucle 20 s · Minueto en Sol (BWV Anh. 114), 18:00" },
+    { "formato": 16, "id": "vv0pnCu23jU", "fecha": "2026-12-04", "nota": "bucle 20 s · Minueto en Sol (BWV Anh. 114), 18:00 · DESPROGRAMADO 01-12 (reemplazado por versión EN)" },
     { "formato": 16, "id": "UEQ4WMUfhbo", "fecha": "2026-12-05", "nota": "bucle 20 s · Greensleeves, 18:00" },
-    { "formato": 16, "id": "QN4lOKkU-Zg", "fecha": "2026-12-06", "nota": "bucle 20 s · Noche de paz (Gruber), campana, 18:00" }
+    { "formato": 16, "id": "QN4lOKkU-Zg", "fecha": "2026-12-06", "nota": "bucle 20 s · Noche de paz (Gruber), campana, 18:00 · DESPROGRAMADO 01-12 (reemplazado por versión EN)" },
+    { "formato": 22, "id": "FtLksXa4Xzc", "fecha": "2026-12-02", "nota": "bucle EN The Entertainer" },
+    { "formato": 20, "id": "gRzaiLFkrOg", "fecha": "2026-12-04", "nota": "fusión 2048 12:00" },
+    { "formato": 22, "id": "G6YFjyviEi0", "fecha": "2026-12-04", "nota": "bucle EN Minueto en Sol" },
+    { "formato": 18, "id": "DAvJRCSEkUg", "fecha": "2026-12-05", "nota": "rompe v2 12:00" },
+    { "formato": 19, "id": "Nv4cWb0UlhI", "fecha": "2026-12-06", "nota": "dobla v2 12:00" },
+    { "formato": 22, "id": "niS1LRuVayo", "fecha": "2026-12-06", "nota": "bucle EN Noche de paz" }
   ]
 }
 ```
@@ -151,6 +158,20 @@ Lectura: carrera "primer segundo" promedia ~60 % (rango 51-75 %), la mejor; apue
 | 1 bola clásica (vieja) | 6T5zmMoG93A | 41,4 % | 59,7 % |
 Otros (30-11): bucle "¿Qué canción toca la bolita?" 56,4 / 54,4 / 54,4 / 60,5 / 55,8 % (23→30-11; % visto API 83, 74, 83, —, —); "Elige tu color" con remontada 28,2 / 18,7 / 35,3 %. Datos 11-04→11-08 re-medidos: billón 56,5, mantis 46,7, escape 44,2, consolas 40,2, Cleopatra 36,0, helados 31,2 (las cifras del 11-08 en `salida/revisiones/2026-11-08.md`/META-REFERENTE ya eran de "se queda", no invertidas, salvo diferencias de fecha de lectura).
 **Lectura corregida:** lo que gana es **adivina/canción (55–62 %)**, no carrera. La carrera "primer segundo" promedia ~40 % (25–50 %), la peor, y la apuesta ~46 %. La conclusión del 11-12 ("carrera la mejor, adivina bajo la meta") era **falsa y se invierte**. Las cifras del bucle y de "Elige tu color" anotadas el 26-11 (56,6 / 54,4 / 27,8 %) estaban bien (se corrigieron a mano ese día): la decisión del bucle se sostiene, ahora con más evidencia.
+
+### 2026-12-01 — Lectura del mes por formato (Analytics API 01→30-11, Shorts; vistas a hoy)
+| Formato | n | Vistas medianas | % visto (mediana) | Se queda (Studio) | Subs / 1.000 vistas |
+|---|---|---|---|---|---|
+| 16 bucle "¿qué canción?" | 3 | 1.149 | 82,6 % | 54–60 % | 1,7 |
+| 7 adivina (dominio público) | 3 | 1.231 | 66,4 % | 55–62 % | 1,1 |
+| 1 bola vieja | 4 | 1.280 | 52,6 % | 41 % | 1,0 |
+| 10 ritmo plano | 2 | 1.298 | 50,6 % | — | 3,9 |
+| 4 carrera "primer segundo" | 4 | 588 | 68,0 % | 25–50 % | 0,4 |
+| 17 "Elige tu color" remontada | 3 | 622 | 82,2 % | 19–35 % | 0,5 |
+| 12 colores | 3 | 220 | 61,0 % | — | 0 |
+| 6 dato | 6 | 182 | 62,7 % | 36–57 % | 1,6 |
+| canal (todos los Shorts) | 41 | 1.032 | — | — | — |
+Lectura: ningún formato rompe el techo de ~1.300; el bucle sube el % visto sin subir vistas. Prueba siguiente: idioma (formato 22) y mecánicas 18–20.
 
 ## Reglas de esta tabla
 - Al programar un video de un formato nuevo o en prueba, se agrega una línea al JSON (formato, id, fecha de publicación, nota).

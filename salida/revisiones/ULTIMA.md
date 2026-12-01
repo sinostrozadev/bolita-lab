@@ -1,59 +1,37 @@
-# Revisión 2026-11-26 — "buscar un viral": anatomía de outliers y 3 Shorts candidatos (privados)
+# Revisión 2026-12-01 (mar, madrugada) — mejora diaria
+
+> Orden de Santiago (30-11): "encárgate de hacer virales… aplica mejoras cada día… renderízalos desde github". Agente de mejora de Bolita Lab.
+> Datos: 68 subs, 51.449 vistas. Analytics API 01→30-11 por video (41 Shorts).
 
 ## Detectado
-- 10 de 13 Shorts outliers del nicho (1,2–60 M de vistas, mirados cuadro a cuadro) muestran un cambio de estado antes de 1 s, una regla que se entiende sin leer, un número que cambia todo el tiempo y una pregunta de resultado; 3–12 palabras en pantalla; casi todos en bucle.
-- Los nuestros: mismo cuadro de t=0 a t=10 s, 10–30 palabras, ningún número que cambie antes de 2 s, "comenta/vota" en vez de pregunta de resultado, tarjeta de marca al final.
-- Variantes del 19-11: bucle `xJqtrarA79w` 1.157 vistas con 84 % visto (récord de % visto, mismas vistas); `d5aguS65OdI` 1.000 a 18 h; remontada `JOzAjFGWNew` 493 y 0 comentarios. 67 % de las vistas del feed son de Chile.
-- Largo `Sz2GoSvspmA`: 15 vistas, 0 del feed. El modelo (AlgoRaces 1,47 M) tiene las 50 en pantalla en t=0 y elimina una cada ~30 s con cartel; el nuestro, 10 por carrera y primera eliminación a los 2:35, en español.
+- **Techo común de ~1.000–1.250 vistas en TODOS los formatos.** Mediana del canal 1.032. Por formato (mediana · % visto · subs por 1.000 vistas):
+  bucle "¿qué canción?" 1.149 · 83 % · 1,7 | adivina (dominio público) 1.231 · 66 % · 1,1 | bola vieja 1.280 · 53 % · 1,0 |
+  ritmo plano 1.298 · 51 % · 3,9 (n=2) | carrera "primer segundo" 588 · 68 % · 0,4 | "Elige tu color" 622 · 82 % · 0,5 | colores 220 · 61 % · 0 | dato 182 · 63 % · 1,6.
+  Subir el % visto al 83 % (bucle) no movió las vistas: el freno no es la retención dentro del video sino el grupo de prueba
+  (Short en español, canal chico). Los 13 outliers del nicho son en inglés y con audiencia global.
+- Prototipos: **rompe** tenía números chicos (~53 px en 1080; ilegibles en el celular); **dobla** reventaba viéndose medio
+  lleno: el "lleno" era la suma de áreas de las bolas y el montón de bolitas de 11 px se comprimía (solapes) → 72 % de "área" con el recipiente a la mitad.
+- Fusión revisada entera (fotogramas cada 0,5 s + perfil de audio): sin defectos; queda tal cual.
+- Gotcha: `videos.list` justo después de `videos.update` devuelve a veces el snippet viejo (caché). Reverificar unos segundos después.
+- Gotcha: la subida por Studio falló una vez con "no estoy en el canal" (Studio en otro canal de la cuenta); `retencion-studio.mjs` lo dejó en Bolita y el reintento pasó.
 
 ## Mejorado
-- Nada en producción (programación y plantillas existentes intactas; render de prueba de `2026-11-27-bola-bucle-ode` con `src/index.ts` OK).
+- **rompe v2** (`DAvJRCSEkUg`): 5 capas en vez de 6 (anillos más gruesos) y letra de los números con tope 86 px (antes 62; factor 1,0 del grosor): +30 % de tamaño, menos números amontonados. Semilla 1247 (drama 7,9: 1.ª rotura 0,49 s, sale a 18,9 s).
+- **dobla v2** (`Nv4cWb0UlhI`): llenado = **cobertura visual real** (rejilla de 18 px; lo solapado no cuenta doble), meta 80 %; radio mínimo 11→15 px; achique 0,88. Ahora revienta con el recipiente lleno ~85 % de alto (verificado en fotogramas). Semilla 12, estalla a 19,1 s con 741 bolas.
+- **Bucle en inglés** para A/B de idioma: The Entertainer, Minueto en Sol y Noche de paz renderizados en GitHub Actions (3 runs de ~2,5 min, 4 fragmentos).
+- `subir-viral-privado.sh` acepta `GUIONES=<carpeta>`; script nuevo `scripts/publicar-viral.mts` (título sin hashtags, descripción + hashtags, tags, idioma, localización es y publishAt en una llamada; rechaza títulos con PRUEBA/TMP).
 
 ## Herramientas exploradas
-- Navegador headless propio (Playwright) para capturar fotogramas de Shorts ajenos: `lab/viral-bolita-2026-11-26/captura.mjs` y `hoja.mjs`.
-- `scripts/hoja-viral.mts` (hoja de contacto cada 0,5 s), `scripts/meta-viral.mts` (título EN + `localizations.es` + categoría por API sin tocar privacidad), `herramientas/navegador/subir-viral-privado.sh` (subida privada sin pasar por el diario).
-- La API rechaza `defaultAudioLanguage: zxx` ("The request metadata is invalid"); Analytics no entrega impresiones/CTR ni "viewed vs swiped away".
+- YouTube Analytics API `reports.query` con `dimensions=video` (views, averageViewPercentage, subscribersGained) para la tabla por formato en una sola llamada.
+- `producir.yml` por `workflow_dispatch` con guion explícito de `contenido/prototipos/…`: 2,5 min por Short con 4 fragmentos (el PC no interviene).
 
 ## Agregado
-- Plantillas nuevas aisladas (entrada propia en `src/entradas/`): `rompe`, `dobla`, `fusion` (Shorts) y `ultimo` (largo "last one standing", sin render).
-- 3 Shorts PRIVADOS SIN FECHA: rompe `ReNiHFlxUOQ`, dobla `5pPy1ees-Jw`, fusión `gRzaiLFkrOg`. mp4 y hojas en `Descargas\bolita-prototipo\`.
-- Documento: `/home/santiago/projects/yt/_propuestas/2026-11-26-viral-bolita-lab.md`.
+- Programados (verificados por API): fusión `gRzaiLFkrOg` vie 04-12 12:00 · rompe v2 `DAvJRCSEkUg` sáb 05-12 12:00 · dobla v2 `Nv4cWb0UlhI` dom 06-12 12:00 · bucles EN: The Entertainer `FtLksXa4Xzc` mié 02-12 18:00 · Minueto en Sol `G6YFjyviEi0` vie 04-12 18:00 · Noche de paz `niS1LRuVayo` dom 06-12 18:00 (las versiones ES `1vL9XGTqwso`, `vv0pnCu23jU`, `QN4lOKkU-Zg` quedaron privadas sin fecha; no se borró nada).
+- Bloque "Mejora diaria" en `docs/PLAN-SEMANAL.md` (qué se prueba cada día hasta el dom 06-12; lecturas jue 03-12 y lun 07-12) y decisión con umbrales en `docs/DECISIONES.md`.
 
 ## Pendiente
-- Santiago: ver los 3 privados y aprobar el lanzamiento (uno por día 12:00; umbral 3.000 vistas a 48 h; duplicar solo lo que pase).
-- `dobla` v2 (el recipiente revienta viéndose medio lleno). Mecánicas sin construir: pincho que mata + cementerio; lista de 6 canciones.
-- Largo `ultimo`: primera prueba de 90 s y revisión visual (comandos en el documento §5.3). Carátulas GPT pedidas 26-11 11:34, sin llegar a las 15:20.
-- Decidir inglés por defecto en texto y títulos.
-
----
-
-# Revisión 2026-11-26 noche — hito del jueves: semana lun 30-11 → dom 06-12 asegurada
-
-## Detectado
-- Lectura de 48 h de las dos apuestas de Shorts de la semana 23→29: "¿Qué canción toca la bolita?" (bucle) gana. Para Elisa `xJqtrarA79w` 1.157 vistas (84 % visto) y Montaña `d5aguS65OdI` 1.000 a 1 día. "Elige tu color" con remontada `JOzAjFGWNew` hizo 493 vistas y 0 comentarios. Por eso la semana 30-11 → 06-12 va entera con bucle.
-- El revisor independiente rechazó 2 de 6 guiones en la ronda 1, y ninguno por la melodía. "Estrellita" (Mozart K. 265) quedó fuera por ser canción infantil (riesgo de que YouTube marque el canal como "hecho para niños", B9). "Noche de paz" quedó fuera porque el sufijo del título ("ya huele a diciembre") regalaba la respuesta (B3).
-- La autocorrelación casera confunde la altura cuando dos notas se pisan (quintas y la campana, que suena largo) y da falsos fallos. Goertzel, que mide si la nota esperada domina a sus vecinas y tiene ataque, sí sirve para revisar el audio de un render.
-- El piloto estaba en Studio de En Números Rojos ("Oops, you don't have permission" en la URL de Bolita). El `subir-studio.mjs` de Bolita no asegura el canal por sí solo.
-
-## Mejorado
-- Melodías verificadas por script contra el MIDI de dominio público de Mutopia, con la voz superior por instante de ataque. Cada ficha queda en `contenido/partituras/bucle-<slug>.json` con la fuente, el pasaje, la transposición y los nombres de las notas.
-- Estrellita reemplazada por la Marcha nupcial de Mendelssohn, aprobada en la ronda 2. Noche de paz pasó a "· ¿la sabes?", también aprobada en la ronda 2.
-- Renders hechos en local con `flock -w 7200 /tmp/bolita-render.lock` (≈ 1 min por Short, disco C: 9–10 GB libres). Para estos Shorts conviene más que la nube, que obliga a hacer push y luego bajar el artifact.
-
-## Herramientas exploradas
-- Parser MIDI en Python puro (sin pip) y extractor de la voz superior. Están en el scratchpad de la sesión, que se borra; la receta va en la skill `guiones-de-video`.
-- Revisión de audio de un render con Goertzel: nota esperada frente a ±1–2 semitonos, más el ataque. Dio 28/28, 72/72, 27/27, 64/64 y 37/37. En la campana (Noche de paz) dio 44/46: dos notas de paso cortas quedan tapadas por la cola de la nota anterior, aunque el ataque sí está.
-- La búsqueda de Mutopia (`make-table.cgi?searchingfor=`) no tiene Jingle Bells, Cascanueces ni Can-can. Sí tiene Joplin, Mendelssohn, Gruber, Brahms, el Minueto BWV Anh. 114 y Greensleeves.
-
-## Agregado
-- 6 guiones de bucle con su veredicto en `salida/revisiones/guiones/`: Marcha nupcial, The Entertainer, Canción de cuna de Brahms, Minueto en Sol, Greensleeves y Noche de paz. Los 6 tienen mp4 en la bandeja y su hoja de contacto.
-- `salida/tmp/subir-semana-2026-11-30.sh`: sube los 6 con un solo lock del piloto. Asegura el canal con `retencion-studio.mjs` y comprueba `#entity-name` antes de cada subida.
-- Estrellita queda en `contenido/reserva/` (descartada por B9).
-
-- **Programados y verificados por API** (private + publishAt 21:00Z = 18:00 Chile): mar 01 `GvE6pD-WxdY`, mié 02 `1vL9XGTqwso`, jue 03 `uc8gE2EvEfE`, vie 04 `vv0pnCu23jU`, sáb 05 `UEQ4WMUfhbo`, dom 06 `QN4lOKkU-Zg`. Con esto la semana lun 30-11 → dom 06-12 queda completa (lun 30 `JR6eqkaAoBI` ya estaba).
-
-## Pendiente
-- Comentario fijado con la respuesta el día de salida de cada bucle (la API da 403 en videos privados): Marcha nupcial (01-12), The Entertainer (02-12), Canción de cuna de Brahms (03-12), Minueto en Sol de Petzold/Bach (04-12), Greensleeves (05-12) y Noche de paz (06-12). Para leer la respuesta: `contenido/partituras/bucle-*.json`.
-- `herramientas/navegador/retencion-studio.mjs` imprime en "stayed" el % de "Swiped away", porque Studio pone el número ANTES de la etiqueta. Hay que arreglar la regex antes de la lectura del 28-11 y del 03-12. Los valores del 12-11 en `docs/FORMATOS.md` pueden estar invertidos.
-- Lectura del largo `Sz2GoSvspmA` el sáb 28-11. Decisión de Santiago sobre los 3 prototipos (ranuras de vie 04 y sáb 05 a las 12:00 reservadas).
-- El piloto quedó en Studio de Bolita Lab: la próxima sesión de otro canal tiene que volver a asegurar el suyo.
+- **Comentarios fijados de los bucles:** el día de salida se fija solo la PREGUNTA (sin revelar la canción); la respuesta se fija al día siguiente (decisión de la sesión principal, 01-12). En los EN, la pregunta en inglés. Respuestas en `contenido/partituras/bucle-*.json`. La API da 403 en privados: se hace tras publicarse.
+- Tokens OAuth vencen el mié 02-12 ~22:27: los renueva la sesión principal, no el agente del canal.
+- Lectura parcial del idioma jue 03-12 ≥ 20:00; final lun 07-12 20:00 (umbrales en DECISIONES 01-12).
+- fusion/rompe/dobla aún no se renderizan en la nube (entrada propia; `producir.yml` solo conoce las plantillas del diario). Siguiente paso técnico si alguna mecánica pasa el umbral.
+- Siguiente mejora en cola si el idioma no mueve la aguja: cambio de estado visible antes de 1 s en el bucle (contador de notas o figura que se dibuja).
