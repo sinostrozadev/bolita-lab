@@ -1,0 +1,60 @@
+{
+  "plantilla": "rompe",
+  "id": "2026-12-08-rompe-espiral",
+  "titulo": "Can the ball escape the spiral? 🌀💥",
+  "descripcion": "A ball trapped inside 6 layers. Every hit takes life off a brick. Will it break out?",
+  "hashtags": [
+    "#satisfying",
+    "#simulation",
+    "#asmr",
+    "#bouncingball",
+    "#shorts"
+  ],
+  "localizaciones": {
+    "es": {
+      "titulo": "¿Logra escapar de la espiral? 🌀💥",
+      "descripcion": "Una bola atrapada en 6 capas. Cada golpe le quita vida a un ladrillo. ¿Logra salir?"
+    }
+  },
+  "props": {
+    "id": "2026-12-08-rompe-espiral",
+    "texto": "Can it escape the spiral?",
+    "forma": "espiral",
+    "paleta": "fuego",
+    "capas": 6,
+    "vidas": [
+      2,
+      4,
+      12,
+      32,
+      64,
+      128
+    ],
+    "danos": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "ladrillos": [
+      4,
+      5,
+      5,
+      6,
+      6,
+      7
+    ],
+    "velocidades": [
+      1250,
+      1650,
+      2100,
+      2700,
+      3300,
+      3900
+    ],
+    "giro": 0.4,
+    "semilla": 339
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "plantilla": "rompe",
+  "id": "2026-12-12-rompe-1-a-1024",
+  "titulo": "1 to 1024: will the ball break out? 💥",
+  "descripcion": "A ball trapped inside 6 layers. Every hit takes life off a brick. Will it break out?",
+  "hashtags": [
+    "#satisfying",
+    "#simulation",
+    "#asmr",
+    "#bouncingball",
+    "#shorts"
+  ],
+  "localizaciones": {
+    "es": {
+      "titulo": "Del 1 al 1024: ¿logra salir? 💥",
+      "descripcion": "Una bola atrapada en 6 capas. Cada golpe le quita vida a un ladrillo. ¿Logra salir?"
+    }
+  },
+  "props": {
+    "id": "2026-12-12-rompe-1-a-1024",
+    "texto": "1 to 1024. Break out?",
+    "forma": "ladrillos",
+    "paleta": "neon",
+    "capas": 6,
+    "vidas": [
+      1,
+      4,
+      16,
+      64,
+      256,
+      1024
+    ],
+    "danos": [
+      1,
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "ladrillos": [
+      4,
+      5,
+      5,
+      6,
+      6,
+      7
+    ],
+    "velocidades": [
+      1200,
+      1550,
+      1950,
+      2450,
+      3050,
+      3700
+    ],
+    "giro": 0.4,
+    "semilla": 238
+  }
+}

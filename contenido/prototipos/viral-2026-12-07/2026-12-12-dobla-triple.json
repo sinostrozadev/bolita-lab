@@ -1,0 +1,30 @@
+{
+  "plantilla": "dobla",
+  "id": "2026-12-12-dobla-triple",
+  "titulo": "Every bounce TRIPLES the balls… how fast does it fill? 🤯",
+  "descripcion": "One ball. Every time a ball hits the wall, it splits in three. 1 → 3 → 9 → 27 → … How long until the container is full? Real physics, no editing tricks.",
+  "hashtags": [
+    "#satisfying",
+    "#simulation",
+    "#asmr",
+    "#bouncingball",
+    "#shorts"
+  ],
+  "localizaciones": {
+    "es": {
+      "titulo": "Cada rebote TRIPLICA las bolitas… ¿qué tan rápido se llena? 🤯",
+      "descripcion": "Una bola. Cada vez que una bola choca con la pared, se parte en tres. 1 → 3 → 9 → 27 → … ¿Cuánto falta para que se llene? Física real, sin trucos."
+    }
+  },
+  "props": {
+    "id": "2026-12-12-dobla-triple",
+    "gancho": "Every bounce = ×3",
+    "forma": "cuadrado",
+    "paleta": "hielo",
+    "regla": "x3",
+    "radio": 44,
+    "achique": 0.78,
+    "tonica": 62,
+    "semilla": 16
+  }
+}

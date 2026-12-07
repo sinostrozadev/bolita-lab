@@ -8,6 +8,33 @@
 > **Manda el bloque JSON del final** (lo leen `estado.mts` y el panel de Santiago); la tabla es su vista legible.
 > Meta de calidad contra la que se mide cada ranura: `docs/META-REFERENTE.md`.
 
+## 🔒 Semana lun 2026-12-07 → dom 2026-12-13 (armada el lun 07 00:30–01:00; el ritual del jue 03 NO corrió)
+
+> Lectura del 07-12 (detalle en `docs/DECISIONES.md` y `docs/FORMATOS.md`): **idioma sin efecto** (mediana bucle EN 1.140 vs ES 1.108; EN retiene peor) → el bucle vuelve
+> al español. **rompe v2 pasa** (3.099 vistas a ~36 h, se queda 63 %), **dobla v2 pasa por trayectoria** (2.325 a ~12 h, 56 %), **fusión se mata** (1.355 a 60 h, 33 %).
+> Las 3 versiones ES privadas de los bucles (Entertainer, Minueto, Noche de paz) se programaron sin render nuevo; las 7 mecánicas se renderizaron en local
+> (`flock /tmp/bolita-render.lock`, ~1,5 min c/u) y se subieron por Studio + `publicar-viral.mts`. **Sin largo** esta semana (ver DECISIONES 07-12).
+
+| Ranura | Formato | Estado |
+|---|---|---|
+| lun 12-07 18:00 | Short · Bucle ES · The Entertainer (Joplin) | programado `1vL9XGTqwso` (publishAt verificado API 07-12) |
+| mar 12-08 18:00 | Short · Rompe · espiral, paleta fuego, 6 capas (EN) | programado `lnO6_7FBrjk` (publishAt verificado API 07-12) |
+| mié 12-09 18:00 | Short · Bucle ES · Minueto en Sol (BWV Anh. 114) | programado `vv0pnCu23jU` (publishAt verificado API 07-12) |
+| jue 12-10 18:00 | Short · Dobla · hexágono, paleta fuego, ×2 (EN) | programado `j9LFNstT7iQ` (publishAt verificado API 07-12) |
+| vie 12-11 12:00 | Short · Rompe · hielo, vidas ×3, 6 capas (EN) | programado `LmJr4vGanDw` (publishAt verificado API 07-12) |
+| vie 12-11 18:00 | Short · Bucle ES · Noche de paz (Gruber), campana | programado `QN4lOKkU-Zg` (publishAt verificado API 07-12) |
+| sáb 12-12 12:00 | Short · Dobla · cuadrado, hielo, ×3 TRIPLES (EN) | programado `ZjzH0urhe2c` (publishAt verificado API 07-12) |
+| sáb 12-12 18:00 | Short · Rompe · 1 → 1024, neón, 6 capas (EN) | programado `WwyxlibW_1k` (publishAt verificado API 07-12) |
+| dom 12-13 12:00 | Short · Dobla · octógono, neón, ×2 (EN) | programado `GdaC1ae6KQM` (publishAt verificado API 07-12) |
+| dom 12-13 18:00 | Short · Rompe · 7 capas, arcoíris (EN) | programado `yW3y30V65KM` (publishAt verificado API 07-12) |
+
+**Comentarios fijados:** bucles → la pregunta el día de salida (sin revelar), la respuesta al día siguiente (respuestas en `contenido/partituras/bucle-*.json`);
+mecánicas → pregunta "Did it break out? / Will it fill up?" el día de salida. La API da 403 en privados: se publican tras la hora de salida.
+**Semana siguiente lun 14 → dom 20 (borrador, se cierra en el ritual del jue 10-12 17:00):** 18:00 diario + 12:00 vie–dom. Si rompe/dobla sostienen
+≥ 3.000: 2 mecánicas/día (12:00 y 18:00) variando forma/paleta/regla, bucle ES solo lun/mié/vie con melodías nuevas verificadas contra MIDI
+(candidatas navideñas de dominio público: Jingle Bells, Cascanueces – Hada de azúcar, Adeste fideles; hay que extraerlas de Mutopia). Si caen al techo: bucle diario + 1 mecánica nueva de outliers.
+**Lecturas:** jue 10-12 20:00 (espiral mar 08 a 48 h; dobla v2 reconfirmada ≥ 3.000) · lun 14-12 (lote: rompe/dobla ≥ 3.000 en 2 de 3 → 2/día y bucle a 3/semana).
+
 ## 🔒 Hito del jue 2026-11-26 → semana asegurada lun 2026-11-30 → dom 2026-12-06
 
 > Ritual hecho el jue 26-11 noche (agente de producción). **Cierre de la semana 23→29 (lectura de 48 h):** gana el bucle
@@ -237,16 +264,16 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
   "version": 1,
   "canal": "bolita-lab",
   "zona": "America/Santiago",
-  "actualizado": "2026-11-27T02:00:00Z",
+  "actualizado": "2026-12-07T04:00:00Z",
   "semanas": [
     {
-      "inicio": "2026-11-23",
-      "fin": "2026-11-29",
+      "inicio": "2026-12-07",
+      "fin": "2026-12-13",
       "rol": "en-curso"
     },
     {
-      "inicio": "2026-11-30",
-      "fin": "2026-12-06",
+      "inicio": "2026-12-14",
+      "fin": "2026-12-20",
       "rol": "siguiente"
     }
   ],
@@ -1253,6 +1280,166 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
       "videoId": "Nv4cWb0UlhI",
       "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
       "porQue": "mecánicas con evidencia en outliers (romper/duplicar/fusión); umbral ≥ 3.000 vistas a 48 h o se queda ≥ 65 %",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-07",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "bola",
+      "tema": "Bucle ES · The Entertainer (Joplin)",
+      "tipo": "evergreen",
+      "serie": "bucle-que-cancion",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/guiones/2026-12-02-bola-bucle-entertainer.json",
+      "videoId": "1vL9XGTqwso",
+      "referente": "bucle ¿qué canción? (mejor formato ES de noviembre)",
+      "porQue": "lectura 07-12: idioma sin efecto, el bucle vuelve al español",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-08",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "rompe",
+      "tema": "Rompe · espiral, paleta fuego, 6 capas (EN)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/prototipos/viral-2026-12-07/2026-12-08-rompe-espiral.json",
+      "videoId": "lnO6_7FBrjk",
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "lectura 07-12: rompe/dobla pasan el umbral (2–3× el techo de ~1.100)",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-09",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "bola",
+      "tema": "Bucle ES · Minueto en Sol (BWV Anh. 114)",
+      "tipo": "evergreen",
+      "serie": "bucle-que-cancion",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/guiones/2026-12-04-bola-bucle-minueto-sol.json",
+      "videoId": "vv0pnCu23jU",
+      "referente": "bucle ¿qué canción? (mejor formato ES de noviembre)",
+      "porQue": "lectura 07-12: idioma sin efecto, el bucle vuelve al español",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-10",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "dobla",
+      "tema": "Dobla · hexágono, paleta fuego, ×2 (EN)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/prototipos/viral-2026-12-07/2026-12-10-dobla-hexagono.json",
+      "videoId": "j9LFNstT7iQ",
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "lectura 07-12: rompe/dobla pasan el umbral (2–3× el techo de ~1.100)",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-11",
+      "hora": "12:00",
+      "formato": "short",
+      "plantilla": "rompe",
+      "tema": "Rompe · hielo, vidas ×3, 6 capas (EN)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/prototipos/viral-2026-12-07/2026-12-11-rompe-hielo.json",
+      "videoId": "LmJr4vGanDw",
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "lectura 07-12: rompe/dobla pasan el umbral (2–3× el techo de ~1.100)",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-11",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "bola",
+      "tema": "Bucle ES · Noche de paz (Gruber), campana",
+      "tipo": "evergreen",
+      "serie": "bucle-que-cancion",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/guiones/2026-12-06-bola-bucle-noche-de-paz.json",
+      "videoId": "QN4lOKkU-Zg",
+      "referente": "bucle ¿qué canción? (mejor formato ES de noviembre)",
+      "porQue": "lectura 07-12: idioma sin efecto, el bucle vuelve al español",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-12",
+      "hora": "12:00",
+      "formato": "short",
+      "plantilla": "dobla",
+      "tema": "Dobla · cuadrado, hielo, ×3 TRIPLES (EN)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/prototipos/viral-2026-12-07/2026-12-12-dobla-triple.json",
+      "videoId": "ZjzH0urhe2c",
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "lectura 07-12: rompe/dobla pasan el umbral (2–3× el techo de ~1.100)",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-12",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "rompe",
+      "tema": "Rompe · 1 → 1024, neón, 6 capas (EN)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/prototipos/viral-2026-12-07/2026-12-12-rompe-1-a-1024.json",
+      "videoId": "WwyxlibW_1k",
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "lectura 07-12: rompe/dobla pasan el umbral (2–3× el techo de ~1.100)",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-13",
+      "hora": "12:00",
+      "formato": "short",
+      "plantilla": "dobla",
+      "tema": "Dobla · octógono, neón, ×2 (EN)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/prototipos/viral-2026-12-07/2026-12-13-dobla-octogono.json",
+      "videoId": "GdaC1ae6KQM",
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "lectura 07-12: rompe/dobla pasan el umbral (2–3× el techo de ~1.100)",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-13",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "rompe",
+      "tema": "Rompe · 7 capas, arcoíris (EN)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/prototipos/viral-2026-12-07/2026-12-13-rompe-7-capas.json",
+      "videoId": "yW3y30V65KM",
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "lectura 07-12: rompe/dobla pasan el umbral (2–3× el techo de ~1.100)",
       "bloqueo": null
     }
   ]

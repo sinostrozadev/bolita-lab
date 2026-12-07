@@ -1,37 +1,29 @@
-# Revisión 2026-12-01 (mar, madrugada) — mejora diaria
+# Revisión 2026-12-07 (lun, madrugada) — semana 07→13 armada y lectura de la prueba de idioma + mecánicas
 
-> Orden de Santiago (30-11): "encárgate de hacer virales… aplica mejoras cada día… renderízalos desde github". Agente de mejora de Bolita Lab.
-> Datos: 68 subs, 51.449 vistas. Analytics API 01→30-11 por video (41 Shorts).
+> El ritual del jue 03 no corrió: a las 00:30 del lun 07 no había nada programado para la semana. Agente de Bolita Lab (orden de Santiago: "pon a generar todos los videos de la semana").
 
 ## Detectado
-- **Techo común de ~1.000–1.250 vistas en TODOS los formatos.** Mediana del canal 1.032. Por formato (mediana · % visto · subs por 1.000 vistas):
-  bucle "¿qué canción?" 1.149 · 83 % · 1,7 | adivina (dominio público) 1.231 · 66 % · 1,1 | bola vieja 1.280 · 53 % · 1,0 |
-  ritmo plano 1.298 · 51 % · 3,9 (n=2) | carrera "primer segundo" 588 · 68 % · 0,4 | "Elige tu color" 622 · 82 % · 0,5 | colores 220 · 61 % · 0 | dato 182 · 63 % · 1,6.
-  Subir el % visto al 83 % (bucle) no movió las vistas: el freno no es la retención dentro del video sino el grupo de prueba
-  (Short en español, canal chico). Los 13 outliers del nicho son en inglés y con audiencia global.
-- Prototipos: **rompe** tenía números chicos (~53 px en 1080; ilegibles en el celular); **dobla** reventaba viéndose medio
-  lleno: el "lleno" era la suma de áreas de las bolas y el montón de bolitas de 11 px se comprimía (solapes) → 72 % de "área" con el recipiente a la mitad.
-- Fusión revisada entera (fotogramas cada 0,5 s + perfil de audio): sin defectos; queda tal cual.
-- Gotcha: `videos.list` justo después de `videos.update` devuelve a veces el snippet viejo (caché). Reverificar unos segundos después.
-- Gotcha: la subida por Studio falló una vez con "no estoy en el canal" (Studio en otro canal de la cuenta); `retencion-studio.mjs` lo dejó en Bolita y el reintento pasó.
+- **Idioma sin efecto:** bucle EN (mié/vie/dom) mediana 1.140 vistas, se queda 41–43 %; bucle ES (mar/jue/sáb) mediana 1.108, se queda 47–54 %. EN/ES = 1,03 → el idioma no es la palanca; EN retiene peor.
+- **Dos mecánicas rompen el techo de ~1.100 por primera vez:** rompe v2 `DAvJRCSEkUg` 3.099 vistas a ~36 h (se queda 63,3 %); dobla v2 `Nv4cWb0UlhI` 2.325 a ~12 h (55,7 %; 2,5 K una hora después). Fusión `gRzaiLFkrOg` 1.355 a 60 h (32,6 %) → se mata.
+- `dobla` con regla ×3 llena demasiado rápido: el estallido cae a ~13–14 s con cualquier radio/achique (criterio de búsqueda pide 15,5–20 s). Se aceptó (video de 15 s).
+- `rompe` forma `anillos` es determinista (todas las semillas dan lo mismo) y sin "casi" → mal puntaje de drama; se reemplazó por ladrillos de 7 capas.
+- Studio quedó varias veces en el canal En Números Rojos mientras subíamos (otro proceso usa el piloto sin lock y navega a páginas de comentarios): 2 subidas fallaron con "no estoy en el canal".
+- Comentarios de la semana pasada al día (pregunta + respuesta en los 6 bucles y comentario en las 3 mecánicas, verificado por API).
 
 ## Mejorado
-- **rompe v2** (`DAvJRCSEkUg`): 5 capas en vez de 6 (anillos más gruesos) y letra de los números con tope 86 px (antes 62; factor 1,0 del grosor): +30 % de tamaño, menos números amontonados. Semilla 1247 (drama 7,9: 1.ª rotura 0,49 s, sale a 18,9 s).
-- **dobla v2** (`Nv4cWb0UlhI`): llenado = **cobertura visual real** (rejilla de 18 px; lo solapado no cuenta doble), meta 80 %; radio mínimo 11→15 px; achique 0,88. Ahora revienta con el recipiente lleno ~85 % de alto (verificado en fotogramas). Semilla 12, estalla a 19,1 s con 741 bolas.
-- **Bucle en inglés** para A/B de idioma: The Entertainer, Minueto en Sol y Noche de paz renderizados en GitHub Actions (3 runs de ~2,5 min, 4 fragmentos).
-- `subir-viral-privado.sh` acepta `GUIONES=<carpeta>`; script nuevo `scripts/publicar-viral.mts` (título sin hashtags, descripción + hashtags, tags, idioma, localización es y publishAt en una llamada; rechaza títulos con PRUEBA/TMP).
+- Variantes de las mecánicas ganadoras con semilla buscada por drama: rompe espiral/fuego (puntaje 4,6), hielo ×3 (2,8), 1→1024 neón (2,8), 7 capas arcoíris (−1,6); dobla hexágono/fuego (8,4), ×3 cuadrado/hielo, octógono/neón (8,1). Hojas de contacto revisadas una por una (`salida/pruebas/viral/*-hoja.jpg`).
+- El bucle vuelve al español reutilizando las 3 versiones ES ya subidas (sin render ni gasto de cupo de subida).
 
 ## Herramientas exploradas
-- YouTube Analytics API `reports.query` con `dimensions=video` (views, averageViewPercentage, subscribersGained) para la tabla por formato en una sola llamada.
-- `producir.yml` por `workflow_dispatch` con guion explícito de `contenido/prototipos/…`: 2,5 min por Short con 4 fragmentos (el PC no interviene).
+- `scripts/listar-subidas.mts` (nuevo): últimas N subidas del canal con estado, publishAt, vistas y duración en una pasada (uploads playlist + videos.list).
+- Búsqueda en Mutopia por curl para melodías navideñas: el buscador no devuelve resultados por curl; el listado por compositor (`make-table.cgi?Composer=Traditional`) sí, pero no trae Jingle Bells. Queda para el ritual del jue.
 
 ## Agregado
-- Programados (verificados por API): fusión `gRzaiLFkrOg` vie 04-12 12:00 · rompe v2 `DAvJRCSEkUg` sáb 05-12 12:00 · dobla v2 `Nv4cWb0UlhI` dom 06-12 12:00 · bucles EN: The Entertainer `FtLksXa4Xzc` mié 02-12 18:00 · Minueto en Sol `G6YFjyviEi0` vie 04-12 18:00 · Noche de paz `niS1LRuVayo` dom 06-12 18:00 (las versiones ES `1vL9XGTqwso`, `vv0pnCu23jU`, `QN4lOKkU-Zg` quedaron privadas sin fecha; no se borró nada).
-- Bloque "Mejora diaria" en `docs/PLAN-SEMANAL.md` (qué se prueba cada día hasta el dom 06-12; lecturas jue 03-12 y lun 07-12) y decisión con umbrales en `docs/DECISIONES.md`.
+- Semana 07→13 programada (10 Shorts, publishAt verificado por API): ver tabla en `docs/PLAN-SEMANAL.md`.
+- Decisión con números en `docs/DECISIONES.md` (07-12) y medición en `docs/FORMATOS.md`.
 
 ## Pendiente
-- **Comentarios fijados de los bucles:** el día de salida se fija solo la PREGUNTA (sin revelar la canción); la respuesta se fija al día siguiente (decisión de la sesión principal, 01-12). En los EN, la pregunta en inglés. Respuestas en `contenido/partituras/bucle-*.json`. La API da 403 en privados: se hace tras publicarse.
-- Tokens OAuth vencen el mié 02-12 ~22:27: los renueva la sesión principal, no el agente del canal.
-- Lectura parcial del idioma jue 03-12 ≥ 20:00; final lun 07-12 20:00 (umbrales en DECISIONES 01-12).
-- fusion/rompe/dobla aún no se renderizan en la nube (entrada propia; `producir.yml` solo conoce las plantillas del diario). Siguiente paso técnico si alguna mecánica pasa el umbral.
-- Siguiente mejora en cola si el idioma no mueve la aguja: cambio de estado visible antes de 1 s en el bucle (contador de notas o figura que se dibuja).
+- **Comentarios fijados** de esta semana (la API da 403 en privados): bucle de hoy `1vL9XGTqwso` → pregunta tras las 18:00, respuesta ("Era The Entertainer de Scott Joplin") el mar 08; igual con Minueto (mié/jue) y Noche de paz (vie/sáb); mecánicas → pregunta el día de salida.
+- Reconfirmar dobla v2 ≥ 3.000 a 48 h (mar 08 ~12:00).
+- Melodías nuevas verificadas contra MIDI para el bucle de la semana 14→20 (ritual del jue 10).
+- Sin largo esta semana (decisión: no repetir el de eliminación; candidato si las mecánicas sostienen: compilación de rondas de rompe).

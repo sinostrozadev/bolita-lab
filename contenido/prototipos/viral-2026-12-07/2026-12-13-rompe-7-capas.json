@@ -1,0 +1,64 @@
+{
+  "plantilla": "rompe",
+  "id": "2026-12-13-rompe-7-capas",
+  "titulo": "7 layers, 1 ball: will it break out? 💥",
+  "descripcion": "A ball trapped inside 7 layers. Every hit takes life off a brick. Will it break out?",
+  "hashtags": [
+    "#satisfying",
+    "#simulation",
+    "#asmr",
+    "#bouncingball",
+    "#shorts"
+  ],
+  "localizaciones": {
+    "es": {
+      "titulo": "7 capas, 1 bola: ¿logra salir? 💥",
+      "descripcion": "Una bola atrapada en 7 capas. Cada golpe le quita vida a un ladrillo. ¿Logra salir?"
+    }
+  },
+  "props": {
+    "id": "2026-12-13-rompe-7-capas",
+    "texto": "7 layers. Will it escape?",
+    "forma": "ladrillos",
+    "paleta": "arcoiris",
+    "capas": 7,
+    "vidas": [
+      2,
+      4,
+      8,
+      24,
+      48,
+      96,
+      192
+    ],
+    "danos": [
+      1,
+      2,
+      2,
+      6,
+      12,
+      24,
+      48
+    ],
+    "velocidades": [
+      1250,
+      1550,
+      1900,
+      2300,
+      2750,
+      3250,
+      3800
+    ],
+    "giro": 0.35,
+    "semilla": 373,
+    "ladrillos": [
+      4,
+      4,
+      5,
+      5,
+      6,
+      6,
+      7
+    ]
+  }
+}

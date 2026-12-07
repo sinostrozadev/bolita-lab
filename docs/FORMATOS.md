@@ -173,6 +173,18 @@ Otros (30-11): bucle "¿Qué canción toca la bolita?" 56,4 / 54,4 / 54,4 / 60,5
 | canal (todos los Shorts) | 41 | 1.032 | — | — | — |
 Lectura: ningún formato rompe el techo de ~1.300; el bucle sube el % visto sin subir vistas. Prueba siguiente: idioma (formato 22) y mecánicas 18–20.
 
+### 2026-12-07 — Lectura A/B de idioma (bucle) y mecánicas de outliers (vistas Data API + "se queda" de Studio)
+
+| Video | Formato | Publicado | Vistas | Se queda |
+|---|---|---|---|---|
+| `DAvJRCSEkUg` | rompe v2 (EN) | sáb 05 12:00 | 3.099 (~36 h) | 63,3 % |
+| `Nv4cWb0UlhI` | dobla v2 (EN) | dom 06 12:00 | 2.325 (~12 h) | 55,7 % |
+| `gRzaiLFkrOg` | fusión 2048 (EN) | vie 04 12:00 | 1.355 (~60 h) | 32,6 % |
+| `FtLksXa4Xzc` · `G6YFjyviEi0` · `niS1LRuVayo` | bucle EN | mié/vie/dom 18:00 | 1.258 · 1.050 · 1.140 | 42,4 · 41,4 · 43,3 % |
+| `GvE6pD-WxdY` · `uc8gE2EvEfE` · `UEQ4WMUfhbo` | bucle ES | mar/jue/sáb 18:00 | 1.215 · 1.085 · 1.108 | 52,1 · 54,1 · 47,0 % |
+
+Veredicto: **rompe ✅, dobla ✅ (por trayectoria), fusión ❌ (se mata), idioma = sin efecto → bucle en español.** Decisión completa en `docs/DECISIONES.md` (07-12).
+
 ## Reglas de esta tabla
 - Al programar un video de un formato nuevo o en prueba, se agrega una línea al JSON (formato, id, fecha de publicación, nota).
 - Un formato nuevo entra a la tabla de formatos con "prototipo" y pasa a "en prueba" con su primer video publicado.
