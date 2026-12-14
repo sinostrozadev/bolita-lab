@@ -1,0 +1,70 @@
+# Después de subir (solo videos que subió la nube: registro salida/subidas/<clave>.json con subidoAqui=true):
+#   1) tras-estreno: cuando el video ya es público (ventana 48 h desde publishAt), publica la pregunta del guion como
+#      comentario (commentThreads.insert, 50 u.). FIJARLO no existe en la API: sigue siendo Studio (piloto) o una sesión.
+#   2) desprogramar: si un registro trae "desprogramar": "<motivo>" (lo escribe la revisión diaria de hojas,
+#      prompts/revision-hojas.md, o una sesión), deja el video PRIVADO SIN FECHA con "(revisar)" en el título y abre un
+#      issue de aviso. Nunca borra. Si el video ya es público no lo toca (decide una sesión).
+name: Tras estreno (comentario y desprogramar)
+
+on:
+  schedule:
+    - cron: '7 * * * *' # cada hora, 7 min después de las ranuras en punto
+  push:
+    branches: [master]
+    paths:
+      - 'salida/subidas/**' # una marca "desprogramar" pusheada por la rutina de revisión (los commits del bot no disparan)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: tras-estreno
+  cancel-in-progress: false
+
+jobs:
+  tras-estreno:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+      YOUTUBE_CLIENT_JSON: ${{ secrets.YOUTUBE_CLIENT_JSON }}
+      YT_CANAL_ID: UCi1_1_ItZCLY4axLshZcuZQ
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - name: ¿Hay registros de subida?
+        id: hay
+        run: echo "n=$(ls salida/subidas/*.json 2>/dev/null | wc -l)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        if: steps.hay.outputs.n != '0'
+        with:
+          node-version: 22
+          cache: npm
+      - name: Dependencias
+        if: steps.hay.outputs.n != '0'
+        run: npm ci --no-audit --no-fund --ignore-scripts
+      - name: Desprogramar lo marcado
+        if: steps.hay.outputs.n != '0'
+        run: npx tsx scripts/subir-nube.mts desprogramar | tee desprogramar.log
+      - name: Comentario de estreno
+        if: steps.hay.outputs.n != '0'
+        run: npx tsx scripts/subir-nube.mts tras-estreno
+      - name: Aviso (issue) si se desprogramó algo
+        if: steps.hay.outputs.n != '0'
+        run: |
+          if grep -q '^✓ desprogramado' desprogramar.log; then
+            gh issue create -R "$GITHUB_REPOSITORY" --title "Video desprogramado por la revisión de hojas ($(TZ=America/Santiago date '+%d-%m %H:%M'))" \
+              --body "$(grep '^✓ desprogramado' desprogramar.log)
+
+          Quedó PRIVADO SIN FECHA con '(revisar)' en el título. No se borró. Una sesión decide: corregir y volver a subir, o reprogramar." || true
+          fi
+      - name: Commit de los registros
+        if: always() && steps.hay.outputs.n != '0'
+        env:
+          RAMA: master
+        run: |
+          .github/scripts/commit-bot.sh "bot: tras estreno $(TZ=America/Santiago date '+%F %H:%M')" salida/subidas

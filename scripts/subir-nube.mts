@@ -6,6 +6,9 @@
  *   npx tsx scripts/subir-nube.mts verificar <videoId> [--publicar-en <cuándo>]
  *   npx tsx scripts/subir-nube.mts ranura <ruta>          # imprime el publishAt que saldría del nombre del archivo (sin API)
  *   npx tsx scripts/subir-nube.mts canal                  # comprueba que el token es del canal esperado
+ *   npx tsx scripts/subir-nube.mts tras-estreno           # comenta la pregunta en los videos subidos AQUÍ que ya son públicos
+ *   npx tsx scripts/subir-nube.mts desprogramar           # registros con "desprogramar": "<motivo>" → privado sin fecha + "(revisar)"
+ * --hoja     ruta de la hoja de contacto (se guarda en el registro para la revisión diaria de hojas).
  *
  * --meta     json con titulo, descripcion, hashtags[], plantilla, tipo, (idioma, localizaciones, miniatura, contieneSintetico):
  *            sirve el json de bandeja o el guion mismo.
@@ -55,6 +58,7 @@ const { values: opc, positionals } = parseArgs({
     'ranura-de': { type: 'string' },
     tipo: { type: 'string' },
     miniatura: { type: 'string' },
+    hoja: { type: 'string' },
     'dry-run': { type: 'boolean', default: false },
   },
 });
@@ -153,6 +157,7 @@ const comprobarCanal = async (yt: youtube_v3.Youtube) => {
 // ---------------------------------------------------------------- metadatos
 interface Meta {
   titulo: string; descripcion?: string; hashtags?: string[]; plantilla?: string; tipo?: string;
+  comentario?: string; pregunta?: string; props?: { pregunta?: string; remate?: string };
   idioma?: string; miniatura?: string; contieneSintetico?: boolean;
   localizaciones?: Record<string, { titulo: string; descripcion?: string }>;
 }
@@ -254,11 +259,35 @@ const subirResumable = async (cli: OAuth2Client, mp4: string, cuerpo: unknown, p
 };
 
 // ---------------------------------------------------------------- idempotencia
-interface Registro { clave: string; videoId: string; titulo: string; publishAt: string; canal: string; subidoEn: string; run?: string; verificado?: Record<string, unknown> }
+interface Registro {
+  clave: string; videoId: string; titulo: string; publishAt: string; canal: string; subidoEn: string; run?: string;
+  verificado?: Record<string, unknown>;
+  /** true solo si ESTE script subió el video (no si lo encontró por título: ese lo gestiona quien lo subió). */
+  subidoAqui?: boolean;
+  /** Pregunta que tras-estreno publica como comentario al hacerse público (fijarlo sigue siendo Studio/piloto). */
+  comentario?: string | null; comentadoEn?: string; comentarioId?: string;
+  /** Hoja de contacto commiteada; la marca hojaRevisada la escribe la revisión diaria (prompts/revision-hojas.md). */
+  hoja?: string; hojaRevisada?: { en: string; ok: boolean; nota?: string };
+  /** Lo escribe la revisión de hojas (o una sesión) para que la nube lo saque de la programación; nunca se borra. */
+  desprogramar?: string; desprogramadoEn?: string;
+}
+const leerRegistros = (): Array<{ ruta: string; r: Registro }> =>
+  fs.existsSync(DIR_SUBIDAS)
+    ? fs.readdirSync(DIR_SUBIDAS).filter((f) => f.endsWith('.json')).map((f) => path.join(DIR_SUBIDAS, f)).map((ruta) => ({ ruta, r: JSON.parse(fs.readFileSync(ruta, 'utf8')) as Registro }))
+    : [];
+const escribirRegistro = (ruta: string, r: Registro) => fs.writeFileSync(ruta, JSON.stringify(r, null, 2) + '\n');
+
+/** La pregunta del comentario: campo explícito, la del guion, el remate-dilema, o el título si es pregunta. */
+const preguntaDe = (m: Meta, titulo: string): string | null => {
+  const t = (m.comentario ?? m.pregunta ?? m.props?.pregunta ?? m.props?.remate ?? '').trim();
+  if (t) return t.length > 500 ? t.slice(0, 497) + '…' : t;
+  return /\?\s*\S*$/.test(titulo) && titulo.includes('?') ? `${titulo} 👇` : null;
+};
 const rutaRegistro = (clave: string) => path.join(DIR_SUBIDAS, `${clave.replace(/[^\w.-]+/g, '_')}.json`);
 const guardarRegistro = (r: Registro) => {
   fs.mkdirSync(DIR_SUBIDAS, { recursive: true });
-  fs.writeFileSync(rutaRegistro(r.clave), JSON.stringify(r, null, 2) + '\n');
+  const previo = fs.existsSync(rutaRegistro(r.clave)) ? JSON.parse(fs.readFileSync(rutaRegistro(r.clave), 'utf8')) : {};
+  fs.writeFileSync(rutaRegistro(r.clave), JSON.stringify({ ...previo, ...r }, null, 2) + '\n');
 };
 
 /** Busca el título exacto entre las últimas 100 subidas (incluye privadas y programadas: la consulta es del dueño). */
@@ -372,7 +401,10 @@ const subir = async () => {
     console.log(`  ✓ subido https://youtu.be/${videoId}`);
   }
   // El registro va ANTES de carátula y verificación: si algo de eso falla, una segunda corrida no duplica el video.
-  guardarRegistro({ clave: opc.clave!, videoId, titulo: cuerpo.snippet!.title!, publishAt: cuando!.toISOString(), canal, subidoEn: new Date().toISOString(), run });
+  guardarRegistro({
+    clave: opc.clave!, videoId, titulo: cuerpo.snippet!.title!, publishAt: cuando!.toISOString(), canal, subidoEn: new Date().toISOString(), run,
+    subidoAqui: !previo, comentario: preguntaDe(m, cuerpo.snippet!.title!), ...(opc.hoja ? { hoja: opc.hoja } : {}),
+  });
 
   if (rutaMini && fs.existsSync(rutaMini) && !previo) {
     if (fs.statSync(rutaMini).size > 2 * 1024 * 1024) avisar(`carátula > 2 MB (${rel(rutaMini)}): thumbnails.set la rechazará`);
@@ -382,7 +414,7 @@ const subir = async () => {
   }
 
   const { res, problemas } = await verificar(yt, videoId, cuando!);
-  guardarRegistro({ clave: opc.clave!, videoId, titulo: cuerpo.snippet!.title!, publishAt: cuando!.toISOString(), canal, subidoEn: new Date().toISOString(), run, verificado: res });
+  guardarRegistro({ clave: opc.clave!, videoId, titulo: cuerpo.snippet!.title!, publishAt: cuando!.toISOString(), canal, subidoEn: new Date().toISOString(), run, verificado: res } as Registro);
   if (process.env.GITHUB_STEP_SUMMARY) {
     fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Subida ${problemas.length ? '⚠' : '✓'} ${opc.clave}\n- https://youtu.be/${videoId} · ${res.privacyStatus} · publishAt ${res.publishAt} · ${res.processingStatus}\n${problemas.map((p) => `- ✗ ${p}`).join('\n')}\n`);
   }
@@ -390,8 +422,65 @@ const subir = async () => {
   console.log(`✓ LISTO ${videoId} · private · publishAt ${res.publishAt} · ${res.processingStatus}`);
 };
 
+/** Comenta la pregunta en los videos que ESTE flujo subió y que ya son públicos (ventana: 48 h desde publishAt). */
+const trasEstreno = async () => {
+  const yt = google.youtube({ version: 'v3', auth: cliente() });
+  const ahora = Date.now();
+  let hechos = 0;
+  for (const { ruta, r } of leerRegistros()) {
+    if (!r.subidoAqui || r.comentadoEn || !r.comentario || r.desprogramar) continue;
+    const t = new Date(r.publishAt).getTime();
+    if (t > ahora || ahora - t > 48 * 3600_000) continue;
+    const v = (await yt.videos.list({ part: ['status'], id: [r.videoId] })).data.items?.[0];
+    if (!v) { avisar(`${r.clave}: el video ${r.videoId} ya no existe`); continue; }
+    if (v.status?.privacyStatus !== 'public') {
+      if (ahora - t > 3600_000) avisar(`${r.clave}: ${r.videoId} sigue ${v.status?.privacyStatus} ${Math.round((ahora - t) / 60000)} min después de su hora`);
+      continue;
+    }
+    const c = await yt.commentThreads.insert({ part: ['snippet'], requestBody: { snippet: { videoId: r.videoId, topLevelComment: { snippet: { textOriginal: r.comentario } } } } })
+      .catch((e) => { avisar(`${r.clave}: no pude comentar (${errorApi(e)})`); return null; });
+    if (!c) continue;
+    r.comentadoEn = new Date().toISOString(); r.comentarioId = c.data.id ?? undefined;
+    escribirRegistro(ruta, r); hechos++;
+    console.log(`✓ comentado ${r.videoId} (${r.clave}): ${r.comentario}  → fijarlo en Studio (piloto)`);
+  }
+  console.log(`tras-estreno: ${hechos} comentario(s)`);
+};
+
+/** Saca de la programación (privado SIN fecha, título con "(revisar)") los registros marcados con "desprogramar". Nunca borra. */
+const desprogramar = async () => {
+  const yt = google.youtube({ version: 'v3', auth: cliente() });
+  let hechos = 0;
+  for (const { ruta, r } of leerRegistros()) {
+    if (!r.desprogramar || r.desprogramadoEn) continue;
+    const v = (await yt.videos.list({ part: ['snippet', 'status'], id: [r.videoId] })).data.items?.[0];
+    if (!v) { avisar(`${r.clave}: ${r.videoId} no existe`); continue; }
+    if (v.snippet?.channelId !== process.env.YT_CANAL_ID) { avisar(`${r.clave}: ${r.videoId} es de otro canal; no se toca`); continue; }
+    if (v.status?.privacyStatus === 'public') { avisar(`${r.clave}: ${r.videoId} YA es público; no se desprograma (decide una sesión)`); continue; }
+    const titulo = /\(revisar\)$/.test(v.snippet?.title ?? '') ? v.snippet!.title! : `${(v.snippet?.title ?? '').slice(0, 90)} (revisar)`;
+    // videos.update reemplaza snippet y status completos: se conservan los campos escribibles.
+    const st = v.status ?? {};
+    await yt.videos.update({
+      part: ['snippet', 'status'],
+      requestBody: {
+        id: r.videoId,
+        snippet: { title: titulo, description: v.snippet?.description, tags: v.snippet?.tags, categoryId: v.snippet?.categoryId, defaultLanguage: v.snippet?.defaultLanguage, defaultAudioLanguage: v.snippet?.defaultAudioLanguage },
+        status: { privacyStatus: 'private', selfDeclaredMadeForKids: false, embeddable: st.embeddable, license: st.license, publicStatsViewable: st.publicStatsViewable, containsSyntheticMedia: st.containsSyntheticMedia },
+      },
+    });
+    const w = (await yt.videos.list({ part: ['status'], id: [r.videoId] })).data.items?.[0];
+    if (w?.status?.publishAt) { avisar(`${r.clave}: tras el update sigue con publishAt ${w.status.publishAt}`); continue; }
+    r.desprogramadoEn = new Date().toISOString(); escribirRegistro(ruta, r); hechos++;
+    console.log(`✓ desprogramado ${r.videoId} (${r.clave}): privado sin fecha, "${titulo}". Motivo: ${r.desprogramar}`);
+    if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `- ⏸ desprogramado ${r.videoId} (${r.clave}): ${r.desprogramar}\n`);
+  }
+  console.log(`desprogramar: ${hechos} video(s)`);
+};
+
 const main = async () => {
   switch (sub) {
+    case 'tras-estreno': return trasEstreno();
+    case 'desprogramar': return desprogramar();
     case 'subir': return subir();
     case 'verificar': {
       if (!arg1) fallar('uso: verificar <videoId> [--publicar-en <cuándo>]', 2);
@@ -405,7 +494,7 @@ const main = async () => {
       return console.log(d ? d.toISOString() : 'sin ranura en el nombre');
     }
     case 'canal': return void (await comprobarCanal(google.youtube({ version: 'v3', auth: cliente() })));
-    default: fallar('uso: subir | verificar <id> | ranura <ruta> | canal', 2);
+    default: fallar('uso: subir | verificar <id> | ranura <ruta> | canal | tras-estreno | desprogramar', 2);
   }
 };
 main().catch((e) => fallar(errorApi(e)));

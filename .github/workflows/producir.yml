@@ -340,7 +340,7 @@ jobs:
         run: |
           [ -f "$FUENTE" ] || { echo "::error::Para subir, 'guion' debe ser la RUTA del guion (la clave de idempotencia es su nombre)"; exit 1; }
           clave=$(basename "$FUENTE" .json)
-          a=(subir --meta "salida/bandeja/$ID.json" --mp4 "salida/bandeja/$ID.mp4" --clave "$clave" --tipo short)
+          a=(subir --meta "salida/bandeja/$ID.json" --mp4 "salida/bandeja/$ID.mp4" --clave "$clave" --tipo short --hoja "salida/revisiones/hojas/$ID.jpg")
           if [ -n "$PUBLICAR_EN" ]; then a+=(--publicar-en "$PUBLICAR_EN"); else a+=(--ranura-de "$FUENTE"); fi
           npx tsx scripts/subir-nube.mts "${a[@]}"
 

@@ -119,7 +119,7 @@ jobs:
           ID: ${{ steps.datos.outputs.id }}
         run: |
           clave=$(basename "$GUION" .json)
-          a=(subir --meta "$GUION" --mp4 "salida/viral/$ID.mp4" --clave "$clave" --tipo short)
+          a=(subir --meta "$GUION" --mp4 "salida/viral/$ID.mp4" --clave "$clave" --tipo short --hoja "salida/revisiones/hojas/$ID.jpg")
           if [ -n "$PUBLICAR_EN" ]; then a+=(--publicar-en "$PUBLICAR_EN"); else a+=(--ranura-de "$GUION"); fi
           npx tsx scripts/subir-nube.mts "${a[@]}"
 
