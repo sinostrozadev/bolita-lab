@@ -89,3 +89,8 @@
   → octógono y 7 capas sin edad suficiente: se leen el jue 17.
   Gotcha: la física de rompe/dobla no depende de la paleta: misma configuración + misma semilla = el mismo video con otro color. Se eligieron semillas distintas a las ya publicadas (evita "contenido reutilizado").
   **Largo: no** (sin evidencia nueva). Lectura siguiente: jue 17-12 20:00 (rompe hielo-2 lun 14 y dobla hexágono hielo mar 15 a 48–72 h).
+- 2026-12-14 · **Plantilla rompe: cifras con letra adaptativa y sin tocar el borde** (`src/plantillas/rompe/Rompe.tsx`, solo dibujo; la simulación y los radios no cambian).
+  Antes, el tamaño de letra no dependía de la cantidad de dígitos: "1024" medía ~150 px en un anillo de ~60 px, se montaba sobre los anillos vecinos y se cortaba en el borde del lienzo (x > 1080).
+  Ahora: ancho máximo por ladrillo = min(grosor·1,7; arco·0,8) medido con `measureText`. Si igual no cabe en el lienzo, la letra se achica hasta el 85 % y la cifra se corre hacia adentro (margen 14 px, considerando el pop del golpe).
+  Medido con 1→1024 (4 dígitos) y espiral (3 dígitos): ninguna cifra toca el borde en las hojas de contacto.
+  Reemplazados, con la misma semilla y configuración (física idéntica): jue 17 espiral `-oO6bpCby5U` → `WZhGn1KxvcU` y vie 18 18:00 1024 `A2lt7Zv_KPw` → `0Oh-N9IiSdo` (publishAt verificado por API). Los viejos quedaron privados, sin fecha y con "(versión anterior)". Lun–mié no se tocaron.

@@ -13,6 +13,8 @@
 - Mié 16: hielo-7 reemplazado por la 7b (vidas con máx. 3 cifras); el viejo `ho2sQkSFXlA` quedó privado, sin fecha, "(versión anterior)". No se borró nada.
 - El lote reintenta la subida pasando antes por `retencion-studio.mjs` (Switch account) bajo `piloto.lock`.
 
+- **14-12 (mejora del día):** plantilla rompe con letra adaptativa a los dígitos y cifras que nunca tocan el borde. Re-render y reemplazo del jue 17 (espiral) y del vie 18 18:00 (1024), con la misma física.
+
 ## Herramientas exploradas
 - `simular-rompe.mts --buscar` / `simular-dobla.mts --buscar` para elegir semillas por drama.
 - `hoja-viral.mts` (hoja de contacto de 40–43 fotogramas) para revisar cada Short antes de su fecha.
@@ -24,6 +26,6 @@
   VTKpEz1slCI, A2lt7Zv_KPw, fon4_GZm5wI, 7uxxktaL9Cs, V_t2G1LbSKg, RgF1_4YG2j8.
 
 ## Pendiente
-- Plantilla rompe: radio exterior más chico o letra adaptativa (3–4 cifras rozan el borde).
+- Persisten solapes puntuales entre cifras de anillos vecinos cuando coinciden en el mismo ángulo (ya pasaba antes; no es del borde).
 - Comentarios fijados el día de salida de cada Short (la API da 403 en privados).
 - Lectura jue 17-12 y semana 21→27 en el ritual de ese día (con melodías verificadas si vuelven los bucles).
