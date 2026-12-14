@@ -190,7 +190,14 @@ const dibujar = (ctx: CanvasRenderingContext2D, sim: SimRompe, pre: Precalc, f: 
     // 2026-12-01: números más grandes (antes min(grosor·0,86, arco·0,5, 62) → en el celular se leían chicos).
     return Math.min(grosor * 1.0, arco * 0.55, 86);
   };
-  const numeros: { x: number; y: number; txt: string; tam: number; pop: number }[] = [];
+  // 2026-12-14: ancho máximo del número según su ladrillo (antes no había: "1024" se montaba en los anillos vecinos y se cortaba en el borde).
+  const anchoNum = (k: number) => {
+    const c = sim.capas[k];
+    const grosor = sim.radios[k + 1] - sim.radios[k];
+    const arco = (2 * Math.PI * (sim.radios[k] + grosor / 2)) / c.n;
+    return Math.min(grosor * 1.7, arco * 0.8);
+  };
+  const numeros: { x: number; y: number; txt: string; tam: number; ancho: number; pop: number }[] = [];
   for (let k = 0; k < K; k++) {
     const c = sim.capas[k];
     const rin = sim.radios[k], rout = sim.radios[k + 1];
@@ -241,19 +248,28 @@ const dibujar = (ctx: CanvasRenderingContext2D, sim: SimRompe, pre: Precalc, f: 
       const pop = desde < 10 ? 1 - desde / 10 : 0;
       if (completo) {
         // Anillo entero: el número se repite en 4 puntos para leerse desde cualquier lado.
-        for (let q = 0; q < 4; q++) numeros.push({ x: cx + rm * Math.cos(ang + (q * Math.PI) / 2 + Math.PI / 4), y: cy + rm * Math.sin(ang + (q * Math.PI) / 2 + Math.PI / 4), txt: String(vida), tam: tamNum(k), pop });
-      } else numeros.push({ x: cx + rm * Math.cos(am), y: cy + rm * Math.sin(am), txt: String(vida), tam: tamNum(k), pop });
+        for (let q = 0; q < 4; q++) numeros.push({ x: cx + rm * Math.cos(ang + (q * Math.PI) / 2 + Math.PI / 4), y: cy + rm * Math.sin(ang + (q * Math.PI) / 2 + Math.PI / 4), txt: String(vida), tam: tamNum(k), ancho: anchoNum(k), pop });
+      } else numeros.push({ x: cx + rm * Math.cos(am), y: cy + rm * Math.sin(am), txt: String(vida), tam: tamNum(k), ancho: anchoNum(k), pop });
     }
   }
   // Números encima de todos los ladrillos.
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const MARGEN = 14;
   for (const n of numeros) {
-    const tam = n.tam * (1 + 0.35 * n.pop);
+    // Letra adaptativa al número de dígitos: el ancho (con contorno) no pasa del máximo del ladrillo.
+    ctx.font = `800 ${n.tam.toFixed(1)}px "${TIPO.display}"`;
+    const anchoRel = (ctx.measureText(n.txt).width + n.tam * 0.16) / n.tam;
+    let tam = Math.min(n.tam, n.ancho / anchoRel) * (1 + 0.35 * n.pop);
+    // Nunca toca el borde del lienzo: primero se achica (hasta 85 %), luego se corre hacia adentro.
+    const libre = Math.min(n.x, W - n.x) - MARGEN;
+    if ((tam * anchoRel) / 2 > libre) tam = Math.max(tam * 0.85, (2 * libre) / anchoRel);
+    const medio = (tam * anchoRel) / 2;
+    const x = Math.min(W - MARGEN - medio, Math.max(MARGEN + medio, n.x));
     ctx.font = `800 ${tam.toFixed(1)}px "${TIPO.display}"`;
     ctx.lineWidth = Math.max(4, tam * 0.16); ctx.strokeStyle = 'rgba(0,0,0,0.85)'; ctx.lineJoin = 'round';
-    ctx.strokeText(n.txt, n.x, n.y + tam * 0.04);
+    ctx.strokeText(n.txt, x, n.y + tam * 0.04);
     ctx.fillStyle = '#ffffff';
-    ctx.fillText(n.txt, n.x, n.y + tam * 0.04);
+    ctx.fillText(n.txt, x, n.y + tam * 0.04);
   }
 
   // Fragmentos de cada ladrillo caído (física simple, sin estado: posición = p0 + v·t + ½·g·t²).
