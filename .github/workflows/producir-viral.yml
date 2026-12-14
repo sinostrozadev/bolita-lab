@@ -128,4 +128,7 @@ jobs:
         env:
           RAMA: ${{ github.ref_name }}
         run: |
-          .github/scripts/commit-bot.sh "bot: subida $(basename "$GUION" .json)" salida/subidas
+          # + la hoja de contacto (la revisa una sesión o rutina antes de la hora; el video queda privado hasta publishAt)
+          id="${{ steps.datos.outputs.id }}"
+          if [ -f "salida/viral/$id-hoja.jpg" ]; then mkdir -p salida/revisiones/hojas && cp "salida/viral/$id-hoja.jpg" "salida/revisiones/hojas/$id.jpg"; fi
+          .github/scripts/commit-bot.sh "bot: subida $(basename "$GUION" .json)" salida/subidas "salida/revisiones/hojas/$id.jpg"
