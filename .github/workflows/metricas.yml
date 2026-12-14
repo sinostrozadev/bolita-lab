@@ -1,0 +1,40 @@
+# Métricas diarias por API (sin PC): scripts/metricas-api.mts → salida/metricas/<fecha>/api.json, commiteado por el bot.
+# Es la fuente de números para los agentes en la nube (ritual del jueves), que no tienen los secretos.
+# No reemplaza las capturas de Studio del cron local (metricas.mts): impresiones y CTR solo salen de Studio.
+name: Métricas (API)
+
+on:
+  schedule:
+    - cron: '55 9 * * *' # 06:55 en Chile (verano, UTC-3)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: metricas
+  cancel-in-progress: false
+
+jobs:
+  metricas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Dependencias
+        run: npm ci --no-audit --no-fund --ignore-scripts
+      - name: Métricas por API
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_CLIENT_JSON: ${{ secrets.YOUTUBE_CLIENT_JSON }}
+          YT_CANAL_ID: UCi1_1_ItZCLY4axLshZcuZQ
+        run: npx tsx scripts/metricas-api.mts
+      - name: Commit
+        run: |
+          .github/scripts/commit-bot.sh "bot: métricas API $(TZ=America/Santiago date +%F)" "salida/metricas/$(TZ=America/Santiago date +%F)/api.json"

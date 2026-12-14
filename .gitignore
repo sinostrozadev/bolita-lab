@@ -31,3 +31,5 @@ salida/metricas/*/fallo-*.png
 
 # Worktrees de agentes (Claude Code los crea en .claude/worktrees y los limpia solo)
 .claude/worktrees/
+# Registro de subidas por API desde Actions (scripts/subir-nube.mts): idempotencia, se commitea.
+!salida/subidas/

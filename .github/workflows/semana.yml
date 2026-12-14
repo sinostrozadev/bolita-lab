@@ -1,0 +1,83 @@
+# La semana sale sola: mira contenido/semana/ (guiones APROBADOS, nombre AAAA-MM-DD-HHMM-<plantilla>-<slug>.json, hora de Chile)
+# y despacha el render + subida de cada pieza que falte (producir-viral.yml para rompe/dobla, producir.yml para el resto de Shorts).
+# Los largos de Bolita todavía no tienen render en la nube: se listan y se dejan a la sesión local.
+# Interruptor: la variable de repo BOLITA_SUBIR_API debe valer 1; si no, SOLO lista (no despacha nada).
+#   Encender:  gh api -X POST repos/sinostrozadev/bolita-lab/actions/variables -f name=BOLITA_SUBIR_API -f value=1
+#   Apagar:    gh api -X PATCH repos/sinostrozadev/bolita-lab/actions/variables/BOLITA_SUBIR_API -f value=0
+# Idempotente: una pieza con salida/subidas/<clave>.json no se vuelve a despachar; tampoco una con run en curso
+# (se reconoce por el nombre del run, que lleva la ruta del guion). Dos fallos en 24 h → no reintenta y el job queda en rojo.
+# Un largo sin contenido/caratulas/<clave>.png espera (el push de la carátula vuelve a disparar esto).
+name: Semana (encolar render y subida)
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'contenido/semana/**'
+      - 'contenido/caratulas/**'
+  schedule:
+    - cron: '17 */3 * * *' # cada 3 h: red de seguridad (reintenta lo que falló una vez, toma lo que llegó sin push)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write # gh workflow run con GITHUB_TOKEN (workflow_dispatch sí se puede disparar con él)
+
+concurrency:
+  group: semana
+  cancel-in-progress: false
+
+jobs:
+  encolar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ACTIVO: ${{ vars.BOLITA_SUBIR_API == '1' }}
+      MAX_DESPACHOS: '8' # por corrida; el resto lo toma la siguiente (cada 3 h) para no copar los 20 runners de la cuenta
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - name: Piezas de contenido/semana
+        run: |
+          node scripts/encolar-semana.mjs --largos largo,eliminacion,quiz,relajante,torneo,largo-eliminacion,largo-quiz,largo-relajante,largo-torneo --margen-min 90 > piezas.jsonl
+          cat piezas.jsonl
+
+      - name: Despachar lo que falte
+        run: |
+          set -euo pipefail
+          for w in producir.yml producir-viral.yml; do
+            gh run list -R "$GITHUB_REPOSITORY" -w "$w" -L 100 --json displayTitle,status,conclusion,createdAt
+          done | jq -s 'add' > runs.json
+          desde=$(date -u -d '24 hours ago' +%FT%TZ)
+          despachados=0; alarma=0
+          resumen() { echo "$1" | tee -a "$GITHUB_STEP_SUMMARY"; }
+          resumen "### Semana · $(TZ=America/Santiago date '+%a %d-%m %H:%M') · interruptor BOLITA_SUBIR_API=${{ vars.BOLITA_SUBIR_API || '(sin definir)' }}"
+          while IFS= read -r p; do
+            clave=$(jq -r .clave <<<"$p"); ruta=$(jq -r .ruta <<<"$p"); tipo=$(jq -r .tipo <<<"$p")
+            estado=$(jq -r .estado <<<"$p"); ranura=$(jq -r .ranura <<<"$p"); caratula=$(jq -r .caratula <<<"$p")
+            case "$estado" in
+              subida) continue ;;
+              vencida) resumen "- · $clave: ranura pasada sin subir (no se sube fuera de hora)"; continue ;;
+              sin-ranura) resumen "- ⚠ $clave: el nombre no trae AAAA-MM-DD-HHMM; no se produce"; continue ;;
+              tarde) resumen "- ✗ $clave: sin subir y faltan < 90 min para $ranura → decide una sesión"; alarma=1; continue ;;
+            esac
+            enCurso=$(jq --arg r "$ruta" '[.[] | select((.displayTitle | contains($r)) and (.status != "completed"))] | length' runs.json)
+            fallos=$(jq --arg r "$ruta" --arg d "$desde" '[.[] | select((.displayTitle | contains($r)) and .conclusion == "failure" and .createdAt > $d)] | length' runs.json)
+            if [ "$enCurso" -gt 0 ]; then resumen "- … $clave: run en curso"; continue; fi
+            if [ "$fallos" -ge 2 ]; then resumen "- ✗ $clave: falló $fallos veces en 24 h; no se reintenta (ver los runs)"; alarma=1; continue; fi
+            if [ "$tipo" = largo ]; then resumen "- ⏸ $clave: largo de Bolita (sin render en la nube todavía): lo produce la sesión local"; continue; fi
+            if [ "$ACTIVO" != true ]; then resumen "- ○ $clave ($tipo, $ranura): pendiente; interruptor apagado, no se despacha"; continue; fi
+            if [ "$despachados" -ge "$MAX_DESPACHOS" ]; then resumen "- ○ $clave: pendiente (tope de la corrida; va en la próxima)"; continue; fi
+            plantilla=$(jq -r .plantilla <<<"$p")
+            case "$plantilla" in
+              rompe|dobla) gh workflow run producir-viral.yml -R "$GITHUB_REPOSITORY" --ref master -f guion="$ruta" -f subir=true ;;
+              *) gh workflow run producir.yml -R "$GITHUB_REPOSITORY" --ref master -f guion="$ruta" -f subir=true ;;
+            esac
+            despachados=$((despachados + 1)); resumen "- ▶ $clave ($tipo, $ranura): despachado"
+            sleep 3
+          done < piezas.jsonl
+          resumen "Despachados: $despachados"
+          exit $alarma

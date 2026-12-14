@@ -1,0 +1,131 @@
+# Shorts "virales" de Bolita Lab (plantillas rompe y dobla) en la nube: lo mismo que hacía salida/tmp/lote-*.sh en el PC,
+# sin piloto ni Studio. Un guion por run:
+#   preparar-<plantilla>.mts <guion> (física + audio, semilla del guion) → remotion render src/entradas/<plantilla>.tsx
+#   → hoja de contacto → artifact "viral-<id>-<run>" (14 días) → (si subir) subida por API privada con publishAt de la ranura,
+#   verificación y commit de salida/subidas/<guion>.json (idempotencia: si existe, no se vuelve a subir).
+# Lo despacha semana.yml (si BOLITA_SUBIR_API=1) para los guiones de contenido/semana/ con plantilla rompe o dobla; a mano siempre.
+name: Producir viral (rompe/dobla)
+run-name: ${{ format('Producir viral · {0}', inputs.guion) }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      guion:
+        description: 'Ruta del guion (ej. contenido/semana/2026-12-21-1800-rompe-hielo-4.json). El nombre AAAA-MM-DD-HHMM- da la ranura'
+        required: true
+        type: string
+      subir:
+        description: 'Subir a YouTube por API (privado + publishAt) y commitear salida/subidas/'
+        default: false
+        type: boolean
+      publicar_en:
+        description: 'Opcional: ranura "AAAA-MM-DD HH:MM" (Chile) o ISO. Vacío = del nombre del guion'
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: viral-${{ inputs.guion }}
+  cancel-in-progress: false
+
+jobs:
+  viral:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GUION: ${{ inputs.guion }}
+      BOLITA_NUBE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Dependencias
+        run: npm ci --no-audit --no-fund
+
+      - name: Caché del Chrome de Remotion
+        uses: actions/cache@v4
+        with:
+          path: node_modules/.remotion
+          key: chrome-remotion-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Chrome headless de Remotion
+        run: npx remotion browser ensure
+
+      - name: Preparar (simulación + audio)
+        id: datos
+        run: |
+          [ -f "$GUION" ] || { echo "::error::No existe $GUION"; exit 1; }
+          plantilla=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).plantilla)' "$GUION")
+          id=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).id)' "$GUION")
+          case "$plantilla" in
+            rompe) comp=Rompe ;;
+            dobla) comp=Dobla ;;
+            *) echo "::error::plantilla '$plantilla' no va por este workflow (solo rompe/dobla; el resto por producir.yml)"; exit 1 ;;
+          esac
+          inicio=$(date +%s)
+          npx tsx "scripts/preparar-$plantilla.mts" "$GUION"
+          echo "⏱ preparar: $(( $(date +%s) - inicio )) s"
+          { echo "id=$id"; echo "plantilla=$plantilla"; echo "comp=$comp"; } >> "$GITHUB_OUTPUT"
+
+      - name: Renderizar
+        env:
+          ID: ${{ steps.datos.outputs.id }}
+          PLANTILLA: ${{ steps.datos.outputs.plantilla }}
+          COMP: ${{ steps.datos.outputs.comp }}
+        run: |
+          mkdir -p salida/viral
+          cpus=$(nproc); conc=$cpus; [ "$conc" -gt 4 ] && conc=4
+          inicio=$(date +%s)
+          npx remotion render "src/entradas/$PLANTILLA.tsx" "$COMP" "salida/viral/$ID.mp4" --props="salida/trabajo/$ID.props.json" \
+            --codec=h264 --crf=18 --x264-preset=veryfast --concurrency="$conc" --timeout=180000 --log=error
+          echo "⏱ render: $(( $(date +%s) - inicio )) s"
+          ls -la salida/viral
+
+      - name: Hoja de contacto
+        continue-on-error: true
+        env:
+          ID: ${{ steps.datos.outputs.id }}
+        run: npx tsx scripts/hoja-viral.mts "salida/viral/$ID.mp4" "salida/viral/$ID-hoja.jpg"
+
+      - name: Publicar resultado como artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: viral-${{ steps.datos.outputs.id }}-${{ github.run_id }}
+          path: salida/viral/
+          retention-days: 14
+          compression-level: 0
+          if-no-files-found: warn
+
+      - name: Subir a YouTube (API, privado con publishAt) y verificar
+        id: subida
+        if: success() && inputs.subir
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_CLIENT_JSON: ${{ secrets.YOUTUBE_CLIENT_JSON }}
+          YT_CANAL_ID: UCi1_1_ItZCLY4axLshZcuZQ
+          YT_CATEGORIA_SHORT: '24'
+          YT_IDIOMA: en # como publicar-viral.mts: el guion puede traer "idioma" y "localizaciones.es"
+          YT_TAGS_EXTRA: 'bouncing ball,satisfying,simulation,physics simulation,asmr'
+          PUBLICAR_EN: ${{ inputs.publicar_en }}
+          ID: ${{ steps.datos.outputs.id }}
+        run: |
+          clave=$(basename "$GUION" .json)
+          a=(subir --meta "$GUION" --mp4 "salida/viral/$ID.mp4" --clave "$clave" --tipo short)
+          if [ -n "$PUBLICAR_EN" ]; then a+=(--publicar-en "$PUBLICAR_EN"); else a+=(--ranura-de "$GUION"); fi
+          npx tsx scripts/subir-nube.mts "${a[@]}"
+
+      - name: Commit del registro de subida
+        if: always() && inputs.subir && steps.subida.outcome != 'skipped'
+        env:
+          RAMA: ${{ github.ref_name }}
+        run: |
+          .github/scripts/commit-bot.sh "bot: subida $(basename "$GUION" .json)" salida/subidas

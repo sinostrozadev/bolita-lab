@@ -5,10 +5,14 @@
 #                        ritmo y maquina (Three.js) llevan --gl=swangle (WebGL por software).
 #   final     (1 job)  : une los tramos (copia) y codifica el audio a AAC una sola vez, deja el json de bandeja, la hoja de contacto
 #                        y publica el artifact "shorts-<fecha>-<run>" (mp4 + json + hoja + guion, 14 días).
-# `fragmentos` = 1 equivale al render en un solo runner (más lento). Subida a YouTube: no se hace aquí (hoy se sube por Studio).
+# `fragmentos` = 1 equivale al render en un solo runner (más lento).
+# Subida a YouTube por API (scripts/subir-nube.mts): solo si `subir` = true (lo pone semana.yml cuando BOLITA_SUBIR_API=1):
+#   privado con publishAt de la ranura (nombre del guion AAAA-MM-DD-HHMM-… o input publicar_en), verificación y commit de
+#   salida/subidas/<guion>.json (idempotencia). Los Shorts rompe/dobla van por producir-viral.yml.
 # Disparadores automáticos (schedule y push) APAGADOS salvo que la variable de repo BOLITA_NUBE_AUTO valga 1:
 # mientras corra el cron local, ambos tomarían el mismo guion. A mano siempre funciona.
 name: Producir Shorts
+run-name: ${{ inputs.guion && format('Producir · {0}', inputs.guion) || 'Producir Shorts' }}
 
 on:
   push:
@@ -33,9 +37,13 @@ on:
         default: false
         type: boolean
       subir:
-        description: 'Subir a YouTube (gancho reservado: hoy NO sube, solo avisa)'
+        description: 'Subir a YouTube por API (privado + publishAt de la ranura) y commitear salida/subidas/. Exige guion por RUTA'
         default: false
         type: boolean
+      publicar_en:
+        description: 'Opcional: ranura "AAAA-MM-DD HH:MM" (Chile) o ISO. Vacío = del nombre del guion (AAAA-MM-DD-HHMM-…)'
+        default: ''
+        type: string
   schedule:
     - cron: '30 6 * * *' # 06:30 UTC = 03:30 en Chile (respaldo diario)
 
@@ -235,6 +243,10 @@ jobs:
     needs: [preparar, fragmento]
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    # Dos runs del mismo guion nunca suben a la vez (el segundo espera y encuentra el registro o el título).
+    concurrency:
+      group: subir-${{ inputs.guion || github.run_id }}
+      cancel-in-progress: false
     env:
       NUBE_ID: ${{ needs.preparar.outputs.id }}
     steps:
@@ -311,6 +323,33 @@ jobs:
           retention-days: 14
           compression-level: 0 # el mp4 ya viene comprimido
           if-no-files-found: warn
+
+      - name: Subir a YouTube (API, privado con publishAt) y verificar
+        id: subida
+        if: success() && inputs.subir
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_CLIENT_JSON: ${{ secrets.YOUTUBE_CLIENT_JSON }}
+          YT_CANAL_ID: UCi1_1_ItZCLY4axLshZcuZQ
+          YT_CATEGORIA_SHORT: '24'
+          YT_CATEGORIA_LARGO: '24'
+          YT_IDIOMA: es
+          FUENTE: ${{ inputs.guion }}
+          PUBLICAR_EN: ${{ inputs.publicar_en }}
+          ID: ${{ needs.preparar.outputs.id }}
+        run: |
+          [ -f "$FUENTE" ] || { echo "::error::Para subir, 'guion' debe ser la RUTA del guion (la clave de idempotencia es su nombre)"; exit 1; }
+          clave=$(basename "$FUENTE" .json)
+          a=(subir --meta "salida/bandeja/$ID.json" --mp4 "salida/bandeja/$ID.mp4" --clave "$clave" --tipo short)
+          if [ -n "$PUBLICAR_EN" ]; then a+=(--publicar-en "$PUBLICAR_EN"); else a+=(--ranura-de "$FUENTE"); fi
+          npx tsx scripts/subir-nube.mts "${a[@]}"
+
+      - name: Commit del registro de subida
+        if: always() && inputs.subir && steps.subida.outcome != 'skipped'
+        env:
+          RAMA: ${{ github.ref_name }}
+        run: |
+          .github/scripts/commit-bot.sh "bot: subida $(basename "${{ inputs.guion }}" .json)" salida/subidas
 
       - name: Commit del estado
         if: always() && (github.event_name != 'workflow_dispatch' || inputs.commit)
