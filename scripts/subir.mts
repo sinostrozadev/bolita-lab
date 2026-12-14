@@ -8,8 +8,8 @@
  *   npx tsx scripts/subir.mts exportar                       # salida/bandeja/PARA-SUBIR-A-MANO.md
  *
  * Los videos se suben como PRIVADOS con `publishAt` programado: YouTube los publica solo
- * a la hora de la ranura. OJO: sin la auditoría de cumplimiento del proyecto de Google
- * Cloud, los videos subidos por API quedan bloqueados en privado (ver docs/SANTIAGO.md).
+ * a la hora de la ranura. Desde 2026-11-02 (revision_history de la Data API) los proyectos sin auditar YA NO quedan
+ * bloqueados en privado. En la nube se sube con scripts/subir-nube.mts (semana.yml).
  */
 import fs from 'node:fs';
 import http from 'node:http';
@@ -56,8 +56,8 @@ const AYUDA = `Uso: npx tsx scripts/subir.mts <autorizar|pendientes|subir|export
   --dry-run                    muestra qué haría sin tocar la API
   exportar                     escribe salida/bandeja/PARA-SUBIR-A-MANO.md (plan B: subir desde YouTube Studio)
 
-OJO: mientras Google no audite el proyecto de la API, todo video subido por API queda
-bloqueado en PRIVADO (no se publica aunque tenga publishAt). Ver docs/SANTIAGO.md §4.`;
+Desde 2026-11-02 la API ya no bloquea en privado los proyectos sin auditar: lo subido con publishAt sale a su hora.
+En la nube (sin PC) se sube con scripts/subir-nube.mts vía .github/workflows/semana.yml.`;
 
 // ---------------------------------------------------------------- OAuth
 interface ClienteJson { installed?: { client_id: string; client_secret: string }; web?: { client_id: string; client_secret: string } }
@@ -171,7 +171,7 @@ export const mensajeError = (e: unknown): string => {
   const razon = detalle?.errors?.[0]?.reason ?? '';
   const texto = detalle?.message ?? err.message ?? String(e);
   if (razon === 'quotaExceeded' || razon === 'dailyLimitExceeded') {
-    return `CUOTA AGOTADA (403 ${razon}): la API da 10.000 unidades/día y cada subida cuesta ~1.600 (≈6 videos/día). ` +
+    return `CUOTA AGOTADA (403 ${razon}): las subidas tienen cubo propio (100/día por proyecto, compartido por los 3 canales) y el resto sale de 10.000 unidades/día. ` +
       `Se reinicia a medianoche hora del Pacífico (≈04:00 Chile). Reintenta mañana o pide ampliación de cuota (docs/SANTIAGO.md).`;
   }
   if (razon === 'uploadLimitExceeded') return `LÍMITE DE SUBIDAS del canal (403 uploadLimitExceeded): YouTube limita subidas diarias en canales nuevos; reintenta en 24 h.`;
