@@ -1,0 +1,64 @@
+{
+  "plantilla": "rompe",
+  "id": "2026-12-16-rompe-hielo-7b",
+  "titulo": "7 walls of ice: will the ball break out? 🧊",
+  "descripcion": "A ball trapped inside 7 ice walls. Every hit takes life off a brick. Will it break out?",
+  "hashtags": [
+    "#satisfying",
+    "#simulation",
+    "#asmr",
+    "#bouncingball",
+    "#shorts"
+  ],
+  "localizaciones": {
+    "es": {
+      "titulo": "7 muros de hielo: ¿logra salir? 🧊",
+      "descripcion": "Una bola atrapada en 7 muros de hielo. Cada golpe le quita vida a un ladrillo. ¿Logra salir?"
+    }
+  },
+  "props": {
+    "id": "2026-12-16-rompe-hielo-7b",
+    "texto": "7 walls of ice. Escape?",
+    "forma": "ladrillos",
+    "paleta": "hielo",
+    "capas": 7,
+    "vidas": [
+      2,
+      4,
+      12,
+      36,
+      108,
+      324,
+      972
+    ],
+    "danos": [
+      1,
+      1,
+      4,
+      12,
+      36,
+      108,
+      324
+    ],
+    "ladrillos": [
+      4,
+      4,
+      5,
+      5,
+      6,
+      6,
+      7
+    ],
+    "velocidades": [
+      1200,
+      1500,
+      1850,
+      2250,
+      2700,
+      3200,
+      3800
+    ],
+    "giro": 0.35,
+    "semilla": 260
+  }
+}

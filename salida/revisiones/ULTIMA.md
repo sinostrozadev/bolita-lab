@@ -1,29 +1,29 @@
-# Revisión 2026-12-07 (lun, madrugada) — semana 07→13 armada y lectura de la prueba de idioma + mecánicas
-
-> El ritual del jue 03 no corrió: a las 00:30 del lun 07 no había nada programado para la semana. Agente de Bolita Lab (orden de Santiago: "pon a generar todos los videos de la semana").
+# Revisión Bolita Lab · 2026-12-13 (dom 22:00 → lun 14 03:00)
 
 ## Detectado
-- **Idioma sin efecto:** bucle EN (mié/vie/dom) mediana 1.140 vistas, se queda 41–43 %; bucle ES (mar/jue/sáb) mediana 1.108, se queda 47–54 %. EN/ES = 1,03 → el idioma no es la palanca; EN retiene peor.
-- **Dos mecánicas rompen el techo de ~1.100 por primera vez:** rompe v2 `DAvJRCSEkUg` 3.099 vistas a ~36 h (se queda 63,3 %); dobla v2 `Nv4cWb0UlhI` 2.325 a ~12 h (55,7 %; 2,5 K una hora después). Fusión `gRzaiLFkrOg` 1.355 a 60 h (32,6 %) → se mata.
-- `dobla` con regla ×3 llena demasiado rápido: el estallido cae a ~13–14 s con cualquier radio/achique (criterio de búsqueda pide 15,5–20 s). Se aceptó (video de 15 s).
-- `rompe` forma `anillos` es determinista (todas las semillas dan lo mismo) y sin "casi" → mal puntaje de drama; se reemplazó por ladrillos de 7 capas.
-- Studio quedó varias veces en el canal En Números Rojos mientras subíamos (otro proceso usa el piloto sin lock y navega a páginas de comentarios): 2 subidas fallaron con "no estoy en el canal".
-- Comentarios de la semana pasada al día (pregunta + respuesta en los 6 bucles y comentario en las 3 mecánicas, verificado por API).
+- El ritual del jue 10-12 no corrió: la semana 14→20 estaba vacía el dom 13 a las 22:00.
+- Lectura 07→13: mediana 1.535 vistas, 2× = 3.070 → solo **rompe hielo (3.916)** pasa. Bucles bajo la mediana; dobla x3 estalla en ~13 s.
+- **Misma configuración + misma semilla = el mismo video con otra paleta** (la física no depende del color): 3 semillas coincidían con videos ya publicados.
+- En rompe, las cifras de 4 dígitos ("1458", "1024") se cortan en el borde del anillo exterior.
+- Studio a veces queda en el canal En Números Rojos (otro proceso usa el piloto sin lock) → la subida falla con "no estoy en el canal".
+- La API devuelve publishAt viejo unos segundos después de desprogramar (caché): reverificar antes de dar algo por fallido.
 
 ## Mejorado
-- Variantes de las mecánicas ganadoras con semilla buscada por drama: rompe espiral/fuego (puntaje 4,6), hielo ×3 (2,8), 1→1024 neón (2,8), 7 capas arcoíris (−1,6); dobla hexágono/fuego (8,4), ×3 cuadrado/hielo, octógono/neón (8,1). Hojas de contacto revisadas una por una (`salida/pruebas/viral/*-hoja.jpg`).
-- El bucle vuelve al español reutilizando las 3 versiones ES ya subidas (sin render ni gasto de cupo de subida).
+- Semillas cambiadas por la 2.ª/3.ª mejor de la búsqueda de drama en hielo-2, hexágono y 1024.
+- Mié 16: hielo-7 reemplazado por la 7b (vidas con máx. 3 cifras); el viejo `ho2sQkSFXlA` quedó privado, sin fecha, "(versión anterior)". No se borró nada.
+- El lote reintenta la subida pasando antes por `retencion-studio.mjs` (Switch account) bajo `piloto.lock`.
 
 ## Herramientas exploradas
-- `scripts/listar-subidas.mts` (nuevo): últimas N subidas del canal con estado, publishAt, vistas y duración en una pasada (uploads playlist + videos.list).
-- Búsqueda en Mutopia por curl para melodías navideñas: el buscador no devuelve resultados por curl; el listado por compositor (`make-table.cgi?Composer=Traditional`) sí, pero no trae Jingle Bells. Queda para el ritual del jue.
+- `simular-rompe.mts --buscar` / `simular-dobla.mts --buscar` para elegir semillas por drama.
+- `hoja-viral.mts` (hoja de contacto de 40–43 fotogramas) para revisar cada Short antes de su fecha.
 
 ## Agregado
-- Semana 07→13 programada (10 Shorts, publishAt verificado por API): ver tabla en `docs/PLAN-SEMANAL.md`.
-- Decisión con números en `docs/DECISIONES.md` (07-12) y medición en `docs/FORMATOS.md`.
+- `scripts/retitular.mts`: cambia solo el título (conserva descripción, tags, categoría, idioma; exige canal Bolita).
+- 10 guiones en `contenido/prototipos/viral-2026-12-14/` (+ 7b) y la semana 14→20 en `docs/PLAN-SEMANAL.md`.
+- 10 Shorts programados y verificados por API (private + publishAt + processed): yL1rdNx-rC4, uIAqVGCjvDM, FyPkc2uLf8w, -oO6bpCby5U,
+  VTKpEz1slCI, A2lt7Zv_KPw, fon4_GZm5wI, 7uxxktaL9Cs, V_t2G1LbSKg, RgF1_4YG2j8.
 
 ## Pendiente
-- **Comentarios fijados** de esta semana (la API da 403 en privados): bucle de hoy `1vL9XGTqwso` → pregunta tras las 18:00, respuesta ("Era The Entertainer de Scott Joplin") el mar 08; igual con Minueto (mié/jue) y Noche de paz (vie/sáb); mecánicas → pregunta el día de salida.
-- Reconfirmar dobla v2 ≥ 3.000 a 48 h (mar 08 ~12:00).
-- Melodías nuevas verificadas contra MIDI para el bucle de la semana 14→20 (ritual del jue 10).
-- Sin largo esta semana (decisión: no repetir el de eliminación; candidato si las mecánicas sostienen: compilación de rondas de rompe).
+- Plantilla rompe: radio exterior más chico o letra adaptativa (3–4 cifras rozan el borde).
+- Comentarios fijados el día de salida de cada Short (la API da 403 en privados).
+- Lectura jue 17-12 y semana 21→27 en el ritual de ese día (con melodías verificadas si vuelven los bucles).

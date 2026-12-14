@@ -8,6 +8,28 @@
 > **Manda el bloque JSON del final** (lo leen `estado.mts` y el panel de Santiago); la tabla es su vista legible.
 > Meta de calidad contra la que se mide cada ranura: `docs/META-REFERENTE.md`.
 
+## 🔒 Semana lun 2026-12-14 → dom 2026-12-20 (armada el dom 13-12 22:00 → lun 14 03:00; el ritual del jue 10 NO corrió)
+
+Regla de la lectura del 13-12 (mediana 1.535, 2× = 3.070): solo rompe hielo (3.916) pasa → se repite con variación (paletas y capas nuevas,
+semillas distintas a las publicadas). Bucles fuera (bajo la mediana), dobla x3 fuera, sin largo. 18:00 diario + 12:00 vie–dom = 10 Shorts, todos EN.
+
+| Día | Hora | Formato | Video | id | Estado |
+|---|---|---|---|---|---|
+| 2026-12-14 | 18:00 | rompe | Rompe · hielo 2 (EN) | `yL1rdNx-rC4` | programado ✓ (API 14-12 03:00: private + publishAt + processed) |
+| 2026-12-15 | 18:00 | dobla | Dobla · hexágono hielo (EN) | `uIAqVGCjvDM` | programado ✓ (API 14-12 03:00: private + publishAt + processed) |
+| 2026-12-16 | 18:00 | rompe | Rompe · 7 muros de hielo, v2 3 cifras (EN) | `FyPkc2uLf8w` | programado ✓ (API 14-12 03:00: private + publishAt + processed) |
+| 2026-12-17 | 18:00 | rompe | Rompe · espiral de hielo (EN) | `-oO6bpCby5U` | programado ✓ (API 14-12 03:00: private + publishAt + processed) |
+| 2026-12-18 | 12:00 | dobla | Dobla · círculo fuego (EN) | `VTKpEz1slCI` | programado ✓ (API 14-12 03:00: private + publishAt + processed) |
+| 2026-12-18 | 18:00 | rompe | Rompe · hielo 1 a 1024 (EN) | `A2lt7Zv_KPw` | programado ✓ (API 14-12 03:00: private + publishAt + processed) |
+| 2026-12-19 | 12:00 | dobla | Dobla · hexágono neón (EN) | `fon4_GZm5wI` | programado ✓ (API 14-12 03:00: private + publishAt + processed) |
+| 2026-12-19 | 18:00 | rompe | Rompe · lava (EN) | `7uxxktaL9Cs` | programado ✓ (API 14-12 03:00: private + publishAt + processed) |
+| 2026-12-20 | 12:00 | dobla | Dobla · círculo hielo (EN) | `V_t2G1LbSKg` | programado ✓ (API 14-12 03:00: private + publishAt + processed) |
+| 2026-12-20 | 18:00 | rompe | Rompe · hielo 3 (EN) | `RgF1_4YG2j8` | programado ✓ (API 14-12 03:00: private + publishAt + processed) |
+
+**Reemplazo:** mié 16 era `ho2sQkSFXlA` (cifras de 4 dígitos cortadas en el borde) → quedó privado sin fecha "(versión anterior)"; sale `FyPkc2uLf8w` (máx. 3 cifras).
+**Comentarios fijados:** el día de salida (la API da 403 en privados). **Lectura:** jue 17-12 (semana 21→27 en el ritual de ese día).
+**Pendiente de plantilla:** en rompe, radio exterior más chico o letra adaptativa (las cifras de 3–4 dígitos rozan el borde).
+
 ## 🔒 Semana lun 2026-12-07 → dom 2026-12-13 (armada el lun 07 00:30–01:00; el ritual del jue 03 NO corrió)
 
 > Lectura del 07-12 (detalle en `docs/DECISIONES.md` y `docs/FORMATOS.md`): **idioma sin efecto** (mediana bucle EN 1.140 vs ES 1.108; EN retiene peor) → el bucle vuelve
@@ -264,16 +286,16 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
   "version": 1,
   "canal": "bolita-lab",
   "zona": "America/Santiago",
-  "actualizado": "2026-12-07T04:00:00Z",
+  "actualizado": "2026-12-14T05:52:59Z",
   "semanas": [
-    {
-      "inicio": "2026-12-07",
-      "fin": "2026-12-13",
-      "rol": "en-curso"
-    },
     {
       "inicio": "2026-12-14",
       "fin": "2026-12-20",
+      "rol": "en-curso"
+    },
+    {
+      "inicio": "2026-12-21",
+      "fin": "2026-12-27",
       "rol": "siguiente"
     }
   ],
@@ -1440,6 +1462,166 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
       "videoId": "yW3y30V65KM",
       "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
       "porQue": "lectura 07-12: rompe/dobla pasan el umbral (2–3× el techo de ~1.100)",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-14",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "rompe",
+      "tema": "Rompe · hielo 2 (EN)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/prototipos/viral-2026-12-14/2026-12-14-rompe-hielo-2.json",
+      "videoId": "yL1rdNx-rC4",
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "lectura 13-12: rompe hielo 3.916 = único sobre 2× la mediana (3.070) → se repite con variación; bucles y dobla x3 fuera",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-15",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "dobla",
+      "tema": "Dobla · hexágono hielo (EN)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/prototipos/viral-2026-12-14/2026-12-15-dobla-hexagono-hielo.json",
+      "videoId": "uIAqVGCjvDM",
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "lectura 13-12: rompe hielo 3.916 = único sobre 2× la mediana (3.070) → se repite con variación; bucles y dobla x3 fuera",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-16",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "rompe",
+      "tema": "Rompe · 7 muros de hielo, v2 3 cifras (EN)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/prototipos/viral-2026-12-14/2026-12-16-rompe-hielo-7b.json",
+      "videoId": "FyPkc2uLf8w",
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "lectura 13-12: rompe hielo 3.916 = único sobre 2× la mediana (3.070) → se repite con variación; bucles y dobla x3 fuera",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-17",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "rompe",
+      "tema": "Rompe · espiral de hielo (EN)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/prototipos/viral-2026-12-14/2026-12-17-rompe-espiral-hielo.json",
+      "videoId": "-oO6bpCby5U",
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "lectura 13-12: rompe hielo 3.916 = único sobre 2× la mediana (3.070) → se repite con variación; bucles y dobla x3 fuera",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-18",
+      "hora": "12:00",
+      "formato": "short",
+      "plantilla": "dobla",
+      "tema": "Dobla · círculo fuego (EN)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/prototipos/viral-2026-12-14/2026-12-18-dobla-circulo-fuego.json",
+      "videoId": "VTKpEz1slCI",
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "lectura 13-12: rompe hielo 3.916 = único sobre 2× la mediana (3.070) → se repite con variación; bucles y dobla x3 fuera",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-18",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "rompe",
+      "tema": "Rompe · hielo 1 a 1024 (EN)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/prototipos/viral-2026-12-14/2026-12-18-rompe-hielo-1024.json",
+      "videoId": "A2lt7Zv_KPw",
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "lectura 13-12: rompe hielo 3.916 = único sobre 2× la mediana (3.070) → se repite con variación; bucles y dobla x3 fuera",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-19",
+      "hora": "12:00",
+      "formato": "short",
+      "plantilla": "dobla",
+      "tema": "Dobla · hexágono neón (EN)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/prototipos/viral-2026-12-14/2026-12-19-dobla-hexagono-neon.json",
+      "videoId": "fon4_GZm5wI",
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "lectura 13-12: rompe hielo 3.916 = único sobre 2× la mediana (3.070) → se repite con variación; bucles y dobla x3 fuera",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-19",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "rompe",
+      "tema": "Rompe · lava (EN)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/prototipos/viral-2026-12-14/2026-12-19-rompe-lava.json",
+      "videoId": "7uxxktaL9Cs",
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "lectura 13-12: rompe hielo 3.916 = único sobre 2× la mediana (3.070) → se repite con variación; bucles y dobla x3 fuera",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-20",
+      "hora": "12:00",
+      "formato": "short",
+      "plantilla": "dobla",
+      "tema": "Dobla · círculo hielo (EN)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/prototipos/viral-2026-12-14/2026-12-20-dobla-circulo-hielo.json",
+      "videoId": "V_t2G1LbSKg",
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "lectura 13-12: rompe hielo 3.916 = único sobre 2× la mediana (3.070) → se repite con variación; bucles y dobla x3 fuera",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-20",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "rompe",
+      "tema": "Rompe · hielo 3 (EN)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/prototipos/viral-2026-12-14/2026-12-20-rompe-hielo-3.json",
+      "videoId": "RgF1_4YG2j8",
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "lectura 13-12: rompe hielo 3.916 = único sobre 2× la mediana (3.070) → se repite con variación; bucles y dobla x3 fuera",
       "bloqueo": null
     }
   ]

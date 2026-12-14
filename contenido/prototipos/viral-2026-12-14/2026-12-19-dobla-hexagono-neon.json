@@ -1,0 +1,30 @@
+{
+  "plantilla": "dobla",
+  "id": "2026-12-19-dobla-hexagono-neon",
+  "titulo": "Every bounce doubles the balls… will the neon hexagon burst? 🤯",
+  "descripcion": "One ball. Every time a ball hits the wall, it splits in two. 1 → 2 → 4 → 8 → … How long until the container is full? Real physics, no editing tricks.",
+  "hashtags": [
+    "#satisfying",
+    "#simulation",
+    "#asmr",
+    "#bouncingball",
+    "#shorts"
+  ],
+  "localizaciones": {
+    "es": {
+      "titulo": "Cada rebote duplica… ¿revienta el hexágono neón? 🤯",
+      "descripcion": "Una bola. Cada vez que una bola choca con la pared, se parte en dos. 1 → 2 → 4 → 8 → … ¿Cuánto falta para que se llene? Física real, sin trucos."
+    }
+  },
+  "props": {
+    "id": "2026-12-19-dobla-hexagono-neon",
+    "gancho": "Every bounce = ×2",
+    "forma": "hexagono",
+    "paleta": "neon",
+    "regla": "x2",
+    "radio": 64,
+    "achique": 0.86,
+    "tonica": 60,
+    "semilla": 40
+  }
+}

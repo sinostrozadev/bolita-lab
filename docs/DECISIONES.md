@@ -78,3 +78,14 @@
   Lectura clave: las dos mecánicas ganadoras rinden 2–3× el techo de ~1.100 de todo lo demás; son las primeras piezas del canal que rompen el techo. Títulos/texto en inglés se mantienen en las mecánicas (no tienen voz y fue así como pasaron; el idioma del bucle no cambia eso).
   **Semana 07→13:** 18:00 bucle ES lun/mié/vie; 7 mecánicas (4 rompe, 3 dobla) en mar/jue/sáb/dom 18:00 y vie/sáb/dom 12:00, variando forma, paleta, capas/regla y semilla (espiral fuego, hielo ×3, 1→1024 neón, 7 capas arcoíris; hexágono fuego, ×3 cuadrado hielo, octógono neón). La 4.ª rompe (dom 18:00) supera el mínimo de 3 de la regla: rompe es el mejor dato del canal y no había 7.ª melodía verificada sin trabajo de MIDI. **Largo: no** (el de eliminación quedó en 541 impresiones y nada de esta lectura dice que un largo vaya a rendir; se revisa cuando una mecánica sostenga ≥ 3.000 en 3 piezas: entonces un largo "compilación de 10 rondas rompe" sería el candidato).
   Lectura siguiente: jue 10-12 20:00 (espiral mar 08 a 48 h) y lun 14-12 (lote completo: si rompe/dobla sostienen ≥ 3.000 en 2 de 3 → pasan a 2/día y el bucle baja a 3/semana; si caen al techo, era novedad y se vuelve a probar mecánicas nuevas).
+- 2026-12-13 · **Semana 14→20 (el ritual del jue 10 no corrió; armada el dom 13 22:00).** Vistas de 07→13 al 13-12 22:00 (Data API):
+  rompe hielo `LmJr4vGanDw` 3.916 · dobla hexágono `j9LFNstT7iQ` 2.104 · rompe 1→1024 `WwyxlibW_1k` 2.075 · rompe espiral `lnO6_7FBrjk` 1.650 ·
+  dobla octógono `GdaC1ae6KQM` 1.420 (7 h) · dobla ×3 `ZjzH0urhe2c` 1.257 · bucle Noche de paz `QN4lOKkU-Zg` 1.184 · bucle Entertainer `1vL9XGTqwso` 1.140 ·
+  rompe 7 capas `yW3y30V65KM` 1.134 (1 h) · bucle Minueto `vv0pnCu23jU` 1.127. **Mediana 1.535; 2× = 3.070.**
+  Regla (sesión principal): lo que pasa 2× la mediana se repite con variación; lo que queda bajo la mediana no se repite.
+  → **Solo rompe hielo pasa 2×** → 6 de las 10 ranuras son rompe con la receta de hielo (vidas ×3, paleta hielo) variando capas, forma, semilla y tema (lava).
+  → **Los 3 bucles en español quedan bajo la mediana → el bucle sale de la grilla** (no se repite; tampoco hacía falta extraer melodías nuevas).
+  → dobla ×3 bajo la mediana → no se repite; dobla ×2 (hexágono 2.104, v2 círculo 3.724) sigue como formato fijo: 4 piezas (hexágono hielo/neón, círculo fuego/hielo).
+  → octógono y 7 capas sin edad suficiente: se leen el jue 17.
+  Gotcha: la física de rompe/dobla no depende de la paleta: misma configuración + misma semilla = el mismo video con otro color. Se eligieron semillas distintas a las ya publicadas (evita "contenido reutilizado").
+  **Largo: no** (sin evidencia nueva). Lectura siguiente: jue 17-12 20:00 (rompe hielo-2 lun 14 y dobla hexágono hielo mar 15 a 48–72 h).
