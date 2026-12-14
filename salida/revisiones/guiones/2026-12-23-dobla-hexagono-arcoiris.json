@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-23-dobla-hexagono-arcoiris",
+  "promedio": 4.0,
+  "puntajes": {
+    "gancho": 4,
+    "claridad": 4,
+    "creatividad": 4,
+    "no_amontonado": 4,
+    "sorpresa": 4,
+    "comentario": 4,
+    "referente": 4
+  },
+  "bloqueantes": {
+    "B1": true,
+    "B3": true,
+    "B4": true,
+    "B6": true,
+    "B9": true
+  },
+  "aprobado": true,
+  "cambios": [],
+  "motivos": [
+    "Props validos (gancho 3 palabras, forma/paleta/regla ok, semilla 83 distinta de todas las usadas)",
+    "Titulo 67 caracteres, cumple lo que promete (estalla a 17.6 s), distinto de los publicados (agrega rainbow) y de la semana nueva",
+    "Duracion 18.88 s (>=18), drama 6.46, 627 bolas, estalla 17.58 s: exponencial legible con color por generacion",
+    "Musica sintetizada propia; sin marcas ni caras; no infantil",
+    "Sin giro fuerte mas alla del estallido; comentario es adivinanza generica (cuanto falta)"
+  ],
+  "revisor": "sonnet",
+  "fecha": "2026-12-14",
+  "nota": "ranura movida de 2026-12-25-dobla-hexagono-arcoiris (vie 25 12:00) a jue 23 18:00 por vacante; contenido igual"
+}

@@ -1,0 +1,30 @@
+{
+  "plantilla": "dobla",
+  "id": "2026-12-22-dobla-octogono-hielo",
+  "titulo": "Every bounce doubles the balls… will the ice octagon burst? 🧊🤯",
+  "descripcion": "One ball. Every time a ball hits the wall, it splits in two. 1 → 2 → 4 → 8 → … How long until the container is full? Real physics, no editing tricks. Guess the second it bursts in the comments!",
+  "hashtags": [
+    "#satisfying",
+    "#simulation",
+    "#asmr",
+    "#bouncingball",
+    "#shorts"
+  ],
+  "localizaciones": {
+    "es": {
+      "titulo": "Cada rebote duplica… ¿revienta el octógono de hielo? 🧊🤯",
+      "descripcion": "Una bola. Cada vez que una bola choca con la pared, se parte en dos. 1 → 2 → 4 → 8 → … ¿Cuánto falta para que se llene? Física real, sin trucos. ¡Adivina en comentarios el segundo en que revienta!"
+    }
+  },
+  "props": {
+    "id": "2026-12-22-dobla-octogono-hielo",
+    "gancho": "Every bounce = ×2",
+    "forma": "octogono",
+    "paleta": "hielo",
+    "regla": "x2",
+    "radio": 64,
+    "achique": 0.86,
+    "tonica": 64,
+    "semilla": 63
+  }
+}

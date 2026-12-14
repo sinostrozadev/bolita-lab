@@ -8,6 +8,25 @@
 > **Manda el bloque JSON del final** (lo leen `estado.mts` y el panel de Santiago); la tabla es su vista legible.
 > Meta de calidad contra la que se mide cada ranura: `docs/META-REFERENTE.md`.
 
+## 🔒 Semana lun 2026-12-21 → dom 2026-12-27 · ritual en la nube jue 2026-12-17 (corrió lun 14-12 06:22 UTC; mismas métricas API del 14-12)
+
+Lectura (mediana 1.362,5 de 16 Shorts de 30-11→11-12 con ≥ 48 h; 2× = 2.725): pasan rompe hielo 3.925, dobla círculo ×2 3.725 y rompe 3.395 → rompe hielo y dobla ×2 siguen fijos; bucles, dobla ×3 y fusión fuera; sin largo. 8 de 10 ranuras (vacías: vie 25 12:00 y dom 27 12:00, ver abajo).
+Duración: rompe 26–32 s (velocidades ×0,4–0,7 para cumplir 25–60 s); dobla 19–23 s (tope de la plantilla ~24 s; no se puede llegar a 25 sin tocar código).
+
+| Día | Hora | Formato | Pieza | semilla | Revisor | Estado |
+|---|---|---|---|---|---|---|
+| lun 2026-12-21 | 18:00 | rompe | Rompe · neón 5 capas (EN) «Can one ball smash 5 neon walls?» | 611 | 4,0 (r2) | en contenido/semana, sube la nube |
+| mar 2026-12-22 | 18:00 | dobla | Dobla · octógono hielo ×2 (EN) | 63 | 3,86→4,0 (r2) | en contenido/semana, sube la nube |
+| mié 2026-12-23 | 18:00 | dobla | Dobla · hexágono arcoíris ×2 (EN) | 83 | 4,0 | en contenido/semana, sube la nube |
+| jue 2026-12-24 | 18:00 | dobla | Dobla · cuadrado hielo ×2, Nochebuena (EN) | 71 | 4,0 | en contenido/semana, sube la nube |
+| vie 2026-12-25 | 18:00 | rompe | Rompe · arcoíris 7 capas, Navidad (EN) | 811 | 3,86→4,0 (r2) | en contenido/semana, sube la nube |
+| sáb 2026-12-26 | 12:00 | dobla | Dobla · círculo neón ×2 (EN) | 97 | 4,0 | en contenido/semana, sube la nube |
+| sáb 2026-12-26 | 18:00 | rompe | Rompe · hielo 6 capas (EN) | 911 | 3,71→4,0 (r2) | en contenido/semana, sube la nube |
+| dom 2026-12-27 | 18:00 | dobla | Dobla · octógono fuego ×2 (EN) | 109 | 4,0 | en contenido/semana, sube la nube |
+
+**Vacías:** jue 23 18:00 y dom 27 18:00 quedaron sin pieza rompe (rechazadas en ronda 2: espiral fuego 7 y neón 4, 3,71 → `contenido/reserva/`); las ocupan dobla aprobados movidos desde vie 25 12:00 y dom 27 12:00 (prioridad 18:00). Quedan vacías vie 25 12:00 y dom 27 12:00.
+**Riesgo:** dobla 5/8 = 62,5 % (> 60 %): la lectura obliga (solo rompe hielo y dobla ×2 pasan); rompe 3/8.
+
 ## 🔒 Semana lun 2026-12-14 → dom 2026-12-20 (armada el dom 13-12 22:00 → lun 14 03:00; el ritual del jue 10 NO corrió)
 
 Regla de la lectura del 13-12 (mediana 1.535, 2× = 3.070): solo rompe hielo (3.916) pasa → se repite con variación (paletas y capas nuevas,
@@ -286,7 +305,7 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
   "version": 1,
   "canal": "bolita-lab",
   "zona": "America/Santiago",
-  "actualizado": "2026-12-14T05:52:59Z",
+  "actualizado": "2026-12-14T07:00:00Z",
   "semanas": [
     {
       "inicio": "2026-12-14",
@@ -1622,6 +1641,134 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
       "videoId": "RgF1_4YG2j8",
       "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
       "porQue": "lectura 13-12: rompe hielo 3.916 = único sobre 2× la mediana (3.070) → se repite con variación; bucles y dobla x3 fuera",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-21",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "rompe",
+      "tema": "Rompe · neón 5 capas (EN) «Can one ball smash 5 neon walls?»",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "en contenido/semana, sube la nube",
+      "guion": "contenido/semana/2026-12-21-1800-rompe-neon-5.json",
+      "videoId": null,
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "lectura 14-12: rompe hielo y dobla x2 sobre 2x la mediana (2.725) → se repiten con variación",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-22",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "dobla",
+      "tema": "Dobla · octógono hielo ×2 (EN)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "en contenido/semana, sube la nube",
+      "guion": "contenido/semana/2026-12-22-1800-dobla-octogono-hielo.json",
+      "videoId": null,
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "lectura 14-12: rompe hielo y dobla x2 sobre 2x la mediana (2.725) → se repiten con variación",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-23",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "dobla",
+      "tema": "Dobla · hexágono arcoíris ×2 (EN)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "en contenido/semana, sube la nube",
+      "guion": "contenido/semana/2026-12-23-1800-dobla-hexagono-arcoiris.json",
+      "videoId": null,
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "lectura 14-12: rompe hielo y dobla x2 sobre 2x la mediana (2.725) → se repiten con variación",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-24",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "dobla",
+      "tema": "Dobla · cuadrado hielo ×2, Nochebuena (EN)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "en contenido/semana, sube la nube",
+      "guion": "contenido/semana/2026-12-24-1800-dobla-cuadrado-hielo.json",
+      "videoId": null,
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "lectura 14-12: rompe hielo y dobla x2 sobre 2x la mediana (2.725) → se repiten con variación",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-25",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "rompe",
+      "tema": "Rompe · arcoíris 7 capas, Navidad (EN)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "en contenido/semana, sube la nube",
+      "guion": "contenido/semana/2026-12-25-1800-rompe-arcoiris-7.json",
+      "videoId": null,
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "lectura 14-12: rompe hielo y dobla x2 sobre 2x la mediana (2.725) → se repiten con variación",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-26",
+      "hora": "12:00",
+      "formato": "short",
+      "plantilla": "dobla",
+      "tema": "Dobla · círculo neón ×2 (EN)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "en contenido/semana, sube la nube",
+      "guion": "contenido/semana/2026-12-26-1200-dobla-circulo-neon.json",
+      "videoId": null,
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "lectura 14-12: rompe hielo y dobla x2 sobre 2x la mediana (2.725) → se repiten con variación",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-26",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "rompe",
+      "tema": "Rompe · hielo 6 capas (EN)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "en contenido/semana, sube la nube",
+      "guion": "contenido/semana/2026-12-26-1800-rompe-hielo-6b.json",
+      "videoId": null,
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "lectura 14-12: rompe hielo y dobla x2 sobre 2x la mediana (2.725) → se repiten con variación",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-27",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "dobla",
+      "tema": "Dobla · octógono fuego ×2 (EN)",
+      "tipo": "evergreen",
+      "serie": "mecanicas-outliers",
+      "contingencia": null,
+      "estado": "en contenido/semana, sube la nube",
+      "guion": "contenido/semana/2026-12-27-1800-dobla-octogono-fuego.json",
+      "videoId": null,
+      "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
+      "porQue": "lectura 14-12: rompe hielo y dobla x2 sobre 2x la mediana (2.725) → se repiten con variación",
       "bloqueo": null
     }
   ]

@@ -94,3 +94,13 @@
   Ahora: ancho máximo por ladrillo = min(grosor·1,7; arco·0,8) medido con `measureText`. Si igual no cabe en el lienzo, la letra se achica hasta el 85 % y la cifra se corre hacia adentro (margen 14 px, considerando el pop del golpe).
   Medido con 1→1024 (4 dígitos) y espiral (3 dígitos): ninguna cifra toca el borde en las hojas de contacto.
   Reemplazados, con la misma semilla y configuración (física idéntica): jue 17 espiral `-oO6bpCby5U` → `WZhGn1KxvcU` y vie 18 18:00 1024 `A2lt7Zv_KPw` → `0Oh-N9IiSdo` (publishAt verificado por API). Los viejos quedaron privados, sin fecha y con "(versión anterior)". Lun–mié no se tocaron.
+- 2026-12-14 · **Ritual en la nube (semana 21→27).** Mediana 1.362,5 (16 Shorts publicados 30-11→11-12, ≥ 48 h); umbral 2× = 2.725.
+  | id | vistas | veredicto |
+  |---|---|---|
+  | `LmJr4vGanDw` rompe hielo | 3.925 | pasa 2× |
+  | `Nv4cWb0UlhI` dobla círculo ×2 (06-12) | 3.725 | pasa 2× |
+  | `DAvJRCSEkUg` rompe anillos (05-12) | 3.395 | pasa 2× |
+  | dobla hexágono 2.109 · rompe 1→1024 2.090 · espiral 1.650 | | entre medio: formato fijo se mantiene |
+  | bucles (1.045–1.992) · dobla ×3 1.277 · fusión 1.465 | | bajo la mediana: fuera |
+  Decisión: rompe hielo y dobla ×2 fijos, variando paleta/capas/forma/semilla; sin bucles, sin largo.
+  Reparto: 8 piezas (3 rompe, 5 dobla). Rompe con velocidades ×0,4–0,7 para durar 25–60 s; dobla topa en ~24 s. Rechazadas en ronda 2 (3,71): espiral fuego 7 y neón 4 → reserva.

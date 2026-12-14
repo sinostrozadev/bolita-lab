@@ -1,0 +1,52 @@
+{
+  "plantilla": "rompe",
+  "id": "2026-12-27-rompe-neon-4",
+  "titulo": "4 layers, 243 HP: will the ball break out? ⚡💥",
+  "descripcion": "A ball trapped inside 4 neon layers. Every hit takes life off a brick. Will it make it? Bet in the comments!",
+  "hashtags": [
+    "#satisfying",
+    "#simulation",
+    "#asmr",
+    "#bouncingball",
+    "#shorts"
+  ],
+  "localizaciones": {
+    "es": {
+      "titulo": "4 capas y 243 de vida: ¿la bola logra salir? ⚡💥",
+      "descripcion": "Una bola atrapada en 4 capas de neón. Cada golpe le quita vida a un ladrillo. ¿Lo logra? ¡Apuesta en comentarios!"
+    }
+  },
+  "props": {
+    "id": "2026-12-27-rompe-neon-4",
+    "texto": "Guess the escape time",
+    "forma": "ladrillos",
+    "paleta": "neon",
+    "capas": 4,
+    "vidas": [
+      3,
+      9,
+      27,
+      81
+    ],
+    "danos": [
+      1,
+      3,
+      9,
+      27
+    ],
+    "ladrillos": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "velocidades": [
+      600,
+      800,
+      1080,
+      1400
+    ],
+    "giro": 0.5,
+    "semilla": 1013
+  }
+}

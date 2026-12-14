@@ -1,0 +1,64 @@
+{
+  "plantilla": "rompe",
+  "id": "2026-12-23-rompe-espiral-hielo-7",
+  "titulo": "A 7-turn ice spiral: can the ball find the exit? 🧊🌀",
+  "descripcion": "A ball trapped inside a 7-layer ice spiral. Every hit takes life off a brick. Will it find the way out?",
+  "hashtags": [
+    "#satisfying",
+    "#simulation",
+    "#asmr",
+    "#bouncingball",
+    "#shorts"
+  ],
+  "localizaciones": {
+    "es": {
+      "titulo": "Espiral de hielo de 7 vueltas: ¿la bola encuentra la salida? 🧊🌀",
+      "descripcion": "Una bola atrapada en una espiral de hielo de 7 capas. Cada golpe le quita vida a un ladrillo. ¿Encuentra la salida?"
+    }
+  },
+  "props": {
+    "id": "2026-12-23-rompe-espiral-hielo-7",
+    "texto": "Seven turns. One exit?",
+    "forma": "espiral",
+    "paleta": "hielo",
+    "capas": 7,
+    "vidas": [
+      1,
+      3,
+      9,
+      27,
+      81,
+      243,
+      729
+    ],
+    "danos": [
+      1,
+      1,
+      3,
+      9,
+      27,
+      81,
+      243
+    ],
+    "ladrillos": [
+      3,
+      4,
+      5,
+      5,
+      6,
+      7,
+      7
+    ],
+    "velocidades": [
+      770,
+      980,
+      1225,
+      1505,
+      1855,
+      2240,
+      2660
+    ],
+    "giro": 0.3,
+    "semilla": 711
+  }
+}
