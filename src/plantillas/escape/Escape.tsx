@@ -526,7 +526,7 @@ const dibujar = (ctx: CanvasRenderingContext2D, c: Ctx, f: number, pregunta: str
   let w: number, lf: number, teaser = false;
   // Teaser A (0–2 s): un escape con alejamiento (lo propio del video). Teaser B: el jefe, sin el final.
   const teaserA = f < TEASER_A;
-  const fx = teaserA ? sim.mundos[12].inicio - 50 + f : f;
+  const fx = teaserA ? sim.mundos[12].inicio - 70 + f : f;
   if (f < t0 && !teaserA) { w = sim.mundos.length - 1; lf = sim.teaser.desde + f; teaser = true; }
   else { w = sim.mundos.findIndex((m) => fx >= m.inicio && fx < m.inicio + m.duracion); if (w < 0) w = sim.mundos.length - 1; lf = fx - sim.mundos[w].inicio; }
   fondo(ctx, sim.mundos[w].colores[Math.min(2, sim.mundos[w].colores.length - 1)]);
@@ -560,8 +560,8 @@ const dibujar = (ctx: CanvasRenderingContext2D, c: Ctx, f: number, pregunta: str
   };
   panel(true); panel(false);
   if (teaserA) {
-    texto(ctx, '1 BALL.', 70, 150, 90, '#ffffff', 'left', 400);
-    texto(ctx, '100 LAYERS.', 70, 260, 90, '#FFE23D', 'left', 400);
+    texto(ctx, '100 LAYERS.', 70, 150, 90, '#FFE23D', 'left', 400);
+    texto(ctx, 'EACH ONE HARDER.', 70, 250, 60, '#ffffff', 'left', 400);
     return;
   }
   if (teaser) {

@@ -422,7 +422,7 @@ export const preparar = (ruta: string, raiz = process.cwd()) => {
   const ult = mundos[mundos.length - 1];
   const tFuente = (ult.inicio + sim.teaser.desde) / FPS;
   // 0–2 s: el escape FRENZY→VOID (mismo cuadro que muestra el video); luego el jefe.
-  const nA = Math.round(2 * SR), iA = Math.round(((mundos[12].inicio - 50) / FPS) * SR);
+  const nA = Math.round(2 * SR), iA = Math.round(((mundos[12].inicio - 70) / FPS) * SR);
   const nT = Math.round(TEASER * SR), i0 = Math.round(tFuente * SR), fade = Math.round(0.25 * SR);
   for (const c of [mx.L, mx.R]) for (let i = 0; i < nT; i++) {
     const env = Math.min(1, i / (0.05 * SR), (nT - i) / fade);
