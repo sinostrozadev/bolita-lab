@@ -1,0 +1,747 @@
+{
+  "id": "2026-12-15-escape-100",
+  "pregunta": "Can it escape 100 layers?",
+  "mundos": [
+    {
+      "nombre": "START",
+      "tipoAviso": "info",
+      "forma": "ladrillos",
+      "paleta": "arcoiris",
+      "capas": 4,
+      "vidas": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "danos": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "ladrillos": [
+        4,
+        5,
+        5,
+        6
+      ],
+      "velocidades": [
+        1300,
+        1450,
+        1600,
+        1750
+      ],
+      "giro": 0.3,
+      "semilla": 16,
+      "objetivo": 9
+    },
+    {
+      "nombre": "BRICKS",
+      "aviso": "DAMAGE x5",
+      "tipoAviso": "mejora",
+      "forma": "ladrillos",
+      "paleta": "neon",
+      "capas": 7,
+      "vidas": [
+        3,
+        4,
+        6,
+        8,
+        10,
+        13,
+        17
+      ],
+      "danos": [
+        5,
+        5,
+        6,
+        6,
+        8,
+        8,
+        10
+      ],
+      "ladrillos": [
+        5,
+        6,
+        7,
+        8,
+        8,
+        9,
+        10
+      ],
+      "velocidades": [
+        1100,
+        1200,
+        1300,
+        1400,
+        1500,
+        1600,
+        1700
+      ],
+      "giro": 0.35,
+      "semilla": 21,
+      "objetivo": 22
+    },
+    {
+      "nombre": "RINGS",
+      "aviso": "SOLID RINGS",
+      "tipoAviso": "contra",
+      "forma": "anillos",
+      "paleta": "fuego",
+      "capas": 6,
+      "vidas": [
+        75,
+        110,
+        150,
+        200,
+        260,
+        330
+      ],
+      "danos": [
+        10,
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "ladrillos": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "velocidades": [
+        1200,
+        1300,
+        1400,
+        1500,
+        1600,
+        1700
+      ],
+      "giro": 0,
+      "semilla": 0,
+      "objetivo": 28
+    },
+    {
+      "nombre": "SPIRAL",
+      "aviso": "DAMAGE x10",
+      "tipoAviso": "mejora",
+      "forma": "espiral",
+      "paleta": "hielo",
+      "capas": 7,
+      "vidas": [
+        130,
+        190,
+        250,
+        350,
+        450,
+        550,
+        750
+      ],
+      "danos": [
+        200,
+        220,
+        250,
+        280,
+        320,
+        360,
+        400
+      ],
+      "ladrillos": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "velocidades": [
+        1200,
+        1300,
+        1400,
+        1500,
+        1650,
+        1800,
+        1950
+      ],
+      "giro": 0.45,
+      "semilla": 30,
+      "objetivo": 28
+    },
+    {
+      "nombre": "STEEL",
+      "aviso": "ARMORED BRICKS",
+      "tipoAviso": "contra",
+      "forma": "ladrillos",
+      "paleta": "vacio",
+      "capas": 7,
+      "vidas": [
+        600,
+        780,
+        900,
+        1100,
+        1400,
+        1700,
+        2000
+      ],
+      "danos": [
+        600,
+        650,
+        700,
+        800,
+        900,
+        1000,
+        1100
+      ],
+      "ladrillos": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "blindados": [
+        3,
+        4,
+        5,
+        5,
+        6,
+        7,
+        8
+      ],
+      "velocidades": [
+        1300,
+        1400,
+        1500,
+        1600,
+        1700,
+        1800,
+        1900
+      ],
+      "giro": 0.35,
+      "semilla": 6,
+      "objetivo": 32
+    },
+    {
+      "nombre": "TWINS",
+      "aviso": "+1 BALL",
+      "tipoAviso": "mejora",
+      "forma": "ladrillos",
+      "paleta": "arcoiris",
+      "capas": 7,
+      "bolas": 2,
+      "vidas": [
+        2600,
+        3300,
+        4100,
+        4900,
+        5900,
+        7200,
+        8500
+      ],
+      "danos": [
+        1200,
+        1300,
+        1400,
+        1500,
+        1600,
+        1800,
+        2000
+      ],
+      "ladrillos": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "velocidades": [
+        1300,
+        1400,
+        1500,
+        1600,
+        1700,
+        1800,
+        1900
+      ],
+      "giro": 0.35,
+      "semilla": 0,
+      "objetivo": 28
+    },
+    {
+      "nombre": "JUNGLE",
+      "aviso": "WALLS HEAL",
+      "tipoAviso": "contra",
+      "forma": "ladrillos",
+      "paleta": "selva",
+      "capas": 7,
+      "bolas": 2,
+      "vidas": [
+        12000,
+        14000,
+        16000,
+        18000,
+        21000,
+        23000,
+        27000
+      ],
+      "danos": [
+        4000,
+        4500,
+        5000,
+        5500,
+        6000,
+        6500,
+        7000
+      ],
+      "ladrillos": [
+        5,
+        6,
+        7,
+        8,
+        8,
+        9,
+        10
+      ],
+      "regen": [
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        5000
+      ],
+      "velocidades": [
+        1300,
+        1400,
+        1500,
+        1600,
+        1700,
+        1800,
+        1900
+      ],
+      "giro": 0.35,
+      "semilla": 11,
+      "objetivo": 32
+    },
+    {
+      "nombre": "SWARM",
+      "aviso": "+1 BALL",
+      "tipoAviso": "mejora",
+      "forma": "ladrillos",
+      "paleta": "neon",
+      "capas": 8,
+      "bolas": 3,
+      "vidas": [
+        20000,
+        24000,
+        28000,
+        32000,
+        36000,
+        40000,
+        46000,
+        52000
+      ],
+      "danos": [
+        6000,
+        6500,
+        7000,
+        7500,
+        8000,
+        8500,
+        9000,
+        10000
+      ],
+      "ladrillos": [
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "velocidades": [
+        1300,
+        1400,
+        1500,
+        1600,
+        1700,
+        1800,
+        1900,
+        2000
+      ],
+      "giro": 0.4,
+      "semilla": 14,
+      "objetivo": 34
+    },
+    {
+      "nombre": "CURSE",
+      "aviso": "DAMAGE ÷10",
+      "tipoAviso": "contra",
+      "forma": "anillos",
+      "paleta": "sangre",
+      "capas": 7,
+      "bolas": 3,
+      "vidas": [
+        26000,
+        29000,
+        32000,
+        37000,
+        41000,
+        43000,
+        47000
+      ],
+      "danos": [
+        800,
+        800,
+        850,
+        850,
+        900,
+        900,
+        950
+      ],
+      "ladrillos": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "velocidades": [
+        1300,
+        1400,
+        1500,
+        1600,
+        1700,
+        1800,
+        1900
+      ],
+      "giro": 0,
+      "semilla": 0,
+      "objetivo": 32
+    },
+    {
+      "nombre": "GOLD",
+      "aviso": "DAMAGE x100",
+      "tipoAviso": "mejora",
+      "forma": "espiral",
+      "paleta": "oro",
+      "capas": 8,
+      "bolas": 3,
+      "vidas": [
+        330000,
+        390000,
+        460000,
+        520000,
+        590000,
+        650000,
+        780000,
+        850000
+      ],
+      "danos": [
+        100000,
+        105000,
+        110000,
+        115000,
+        120000,
+        125000,
+        130000,
+        140000
+      ],
+      "ladrillos": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "velocidades": [
+        1300,
+        1400,
+        1500,
+        1600,
+        1700,
+        1800,
+        1900,
+        2000
+      ],
+      "giro": 0.45,
+      "semilla": 5,
+      "objetivo": 28
+    },
+    {
+      "nombre": "MAZE",
+      "aviso": "SPINNING STEEL",
+      "tipoAviso": "contra",
+      "forma": "espiral",
+      "paleta": "hielo",
+      "capas": 8,
+      "bolas": 3,
+      "vidas": [
+        1000000,
+        1100000,
+        1300000,
+        1400000,
+        1500000,
+        1600000,
+        1800000,
+        1900000
+      ],
+      "danos": [
+        200000,
+        210000,
+        220000,
+        230000,
+        240000,
+        250000,
+        260000,
+        280000
+      ],
+      "ladrillos": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "blindados": [
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6
+      ],
+      "velocidades": [
+        1300,
+        1400,
+        1500,
+        1600,
+        1700,
+        1800,
+        1900,
+        2000
+      ],
+      "giro": 0.7,
+      "semilla": 9,
+      "objetivo": 45
+    },
+    {
+      "nombre": "FRENZY",
+      "aviso": "+1 BALL",
+      "tipoAviso": "mejora",
+      "forma": "ladrillos",
+      "paleta": "fuego",
+      "capas": 8,
+      "bolas": 4,
+      "vidas": [
+        1700000,
+        2000000,
+        2200000,
+        2600000,
+        2800000,
+        3000000,
+        3400000,
+        3900000
+      ],
+      "danos": [
+        400000,
+        420000,
+        440000,
+        460000,
+        480000,
+        500000,
+        520000,
+        550000
+      ],
+      "ladrillos": [
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22
+      ],
+      "velocidades": [
+        1400,
+        1500,
+        1600,
+        1700,
+        1800,
+        1900,
+        2000,
+        2100
+      ],
+      "giro": 0.4,
+      "semilla": 34,
+      "objetivo": 28
+    },
+    {
+      "nombre": "VOID",
+      "aviso": "HEAL + ARMOR",
+      "tipoAviso": "contra",
+      "forma": "ladrillos",
+      "paleta": "sangre",
+      "capas": 8,
+      "bolas": 4,
+      "vidas": [
+        4200000,
+        4800000,
+        5400000,
+        5800000,
+        6400000,
+        7000000,
+        7800000,
+        8800000
+      ],
+      "danos": [
+        900000,
+        950000,
+        1000000,
+        1050000,
+        1100000,
+        1150000,
+        1200000,
+        1300000
+      ],
+      "ladrillos": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "blindados": [
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5
+      ],
+      "regen": [
+        300000,
+        350000,
+        400000,
+        450000,
+        500000,
+        550000,
+        600000,
+        700000
+      ],
+      "velocidades": [
+        1400,
+        1500,
+        1600,
+        1700,
+        1800,
+        1900,
+        2000,
+        2100
+      ],
+      "giro": 0.4,
+      "semilla": 14,
+      "objetivo": 50,
+      "pulso": {
+        "cada": 7,
+        "cura": 0.25
+      }
+    },
+    {
+      "nombre": "THE CORE",
+      "aviso": "FINAL BOSS",
+      "tipoAviso": "jefe",
+      "forma": "anillos",
+      "paleta": "oro",
+      "capas": 8,
+      "bolas": 4,
+      "vidas": [
+        40000000,
+        50000000,
+        65000000,
+        80000000,
+        100000000,
+        120000000,
+        150000000,
+        300000000
+      ],
+      "danos": [
+        1500000,
+        1550000,
+        1600000,
+        1650000,
+        1700000,
+        1800000,
+        1900000,
+        2000000
+      ],
+      "ladrillos": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "regen": [
+        1000000,
+        1200000,
+        1400000,
+        1600000,
+        1900000,
+        2200000,
+        2600000,
+        3000000
+      ],
+      "velocidades": [
+        1400,
+        1450,
+        1500,
+        1550,
+        1600,
+        1700,
+        1800,
+        1900
+      ],
+      "giro": 0,
+      "semilla": 0,
+      "objetivo": 85,
+      "pulso": {
+        "cada": 6,
+        "cura": 0.155
+      },
+      "lento": 3
+    }
+  ]
+}

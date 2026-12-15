@@ -19,6 +19,8 @@ const opc = (n: string, d?: string) => { const i = args.indexOf(n); if (i < 0) r
 const tramo = Number(opc('--tramo', '4500'));
 const gl = opc('--gl');
 const crf = opc('--crf', '20');
+const entrada = opc('--entrada', 'src/index.ts')!;
+const concurrencia = opc('--concurrency', '1');
 const [comp, rutaProps, salida] = args;
 if (!comp || !rutaProps || !salida) { console.error('Uso: npx tsx scripts/render-largo.mts <Comp> <props.json> <salida.mp4> [--tramo N] [--gl swangle]'); process.exit(2); }
 const props = JSON.parse(fs.readFileSync(rutaProps, 'utf8'));
@@ -34,8 +36,8 @@ for (let a = 0, k = 1; a < total; a += tramo, k++) {
   partes.push(mp4);
   if (fs.existsSync(`${mp4}.ok`)) { console.log(`[render-largo] tramo ${k} ya está (${a}-${b})`); continue; }
   const ti = Date.now();
-  const cmd = ['-w', '3600', '/tmp/bolita-render.lock', 'npx', 'remotion', 'render', 'src/index.ts', comp, mp4,
-    `--props=${path.resolve(rutaProps)}`, `--frames=${a}-${b}`, '--muted', '--concurrency=1', '--codec=h264', `--crf=${crf}`,
+  const cmd = ['-w', '3600', '/tmp/bolita-render.lock', 'npx', 'remotion', 'render', entrada, comp, mp4,
+    `--props=${path.resolve(rutaProps)}`, `--frames=${a}-${b}`, '--muted', `--concurrency=${concurrencia}`, '--codec=h264', `--crf=${crf}`,
     '--timeout=240000', ...(gl ? [`--gl=${gl}`] : [])];
   console.log(`[render-largo] tramo ${k}: frames ${a}-${b}…`);
   const r = spawnSync('flock', cmd, { stdio: ['ignore', 'inherit', 'inherit'] });

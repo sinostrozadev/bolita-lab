@@ -12,9 +12,10 @@ const [comp, rutaProps, dir, ...resto] = process.argv.slice(2);
 const opc = (n: string) => { const i = resto.indexOf(n); return i >= 0 ? resto.splice(i, 2)[1] : undefined; };
 const escala = Number(opc('--escala') ?? 0.5);
 const gl = opc('--gl') as 'swangle' | undefined;
+const entrada = opc('--entrada') ?? 'src/index.ts';
 const props = JSON.parse(fs.readFileSync(rutaProps, 'utf8'));
 fs.mkdirSync(dir, { recursive: true });
-const serveUrl = await bundle({ entryPoint: path.resolve('src/index.ts') });
+const serveUrl = await bundle({ entryPoint: path.resolve(entrada) });
 const composition = await selectComposition({ serveUrl, id: comp, inputProps: props, chromiumOptions: gl ? { gl } : undefined });
 for (const par of resto) {
   const [nombre, f] = par.split(':');
