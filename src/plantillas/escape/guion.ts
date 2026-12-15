@@ -41,8 +41,8 @@ export const Mundo = z.object({
   blindados: z.array(z.number().int().min(0)).optional(),
   /** Regeneración por capa (vida por segundo). */
   regen: z.array(z.number().min(0)).optional(),
-  /** Cuántas bolas (1–4). */
-  bolas: z.number().int().min(1).max(4).default(1),
+  /** Cuántas bolas (1–40). */
+  bolas: z.number().int().min(1).max(40).default(1),
   semilla: z.number().int().min(0),
   /** Duración ideal del mundo (s) para --buscar. */
   objetivo: z.number().positive().default(40),

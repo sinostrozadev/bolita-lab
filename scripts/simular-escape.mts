@@ -26,7 +26,7 @@ const PREROLL = 3;
 export const FIN = 40;
 /** Teaser inicial (s) y final con estadísticas (s). */
 export const TEASER = 6;
-export const OUTRO = 14;
+export const OUTRO = 20;
 /** El teaser termina este tiempo ANTES del escape del jefe (no revela el final). */
 export const TEASER_ANTES = 1.2;
 const T_MAX = 160;
@@ -41,7 +41,7 @@ const geometria = (g: Mundo) => {
   const K = g.capas;
   const T = (R_EXT - R0) / K;
   const radios = Array.from({ length: K + 1 }, (_, k) => Math.round(R0 + k * T));
-  const rb0 = g.bolas > 1 ? 24 : 30;
+  const rb0 = g.bolas > 6 ? 15 : g.bolas > 1 ? 24 : 30;
   const radiosBola = Array.from({ length: K }, (_, k) => Math.round(rb0 + (k * 8) / Math.max(1, K - 1)));
   const ns = Array.from({ length: K }, (_, k) => (g.forma === 'anillos' ? 1 : g.ladrillos[k]));
   ns.forEach((n, k) => {
@@ -280,7 +280,7 @@ const sintetizarMundo = (mx: Mezcla, sm: SimMundo, idx: number, total: number, t
   const avance = idx / Math.max(1, total - 1); // 0..1 a lo largo del video
   const timbre = (['pluck', 'pluck', 'triangulo', 'pluck', 'seno'] as const)[idx % 5];
   const M = (t: number) => aVideoLocal(sm, t * FPS) / FPS; // tiempo de la simulación → tiempo del video (cámara lenta)
-  let ultCura = -1;
+  let ultCura = -1, ultGolpe = -1;
   for (const [f100, tipo, capa, , vida, px] of sm.eventos) {
     const t = f100 / 100 / FPS;
     if (t < 0 || t > tEsc + 0.01) continue;
@@ -297,6 +297,11 @@ const sintetizarMundo = (mx: Mezcla, sm: SimMundo, idx: number, total: number, t
     }
     const vidaIni = sm.capas[capa]?.vida ?? 1;
     const inten = 0.6 + 0.4 * (capa / Math.max(1, K - 1));
+    if (tipo === EVX.golpe || tipo === EVX.blindado) {
+      // Con muchas bolas, un golpe cada 35 ms como máximo (más sería ruido, no notas).
+      if (T - ultGolpe < 0.035) continue;
+      ultGolpe = T;
+    }
     if (tipo === EVX.golpe) {
       const pasos = Math.min(2, Math.max(0, Math.floor(3 * (1 - vida / vidaIni))));
       const midi = grado(Math.min(9, 2 * Math.floor((capa * 4) / Math.max(1, K)) + pasos));
@@ -421,8 +426,8 @@ export const preparar = (ruta: string, raiz = process.cwd()) => {
   // Teaser: copia el audio del clímax del jefe (los TEASER s antes de su escape) en el arranque, con fundidos.
   const ult = mundos[mundos.length - 1];
   const tFuente = (ult.inicio + sim.teaser.desde) / FPS;
-  // 0–2 s: el escape FRENZY→VOID (mismo cuadro que muestra el video); luego el jefe.
-  const nA = Math.round(2 * SR), iA = Math.round(((mundos[12].inicio - 70) / FPS) * SR);
+  // 0–1,5 s: VOID en pleno (mismo cuadro que muestra el video) (mismo cuadro que muestra el video); luego el jefe.
+  const nA = Math.round(1.5 * SR), iA = Math.round(((mundos[12].inicio + 300) / FPS) * SR);
   const nT = Math.round(TEASER * SR), i0 = Math.round(tFuente * SR), fade = Math.round(0.25 * SR);
   for (const c of [mx.L, mx.R]) for (let i = 0; i < nT; i++) {
     const env = Math.min(1, i / (0.05 * SR), (nT - i) / fade);
