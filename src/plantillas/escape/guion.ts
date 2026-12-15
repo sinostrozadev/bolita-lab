@@ -59,6 +59,8 @@ export const GuionEscape = z.object({
   pregunta: z.string().max(40),
   mundos: z.array(Mundo).min(1),
   duracionFrames: z.number().int().positive().optional(),
+  /** Solo la arena, sin HUD (para la carátula). */
+  sinHud: z.boolean().optional(),
 });
 export type GuionEscape = z.infer<typeof GuionEscape>;
 

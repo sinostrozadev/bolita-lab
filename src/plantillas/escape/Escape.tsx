@@ -135,7 +135,7 @@ const dibujarMundo = (ctx: CanvasRenderingContext2D, sim: SimEscape, sm: SimMund
     g.addColorStop(0, rgba(col, 0.05)); g.addColorStop(1, rgba(col, 0.22));
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, sm.radios[nivel], 0, 2 * Math.PI); ctx.fill();
   }
-  const numeros: { x: number; y: number; txt: string; tam: number; ancho: number; pop: number; color: string; prio: number }[] = [];
+  const numeros: { x: number; y: number; txt: string; tam: number; ancho: number; pop: number; color: string; prio: number; v?: number; k?: number }[] = [];
   for (let k = 0; k < K; k++) {
     const c = sm.capas[k];
     const rin = sm.radios[k], rout = sm.radios[k + 1];
@@ -213,12 +213,18 @@ const dibujarMundo = (ctx: CanvasRenderingContext2D, sim: SimEscape, sm: SimMund
       const pop = desde < 10 ? 1 - desde / 10 : 0;
       const colN = sanando ? '#B6FFD0' : '#ffffff';
       if (c.n === 1 && k <= nivel + 1) { const aq = -Math.PI / 2; numeros.push({ x: cx + rm * Math.cos(aq), y: cy + rm * Math.sin(aq), txt: corto(vida), tam: Math.min(grosor * 1.05, 84), ancho: grosor * 5, pop, color: colN, prio: Math.abs(k - nivel) }); }
-      else if (k === nivel) numeros.push({ x: cx + rm * Math.cos(am), y: cy + rm * Math.sin(am), txt: corto(vida), tam: tamN, ancho: anchoN, pop, color: colN, prio: Math.abs(k - nivel) + (k < nivel ? 5 : 0) });
+      else if (k === nivel) numeros.push({ x: cx + rm * Math.cos(am), y: cy + rm * Math.sin(am), txt: corto(vida), tam: tamN, ancho: anchoN, pop, color: colN, prio: Math.abs(k - nivel) + (k < nivel ? 5 : 0), v: vida + (desde < 30 ? -1e12 : 0), k });
     }
   }
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   // Prioridad: capa actual, luego la siguiente…; un número que se montaría sobre otro ya puesto no se dibuja.
   numeros.sort((a, b) => a.prio - b.prio);
+  // Capas con muchos ladrillos (≥ 12): solo las 8 cifras más relevantes (golpeadas hace poco o con menos vida).
+  if (sm.capas[nivel] && sm.capas[nivel].n >= 12) {
+    const deCapa = numeros.filter((n) => n.k === nivel).sort((a, b) => (a.v ?? 0) - (b.v ?? 0));
+    const fuera = new Set(deCapa.slice(8));
+    for (let q = numeros.length - 1; q >= 0; q--) if (fuera.has(numeros[q])) numeros.splice(q, 1);
+  }
   const cajas: number[][] = [];
   for (const n of numeros) {
     ctx.font = `800 ${n.tam.toFixed(1)}px "${TIPO.display}"`;
@@ -494,7 +500,7 @@ const avisoCura = (ctx: CanvasRenderingContext2D, c: Ctx, w: number, pre: Pre, f
   }
 };
 
-const dibujar = (ctx: CanvasRenderingContext2D, c: Ctx, f: number, pregunta: string) => {
+const dibujar = (ctx: CanvasRenderingContext2D, c: Ctx, f: number, pregunta: string, sinHud = false) => {
   const { sim } = c;
   const t0 = sim.teaser.frames;
   // ---- Final con estadísticas ----
@@ -555,6 +561,7 @@ const dibujar = (ctx: CanvasRenderingContext2D, c: Ctx, f: number, pregunta: str
   // Destello de entrada (sigue al de salida del mundo anterior).
   if (!teaser && w > 0 && lf < 18) { ctx.fillStyle = `rgba(255,255,255,${0.7 * (1 - lf / 18)})`; ctx.fillRect(0, 0, W, H); }
   // Paneles laterales con fondo para que el HUD se lea aunque pasen fragmentos.
+  if (sinHud) return;
   if (teaserA) {
     texto(ctx, '100', 70, 200, 230, '#FFE23D', 'left', 420);
     texto(ctx, 'LAYERS.', 70, 350, 96, '#ffffff', 'left', 420);
@@ -629,8 +636,8 @@ export const Escape: React.FC<GuionEscape> = (props) => {
   useLayoutEffect(() => {
     const ctx = ref.current?.getContext('2d');
     if (!ctx || !c || !fuente) return;
-    dibujar(ctx, c, frame, props.pregunta);
-  }, [frame, c, fuente, props.pregunta]);
+    dibujar(ctx, c, frame, props.pregunta, props.sinHud);
+  }, [frame, c, fuente, props.pregunta, props.sinHud]);
   return (
     <AbsoluteFill style={{ backgroundColor: PALETA.fondo }}>
       <canvas ref={ref} width={W} height={H} style={{ width: '100%', height: '100%' }} />
