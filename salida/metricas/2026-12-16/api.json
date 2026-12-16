@@ -1,13 +1,13 @@
 {
   "fecha": "2026-12-16",
-  "generadoEn": "2026-12-16T04:34:36.054Z",
+  "generadoEn": "2026-12-16T19:41:29.252Z",
   "fuente": "Data API v3 + YouTube Analytics API v2 (metricas.yml)",
   "nota": "Analytics llega con 1–2 días de retraso; \"hoy\" no está. Impresiones y CTR NO salen por esta API (solo Studio).",
   "canal": {
     "id": "UCi1_1_ItZCLY4axLshZcuZQ",
     "titulo": "Bolita Lab",
     "suscriptores": 85,
-    "vistas": 89938,
+    "vistas": 90935,
     "videos": 85
   },
   "ypp": {
@@ -230,8 +230,8 @@
     },
     {
       "day": "2026-12-12",
-      "views": 5090,
-      "estimatedMinutesWatched": 857,
+      "views": 5063,
+      "estimatedMinutesWatched": 855,
       "subscribersGained": 4,
       "subscribersLost": 1
     },
@@ -246,13 +246,13 @@
   "trafico28": [
     {
       "insightTrafficSourceType": "SHORTS",
-      "views": 48854,
-      "estimatedMinutesWatched": 7500
+      "views": 48819,
+      "estimatedMinutesWatched": 7497
     },
     {
       "insightTrafficSourceType": "YT_SEARCH",
-      "views": 3138,
-      "estimatedMinutesWatched": 884
+      "views": 3147,
+      "estimatedMinutesWatched": 885
     },
     {
       "insightTrafficSourceType": "RELATED_VIDEO",
@@ -271,7 +271,7 @@
     },
     {
       "insightTrafficSourceType": "YT_OTHER_PAGE",
-      "views": 126,
+      "views": 125,
       "estimatedMinutesWatched": 68
     },
     {
@@ -313,8 +313,8 @@
   "porVideo28": [
     {
       "video": "LmJr4vGanDw",
-      "views": 3937,
-      "estimatedMinutesWatched": 670,
+      "views": 3930,
+      "estimatedMinutesWatched": 669,
       "averageViewDuration": 17,
       "averageViewPercentage": 87.46,
       "subscribersGained": 0,
@@ -345,17 +345,6 @@
       "shares": 0
     },
     {
-      "video": "WwyxlibW_1k",
-      "views": 2121,
-      "estimatedMinutesWatched": 338,
-      "averageViewDuration": 18,
-      "averageViewPercentage": 88.49,
-      "subscribersGained": 2,
-      "likes": 7,
-      "comments": 1,
-      "shares": 0
-    },
-    {
       "video": "j9LFNstT7iQ",
       "views": 2109,
       "estimatedMinutesWatched": 329,
@@ -363,6 +352,17 @@
       "averageViewPercentage": 91.39,
       "subscribersGained": 0,
       "likes": 8,
+      "comments": 1,
+      "shares": 0
+    },
+    {
+      "video": "WwyxlibW_1k",
+      "views": 2108,
+      "estimatedMinutesWatched": 337,
+      "averageViewDuration": 18,
+      "averageViewPercentage": 88.49,
+      "subscribersGained": 2,
+      "likes": 7,
       "comments": 1,
       "shares": 0
     },
@@ -455,17 +455,6 @@
       "shares": 1
     },
     {
-      "video": "ZjzH0urhe2c",
-      "views": 1286,
-      "estimatedMinutesWatched": 138,
-      "averageViewDuration": 14,
-      "averageViewPercentage": 90.06,
-      "subscribersGained": 3,
-      "likes": 11,
-      "comments": 1,
-      "shares": 0
-    },
-    {
       "video": "8qARUo-q1M8",
       "views": 1281,
       "estimatedMinutesWatched": 207,
@@ -474,6 +463,17 @@
       "subscribersGained": 2,
       "likes": 12,
       "comments": 6,
+      "shares": 0
+    },
+    {
+      "video": "ZjzH0urhe2c",
+      "views": 1279,
+      "estimatedMinutesWatched": 137,
+      "averageViewDuration": 14,
+      "averageViewPercentage": 90.06,
+      "subscribersGained": 3,
+      "likes": 11,
+      "comments": 1,
       "shares": 0
     },
     {
@@ -1266,7 +1266,7 @@
       "duracion": "PT20S",
       "privacidad": "public",
       "publishAt": null,
-      "vistas": 861,
+      "vistas": 925,
       "likes": 8,
       "comentarios": 0
     },
@@ -1277,7 +1277,7 @@
       "duracion": "PT19S",
       "privacidad": "public",
       "publishAt": null,
-      "vistas": 1276,
+      "vistas": 1325,
       "likes": 4,
       "comentarios": 1
     },
@@ -1409,7 +1409,7 @@
       "duracion": "PT21S",
       "privacidad": "public",
       "publishAt": null,
-      "vistas": 1944,
+      "vistas": 1947,
       "likes": 14,
       "comentarios": 1
     },
@@ -1420,7 +1420,7 @@
       "duracion": "PT20S",
       "privacidad": "public",
       "publishAt": null,
-      "vistas": 1688,
+      "vistas": 1697,
       "likes": 10,
       "comentarios": 1
     },
@@ -1431,7 +1431,7 @@
       "duracion": "PT21S",
       "privacidad": "public",
       "publishAt": null,
-      "vistas": 2163,
+      "vistas": 2168,
       "likes": 7,
       "comentarios": 1
     },
@@ -1442,7 +1442,7 @@
       "duracion": "PT16S",
       "privacidad": "public",
       "publishAt": null,
-      "vistas": 1300,
+      "vistas": 1307,
       "likes": 11,
       "comentarios": 1
     },
@@ -1453,7 +1453,7 @@
       "duracion": "PT21S",
       "privacidad": "public",
       "publishAt": null,
-      "vistas": 1210,
+      "vistas": 1211,
       "likes": 4,
       "comentarios": 10
     },
@@ -1464,7 +1464,7 @@
       "duracion": "PT20S",
       "privacidad": "public",
       "publishAt": null,
-      "vistas": 3955,
+      "vistas": 3957,
       "likes": 8,
       "comentarios": 1
     },
@@ -1541,7 +1541,7 @@
       "duracion": "PT21S",
       "privacidad": "public",
       "publishAt": null,
-      "vistas": 1133,
+      "vistas": 1134,
       "likes": 12,
       "comentarios": 4
     },
@@ -1552,7 +1552,7 @@
       "duracion": "PT19S",
       "privacidad": "public",
       "publishAt": null,
-      "vistas": 3396,
+      "vistas": 3397,
       "likes": 8,
       "comentarios": 1
     },
@@ -1574,7 +1574,7 @@
       "duracion": "PT25S",
       "privacidad": "public",
       "publishAt": null,
-      "vistas": 1467,
+      "vistas": 1469,
       "likes": 5,
       "comentarios": 1
     },
@@ -1607,7 +1607,7 @@
       "duracion": "PT21S",
       "privacidad": "public",
       "publishAt": null,
-      "vistas": 1237,
+      "vistas": 1238,
       "likes": 9,
       "comentarios": 5
     },
@@ -1750,7 +1750,7 @@
       "duracion": "PT46S",
       "privacidad": "public",
       "publishAt": null,
-      "vistas": 1042,
+      "vistas": 1043,
       "likes": 8,
       "comentarios": 8
     },
@@ -1761,7 +1761,7 @@
       "duracion": "PT20M11S",
       "privacidad": "public",
       "publishAt": null,
-      "vistas": 243,
+      "vistas": 244,
       "likes": 0,
       "comentarios": 1
     },
@@ -2069,7 +2069,7 @@
       "duracion": "PT43S",
       "privacidad": "public",
       "publishAt": null,
-      "vistas": 1664,
+      "vistas": 1667,
       "likes": 31,
       "comentarios": 4
     },
@@ -2289,7 +2289,7 @@
       "duracion": "PT30S",
       "privacidad": "public",
       "publishAt": null,
-      "vistas": 905,
+      "vistas": 906,
       "likes": 14,
       "comentarios": 0
     },
