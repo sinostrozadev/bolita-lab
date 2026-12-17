@@ -1,0 +1,24 @@
+{
+  "clave": "2026-12-26-1800-rompe-hielo-6b",
+  "videoId": "TMZ7ZBf8oCs",
+  "titulo": "6 layers of ice: guess the second it breaks out 🧊⏱️",
+  "publishAt": "2026-12-26T21:00:00.000Z",
+  "canal": "UCi1_1_ItZCLY4axLshZcuZQ",
+  "subidoEn": "2026-12-17T04:27:01.801Z",
+  "run": "https://github.com/sinostrozadev/bolita-lab/actions/runs/49975465064",
+  "subidoAqui": true,
+  "comentario": null,
+  "hoja": "salida/revisiones/hojas/2026-12-26-rompe-hielo-6b.jpg",
+  "verificado": {
+    "videoId": "TMZ7ZBf8oCs",
+    "titulo": "6 layers of ice: guess the second it breaks out 🧊⏱️",
+    "privacyStatus": "private",
+    "publishAt": "2026-12-26T21:00:00Z",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "processingStatus": "succeeded",
+    "duracion": "PT19S",
+    "regionRestriction": null,
+    "verificadoEn": "2026-12-17T04:27:01.801Z"
+  }
+}
