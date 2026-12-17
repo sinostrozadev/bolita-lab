@@ -44,9 +44,15 @@ curso de `docs/PLAN-SEMANAL.md`), salvo que tu lectura cambie el reparto (anóta
   `localizaciones.es {titulo, descripcion}`, `props` (con `semilla`). Schemas: `src/plantillas/rompe/` y `src/plantillas/dobla/`.
 - `id` = `AAAA-MM-DD-<plantilla>-<slug>` con la fecha de la ranura.
 - **Probar la física de verdad:** `npm ci` una vez y `npx tsx scripts/preparar-<plantilla>.mts <guion>` (corre la
-  simulación y el audio; imprime la duración). Exige: 25–60 s, que el final ocurra (la bola sale / el recipiente se
-  llena) y que ninguna cifra pase de 3 dígitos en rompe (la letra adaptativa ayuda, pero 4 dígitos se ven mal). Si no
-  cumple, cambia la semilla o un parámetro y repite. No publiques una semilla que no probaste.
+  simulación y el audio; imprime la duración) y después **`node scripts/ritmo-viral.mjs <guion>`**, que lo compara con
+  las piezas que pasaron 2× la mediana (rompe hielo `LmJr4vGanDw` 3.916, rompe v2, dobla v2, dobla hexágono):
+  **~19–21 s y el ritmo original** (rompe 4,6–5,1 golpes/s; dobla 34–36 divisiones/s). Bandas aceptadas: rompe 17–23 s y
+  ≥ 4,3 golpes/s; dobla 17–25 s y ≥ 32 divisiones/s; el final tiene que ocurrir (la bola sale / el recipiente se llena).
+  **PROHIBIDO cambiar velocidades, `achique`, `radio` ni la física para alargar o acortar**: las velocidades de rompe son
+  la receta ganadora según capas (`VELOCIDADES` en `scripts/ritmo-viral.mjs`). Lo que se varía es forma, paleta, capas,
+  vidas/regla, semilla y tema. Si una pieza no cae en la banda, cambia SOLO la semilla y repite. No hay mínimo de 25 s:
+  un rompe de 30 s es un rompe frenado. Ninguna cifra de más de 3 dígitos en rompe. No publiques una semilla que no
+  probaste.
 - Títulos y ganchos distintos entre sí en la semana (ninguno idéntico a uno publicado).
 
 ## 4. Revisor independiente (obligatorio)

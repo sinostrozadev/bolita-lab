@@ -169,17 +169,38 @@ const quitarHashtagsFinales = (texto: string) => {
   return l.join('\n').trimEnd();
 };
 
+
+/** YouTube rechaza descripciones de 5000 bytes o más (UTF-8) y títulos de más de 100 caracteres. Se recorta ANTES de la API:
+ *  1) líneas repetidas fuera (créditos de fotos duplicados), 2) si aún sobra, se quitan líneas enteras desde el final,
+ *  nunca las protegidas (contenido sintético / IA, fuentes, hashtags), ni se corta a media línea. */
+const LIMITE_DESC = 4900;
+const bytes = (t: string) => Buffer.byteLength(t, 'utf8');
+const PROTEGIDA = /(sint[eé]tic|synthetic|\bIA\b|\bAI\b|inteligencia artificial|fuente|source|datos:|^\s*#)/i;
+export const recortarDescripcion = (texto: string): string => {
+  const vistas = new Set<string>();
+  let l = texto.split('\n').filter((x) => { const k = x.trim(); if (!k) return true; if (vistas.has(k)) return false; vistas.add(k); return true; });
+  let t = l.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  for (let i = l.length - 1; bytes(t) >= LIMITE_DESC && i >= 0; i--) {
+    if (!l[i].trim() || PROTEGIDA.test(l[i])) continue;
+    l.splice(i, 1); t = l.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+  if (bytes(t) >= LIMITE_DESC) fallar(`descripción de ${bytes(t)} bytes aun sin líneas prescindibles (tope ${LIMITE_DESC}); acorta las fuentes en el guion`);
+  if (t !== texto.trim()) avisar(`descripción recortada a ${bytes(t)} bytes (${texto.split('\n').length - l.length} línea(s) fuera)`);
+  return t;
+};
+const recortarTitulo = (t: string) => ([...t].length > 100 ? [...t].slice(0, 99).join('').trimEnd() + '…' : t);
+
 const cuerpoDe = (m: Meta, tipo: 'short' | 'largo', publicarEn: Date): youtube_v3.Schema$Video => {
   const esShort = tipo === 'short';
   const hashtags = (m.hashtags ?? []).map(normalizarHashtag).filter((h) => h.length > 1 && (esShort || h.toLowerCase() !== '#shorts'));
   if (esShort && !hashtags.some((h) => h.toLowerCase() === '#shorts')) hashtags.unshift('#Shorts');
   const unicos = [...new Set(hashtags)];
-  const descripcion = `${quitarHashtagsFinales((m.descripcion ?? '').trim())}\n\n${unicos.join(' ')}`.trim().slice(0, 4900);
+  const descripcion = recortarDescripcion(`${quitarHashtagsFinales((m.descripcion ?? '').trim())}\n\n${unicos.join(' ')}`.trim());
   const extra = (process.env.YT_TAGS_EXTRA ?? '').split(',').map((t) => t.trim()).filter(Boolean);
   let tags = [...new Set([...extra, ...unicos.map((h) => h.slice(1))])].filter((t) => t.length <= 30);
   while (tags.join(',').length > 480) tags.pop();
   let titulo = sinHashtags(m.titulo);
-  if ([...titulo].length > 100) titulo = [...titulo].slice(0, 97).join('') + '…';
+  titulo = recortarTitulo(titulo);
   if (!titulo) fallar('el json no trae titulo');
   if (/\b(prueba|test|tmp)\b/i.test(titulo)) fallar(`título con PRUEBA/TEST/TMP: "${titulo}"`);
   if (/[<>]/.test(titulo)) fallar(`YouTube rechaza < y > en el título: "${titulo}"`);
@@ -197,7 +218,7 @@ const cuerpoDe = (m: Meta, tipo: 'short' | 'largo', publicarEn: Date): youtube_v
   };
   const loc = Object.entries(m.localizaciones ?? {}).filter(([k]) => k !== idioma);
   if (loc.length) {
-    cuerpo.localizations = Object.fromEntries(loc.map(([k, v]) => [k, { title: sinHashtags(v.titulo).slice(0, 100), description: `${sinHashtags(v.descripcion ?? '')}\n\n${unicos.join(' ')}`.trim() }]));
+    cuerpo.localizations = Object.fromEntries(loc.map(([k, v]) => [k, { title: recortarTitulo(sinHashtags(v.titulo)), description: recortarDescripcion(`${sinHashtags(v.descripcion ?? '')}\n\n${unicos.join(' ')}`.trim()) }]));
   }
   return cuerpo;
 };
