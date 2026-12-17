@@ -14,7 +14,7 @@ sim.mundos.forEach((m, i) => {
   const w = g.mundos[i];
   const capas = `layers ${m.capaBase + 1}–${m.capaBase + w.capas}`;
   const extra = w.aviso ? ` · ${w.aviso.replace('x', '×')}` : '';
-  caps.push(`${i === 0 ? '0:00' : mmss(m.inicio)} World ${i + 1}: ${w.nombre[0] + w.nombre.slice(1).toLowerCase()} (${capas})${extra}`);
+  caps.push(`${i === 0 ? '0:00' : mmss(m.inicio)} World ${i + 1}: ${w.nombre.toLowerCase().replace(/\b\w/g, (x) => x.toUpperCase())} (${capas})${extra}`);
 });
 caps.push(`${mmss(sim.finalFrame)} Did it escape?`);
 const descripcion = [
