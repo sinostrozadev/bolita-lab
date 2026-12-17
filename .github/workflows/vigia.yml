@@ -1,0 +1,53 @@
+# Vigía diario: revisa por API las próximas 48 h del canal contra docs/PLAN-SEMANAL.md y contenido/semana/.
+# Si falta un video en una ranura, un video no está "processed" / tiene otra hora, o hay un privado reciente SIN fecha,
+# abre (o actualiza) un issue con título claro: a Santiago le llega por correo de GitHub. No cambia ni borra nada.
+# Hora: 12:00 UTC = 09:00 Chile en verano (08:00 en invierno).
+name: Vigía 48 h
+
+on:
+  schedule:
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+      YOUTUBE_CLIENT_JSON: ${{ secrets.YOUTUBE_CLIENT_JSON }}
+      YT_CANAL_ID: UCi1_1_ItZCLY4axLshZcuZQ
+      VIGIA_CANAL: Bolita Lab
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund --ignore-scripts
+      - name: Revisar las próximas 48 h
+        id: v
+        run: npx tsx scripts/subir-nube.mts vigia
+      - name: Issue si hay problemas
+        if: steps.v.outputs.problemas != '0' && steps.v.outputs.problemas != ''
+        run: |
+          titulo="⚠ Bolita Lab: ${{ steps.v.outputs.problemas }} problema(s) en las próximas 48 h ($(TZ=America/Santiago date '+%a %d-%m'))"
+          previo=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "in:title \"Bolita Lab\" \"próximas 48 h\"" --json number -q '.[0].number')
+          if [ -n "$previo" ]; then
+            gh issue edit "$previo" -R "$GITHUB_REPOSITORY" --title "$titulo"
+            gh issue comment "$previo" -R "$GITHUB_REPOSITORY" --body-file vigia.md
+          else
+            gh issue create -R "$GITHUB_REPOSITORY" --title "$titulo" --body-file vigia.md
+          fi
+      - name: Error de la propia vigía → issue
+        if: failure()
+        run: |
+          gh issue create -R "$GITHUB_REPOSITORY" --title "⚠ Bolita Lab: la vigía de 48 h falló ($(TZ=America/Santiago date '+%d-%m'))" \
+            --body "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID (¿token vencido o cuota?)" || true

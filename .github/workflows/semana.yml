@@ -1,7 +1,7 @@
 # La semana sale sola: mira contenido/semana/ (guiones APROBADOS, nombre AAAA-MM-DD-HHMM-<plantilla>-<slug>.json, hora de Chile)
 # y despacha el render + subida de cada pieza que falte (producir-viral.yml para rompe/dobla, producir.yml para el resto de Shorts).
 # Los largos de Bolita todavía no tienen render en la nube: se listan y se dejan a la sesión local.
-# Interruptor: la variable de repo BOLITA_SUBIR_API debe valer 1; si no, SOLO lista (no despacha nada).
+# Interruptor: la variable de repo BOLITA_SUBIR_API = 1 (todo) o prueba (1 pieza hasta la 1.ª subida verificada); si no, SOLO lista.
 #   Encender:  gh api -X POST repos/sinostrozadev/bolita-lab/actions/variables -f name=BOLITA_SUBIR_API -f value=1
 #   Apagar:    gh api -X PATCH repos/sinostrozadev/bolita-lab/actions/variables/BOLITA_SUBIR_API -f value=0
 # Idempotente: una pieza con salida/subidas/<clave>.json no se vuelve a despachar; tampoco una con run en curso
@@ -33,7 +33,8 @@ jobs:
     timeout-minutes: 15
     env:
       GH_TOKEN: ${{ github.token }}
-      ACTIVO: ${{ vars.BOLITA_SUBIR_API == '1' }}
+      ACTIVO: ${{ vars.BOLITA_SUBIR_API == '1' || vars.BOLITA_SUBIR_API == 'prueba' }}
+      MODO: ${{ vars.BOLITA_SUBIR_API }}
       MAX_DESPACHOS: '8' # por corrida; el resto lo toma la siguiente (cada 3 h) para no copar los 20 runners de la cuenta
     steps:
       - uses: actions/checkout@v4
@@ -55,6 +56,13 @@ jobs:
           despachados=0; alarma=0
           resumen() { echo "$1" | tee -a "$GITHUB_STEP_SUMMARY"; }
           resumen "### Semana · $(TZ=America/Santiago date '+%a %d-%m %H:%M') · interruptor BOLITA_SUBIR_API=${{ vars.BOLITA_SUBIR_API || '(sin definir)' }}"
+          # Modo "prueba": 1 despacho por corrida hasta que exista una subida de la nube verificada (registro con
+          # subidoAqui + verificado); desde ahí se comporta como "1". Encender así el primer uso de un canal.
+          if [ "$MODO" = prueba ]; then
+            if grep -ls '"subidoAqui": true' salida/subidas/*.json 2>/dev/null | xargs -r grep -l '"verificado"' | grep -q .; then
+              resumen "- modo prueba: ya hay una subida de la nube verificada → despacho normal"
+            else MAX_DESPACHOS=1; resumen "- modo prueba: 1 despacho hasta verificar la primera subida"; fi
+          fi
           while IFS= read -r p; do
             clave=$(jq -r .clave <<<"$p"); ruta=$(jq -r .ruta <<<"$p"); tipo=$(jq -r .tipo <<<"$p")
             estado=$(jq -r .estado <<<"$p"); ranura=$(jq -r .ranura <<<"$p"); caratula=$(jq -r .caratula <<<"$p")

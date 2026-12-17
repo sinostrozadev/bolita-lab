@@ -1,5 +1,8 @@
 # Bolita Lab — Plan semanal (rodante)
 
+> **Desde 2026-12-17: lo que está en `contenido/semana/` lo sube SOLO la nube (GitHub Actions). Las sesiones locales no lo suben por Studio.** Lo aprobado se programa en el acto, con plan B fechado (ver `CLAUDE.md`).
+
+
 > **2026-11-15 (agente de producción):** semana 16→22 producida y programada; ids verificados en YouTube/Studio según la tabla JSON. Revisor independiente aplicado a cada guion (veredictos en `salida/revisiones/guiones/`).
 
 > Actualizado **2026-11-09 00:45** (experimentos de interacción al mediodía del 10/11/12; 11-13 12:00 reservada; 4 viejos corridos al 20/21/22). Antes: **2026-11-08 23:45** (plantilla nueva del primer segundo en 11-09/10/11 18:00; 3 carreras viejas corridas al 11-17/18/19). Antes: **2026-11-07 02:45** (America/Santiago) por Claude (subagente, sesión de madrugada). Método: skill global `plan-semanal`.

@@ -7,6 +7,7 @@
  *   npx tsx scripts/subir-nube.mts ranura <ruta>          # imprime el publishAt que saldría del nombre del archivo (sin API)
  *   npx tsx scripts/subir-nube.mts canal                  # comprueba que el token es del canal esperado
  *   npx tsx scripts/subir-nube.mts tras-estreno           # comenta la pregunta en los videos subidos AQUÍ que ya son públicos
+ *   npx tsx scripts/subir-nube.mts vigia                  # próximas 48 h vs plan: ranuras sin video, sin procesar, privados sin fecha → vigia.md
  *   npx tsx scripts/subir-nube.mts desprogramar           # registros con "desprogramar": "<motivo>" → privado sin fecha + "(revisar)"
  * --hoja     ruta de la hoja de contacto (se guarda en el registro para la revisión diaria de hojas).
  *
@@ -498,9 +499,66 @@ const desprogramar = async () => {
   console.log(`desprogramar: ${hechos} video(s)`);
 };
 
+
+/** Vigía: revisa por API las próximas N horas (VIGIA_HORAS, 48) contra el plan (docs/PLAN-SEMANAL.md, bloque JSON
+ *  "ranuras") y contenido/semana/. Problemas: ranura sin video a esa hora, video de la ventana no "processed",
+ *  video privado SIN fecha subido en los últimos 7 días (salvo "(versión anterior)", "(revisar)", "(prueba"). Escribe
+ *  vigia.md (vacío si todo bien) para que el workflow abra un issue. Cuota: ~3 unidades. */
+const vigia = async () => {
+  const yt = google.youtube({ version: 'v3', auth: cliente() });
+  const { uploads } = await comprobarCanal(yt);
+  const canal = process.env.YT_CANAL_ID!;
+  const horas = Number(process.env.VIGIA_HORAS ?? 48);
+  const ahora = Date.now(), hasta = ahora + horas * 3600_000;
+  type Ranura = { cuando: Date; que: string; videoId?: string };
+  const ranuras: Ranura[] = [];
+  const plan = fs.existsSync('docs/PLAN-SEMANAL.md') ? fs.readFileSync('docs/PLAN-SEMANAL.md', 'utf8') : '';
+  for (const b of plan.matchAll(/```json\n([\s\S]*?)\n```/g)) {
+    try {
+      for (const r of (JSON.parse(b[1]).ranuras ?? []) as Array<Record<string, string>>) {
+        if (!r.fecha || !r.hora || /vac[ií]a|cancel|descart/i.test(`${r.estado ?? ''}`)) continue;
+        const c = horaChile(r.fecha, r.hora);
+        if (+c > ahora && +c <= hasta) ranuras.push({ cuando: c, que: `${r.formato ?? ''} «${r.tema ?? r.id ?? ''}»`, videoId: r.videoId || undefined });
+      }
+    } catch { avisar('PLAN-SEMANAL: bloque JSON inválido'); }
+  }
+  const dirSemana = 'contenido/semana';
+  for (const f of fs.existsSync(dirSemana) ? fs.readdirSync(dirSemana).filter((x) => x.endsWith('.json')) : []) {
+    const c = ranuraDeNombre(f, /largo|tesis/.test(f) ? 'largo' : 'short');
+    if (c && +c > ahora && +c <= hasta && !ranuras.some((r) => Math.abs(+r.cuando - +c) < 60_000)) ranuras.push({ cuando: c, que: `contenido/semana/${f}` });
+  }
+  const ids = ((await yt.playlistItems.list({ part: ['contentDetails'], playlistId: uploads, maxResults: 50 })).data.items ?? []).map((i) => i.contentDetails!.videoId!);
+  for (const r of ranuras) if (r.videoId && !ids.includes(r.videoId)) ids.push(r.videoId);
+  const videos = ids.length ? (await yt.videos.list({ part: ['snippet', 'status', 'contentDetails'], id: ids.slice(0, 50) })).data.items ?? [] : [];
+  const cuandoDe = (v: youtube_v3.Schema$Video) => new Date(v.status?.publishAt ?? (v.status?.privacyStatus === 'public' ? v.snippet?.publishedAt ?? 0 : 0));
+  const fmt = (d: Date) => d.toLocaleString('es-CL', { timeZone: 'America/Santiago', weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const problemas: string[] = [];
+  for (const r of ranuras.sort((a, b) => +a.cuando - +b.cuando)) {
+    const v = videos.find((x) => x.id === r.videoId) ?? videos.find((x) => Math.abs(+cuandoDe(x) - +r.cuando) <= 10 * 60_000);
+    if (!v) { problemas.push(`- **Ranura sin video**: ${fmt(r.cuando)} ${r.que}${r.videoId ? ` (el plan dice ${r.videoId})` : ''}`); continue; }
+    const fecha = cuandoDe(v);
+    if (Math.abs(+fecha - +r.cuando) > 10 * 60_000) problemas.push(`- **Hora distinta**: ${r.que} debía salir ${fmt(r.cuando)}; ${v.id} está para ${+fecha ? fmt(fecha) : 'SIN FECHA'}`);
+    if (v.status?.uploadStatus !== 'processed') problemas.push(`- **No procesado**: ${v.id} «${v.snippet?.title}» (${v.status?.uploadStatus}) para ${fmt(r.cuando)}`);
+    if (v.contentDetails?.duration === 'P0D') problemas.push(`- **Duración 0**: ${v.id} «${v.snippet?.title}» para ${fmt(r.cuando)}`);
+  }
+  for (const v of videos) {
+    const subido = +new Date(v.snippet?.publishedAt ?? 0);
+    if (v.status?.privacyStatus === 'private' && !v.status?.publishAt && ahora - subido < 7 * 86400_000 && !/\((versi[oó]n anterior|revisar|prueba)/i.test(v.snippet?.title ?? ''))
+      problemas.push(`- **Privado sin fecha** (subido ${fmt(new Date(subido))}): ${v.id} «${v.snippet?.title}» → ¿programarlo o marcarlo "(versión anterior)"?`);
+  }
+  const titulo = process.env.VIGIA_CANAL ?? canal;
+  const cuerpo = problemas.length
+    ? `Revisión automática de las próximas ${horas} h (${ranuras.length} ranuras, ${videos.length} videos mirados).\n\n${problemas.join('\n')}\n\nNada se borró ni se cambió: esto solo avisa.`
+    : '';
+  fs.writeFileSync('vigia.md', cuerpo);
+  console.log(problemas.length ? `⚠ ${titulo}: ${problemas.length} problema(s)\n${problemas.join('\n')}` : `✓ ${titulo}: ${ranuras.length} ranuras en ${horas} h, todo en orden`);
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `problemas=${problemas.length}\n`);
+};
+
 const main = async () => {
   switch (sub) {
     case 'tras-estreno': return trasEstreno();
+    case 'vigia': return vigia();
     case 'desprogramar': return desprogramar();
     case 'subir': return subir();
     case 'verificar': {
@@ -515,7 +573,7 @@ const main = async () => {
       return console.log(d ? d.toISOString() : 'sin ranura en el nombre');
     }
     case 'canal': return void (await comprobarCanal(google.youtube({ version: 'v3', auth: cliente() })));
-    default: fallar('uso: subir | verificar <id> | ranura <ruta> | canal | tras-estreno | desprogramar', 2);
+    default: fallar('uso: subir | verificar <id> | ranura <ruta> | canal | tras-estreno | desprogramar | vigia', 2);
   }
 };
 main().catch((e) => fallar(errorApi(e)));
