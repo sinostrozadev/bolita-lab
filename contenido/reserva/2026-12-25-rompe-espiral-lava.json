@@ -1,0 +1,60 @@
+{
+  "plantilla": "rompe",
+  "id": "2026-12-25-rompe-espiral-lava",
+  "titulo": "Lava spiral: how many hits to escape? 🌋🌀",
+  "descripcion": "A ball trapped inside 6 lava layers. Every hit takes life off a brick. Will it break out? Comment your guess!",
+  "hashtags": [
+    "#satisfying",
+    "#simulation",
+    "#asmr",
+    "#bouncingball",
+    "#shorts"
+  ],
+  "localizaciones": {
+    "es": {
+      "titulo": "Espiral de lava: ¿cuántos golpes para salir? 🌋🌀",
+      "descripcion": "Una bola atrapada en 6 capas de lava. Cada golpe le quita vida a un ladrillo. ¿Logra salir? ¡Comenta tu apuesta!"
+    }
+  },
+  "props": {
+    "id": "2026-12-25-rompe-espiral-lava",
+    "texto": "Guess the hits to escape",
+    "forma": "espiral",
+    "paleta": "fuego",
+    "capas": 6,
+    "vidas": [
+      2,
+      5,
+      12,
+      40,
+      90,
+      600
+    ],
+    "danos": [
+      1,
+      2,
+      5,
+      12,
+      40,
+      150
+    ],
+    "ladrillos": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "velocidades": [
+      1200,
+      1550,
+      1950,
+      2450,
+      3050,
+      3700
+    ],
+    "giro": 0.5,
+    "semilla": 1139
+  }
+}

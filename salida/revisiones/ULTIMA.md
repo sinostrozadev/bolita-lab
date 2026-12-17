@@ -1,14 +1,14 @@
-# Revisión 2026-12-14 (ritual en la nube, semana 21→27)
+# Revisión 2026-12-17 (ritual jueves en la nube, semana 21→27)
 ## Detectado
-- La rutina corrió lun 14-12 06:22 UTC (no jueves); se armó la semana 21→27 con las métricas API del 14-12. Mediana 1.362,5; umbral 2.725; pasan rompe hielo, dobla ×2 (círculo) y rompe anillos.
-- Duraciones: rompe con las velocidades del molde dura ~14–22 s (< 25 s exigidos); dobla topa en ~24 s.
+- Semana 21→27 ya armada (8 piezas, todas subidas por la nube). Lectura 17-12: mediana 1.469, umbral 2× = 2.938; pasan rompe hielo 3.957, dobla ×2 3.728 y rompe anillos 3.397. La repetición rompe hielo-2 (14-12) llegó solo a 1.328: la receta no es solo "hielo".
+- Las 3 piezas rompe ya subidas (neón 5, arcoíris 7, hielo 6b) usan velocidades ×0,4–0,7, prohibido por el ritual vigente.
 ## Mejorado
-- Rompe con velocidades ×0,4–0,7 → 26–32 s; paletas/formas variadas (neón, arcoíris, hielo).
+- Lectura anotada en `docs/DECISIONES.md`.
 ## Herramientas exploradas
-- `scripts/preparar-rompe.mts` / `preparar-dobla.mts` para validar semillas; revisores Sonnet independientes (2 rondas).
+- `preparar-rompe/dobla` + `ritmo-viral` para 4 candidatas; revisores Sonnet independientes (3 rondas la espiral).
 ## Agregado
-- 8 guiones en `contenido/semana/`; 2 en `contenido/reserva/` (rechazados) + 4 versiones ronda 1.
+- Nada nuevo en `contenido/semana/`; 4 candidatas rechazadas en `contenido/reserva/`.
 ## Pendiente
-- Vacías: vie 25 12:00 y dom 27 12:00. Pregunta: ¿ampliar el tope de duración de dobla (≥ 25 s)? ¿ajustar el horario de la rutina (corrió en lunes)?
+- Vacías: vie 25 12:00 y dom 27 12:00. Falta una palanca visible nueva para rompe/dobla (el revisor marca "reutilizada" lo que solo cambia paleta). Decidir si re-producir las 3 rompe lentas.
 ## Cumplimiento
-Semillas nuevas y distintas; música sintetizada; sin marcas ni caras; no infantil; 2 formatos (dobla 62,5 % por lectura, riesgo anotado); títulos que cumplen lo prometido.
+Semillas nuevas, música sintetizada, sin marcas ni caras, no infantil; nada rechazado se produce.

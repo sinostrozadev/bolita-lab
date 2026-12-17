@@ -104,3 +104,16 @@
   | bucles (1.045–1.992) · dobla ×3 1.277 · fusión 1.465 | | bajo la mediana: fuera |
   Decisión: rompe hielo y dobla ×2 fijos, variando paleta/capas/forma/semilla; sin bucles, sin largo.
   Reparto: 8 piezas (3 rompe, 5 dobla). Rompe con velocidades ×0,4–0,7 para durar 25–60 s; dobla topa en ~24 s. Rechazadas en ronda 2 (3,71): espiral fuego 7 y neón 4 → reserva.
+- 2026-12-17 · **Lectura del jueves (ritual en la nube, semana 21→27 ya armada el 14-12; hoy solo se rellenan las ranuras vacías).** Métricas API 17-12; 19 Shorts públicos de 02→14-12 con ≥ 48 h. **Mediana 1.469; 2× = 2.938.**
+  | id | vistas | veredicto |
+  |---|---|---|
+  | `LmJr4vGanDw` rompe hielo (11-12) | 3.957 | pasa 2× |
+  | `Nv4cWb0UlhI` dobla círculo ×2 (06-12) | 3.728 | pasa 2× |
+  | `DAvJRCSEkUg` rompe anillos (05-12) | 3.397 | pasa 2× |
+  | `yL1rdNx-rC4` rompe hielo-2 (14-12, repetición de la receta ganadora) | 1.328 | bajo la mediana (a ~48 h) |
+  | `uIAqVGCjvDM` dobla hexágono hielo (15-12) / `FyPkc2uLf8w` rompe 7 muros hielo (16-12) | 1.016 / 1.184 | aún < 48 h, tendencia baja |
+  | resto (bucles 1.045–1.994, dobla hexágono 2.118, 1→1024 2.171, 7 capas 1.947) | | entre medio o bajo |
+  Decisión: **la repetición de hielo-2 no replicó el 3.9 k (1.328)** → la receta ganadora no es solo "hielo": no se sube más rompe hielo; se varía paleta/capas (fuego, neón). Rompe y dobla ×2 siguen fijos; sin bucles, sin largo. Se leen jue 24-12 las tres de 15–16-12 a ≥ 48 h.
+  Ranuras vie 25 12:00 y dom 27 12:00: **siguen vacías** (ranura vacía antes que pieza mala). Rechazadas por el revisor (todas con las velocidades de la receta y dentro de banda de `ritmo-viral`): rompe lava 6 capas s1021 (3,1; B9 reutilizada vs lava 19-12), rompe neón 7 s1047 (3,29; B9/B3), dobla hexágono neón s133 (3,14; B9/B3, igual al del 19-12), rompe espiral lava s1139 (3,86 en r2 y r3; sorpresa 3, sin vuelco final). Todas en `contenido/reserva/`. Reparto sigue 3 rompe / 5 dobla (62,5 %, riesgo anotado el 14-12).
+  Hallazgo: con la receta de velocidades fijas, rompe dura 17–22 s y casi toda variación visible es paleta → el revisor la marca "reutilizada"; falta una palanca visible nueva (forma/regla/tema) para rellenar rompe.
+  **Aviso:** las 3 piezas rompe ya subidas del 14-12 (neón 5 capas, arcoíris 7, hielo 6b) llevan velocidades ×0,4–0,7 (prohibido por el ritual: duran 26–32 s, no 17–23). Ya están subidas; no se tocan hoy. Queda para Santiago/próximo ritual decidir si se re-producen.

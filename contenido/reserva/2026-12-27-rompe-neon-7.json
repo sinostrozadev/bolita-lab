@@ -1,0 +1,64 @@
+{
+  "plantilla": "rompe",
+  "id": "2026-12-27-rompe-neon-7",
+  "titulo": "7 neon walls, 1 ball: can it fight its way out? ⚡💥",
+  "descripcion": "A ball trapped inside 7 neon layers. Every hit takes life off a brick, and the walls get tougher. Will it break out? Guess the hit count!",
+  "hashtags": [
+    "#satisfying",
+    "#simulation",
+    "#asmr",
+    "#bouncingball",
+    "#shorts"
+  ],
+  "localizaciones": {
+    "es": {
+      "titulo": "7 muros de neón, 1 bola: ¿logra salir? ⚡💥",
+      "descripcion": "Una bola atrapada en 7 capas de neón. Cada golpe le quita vida a un ladrillo y los muros se ponen más duros. ¿Logra salir? ¡Adivina los golpes!"
+    }
+  },
+  "props": {
+    "id": "2026-12-27-rompe-neon-7",
+    "texto": "1 ball, 7 neon walls",
+    "forma": "ladrillos",
+    "paleta": "neon",
+    "capas": 7,
+    "vidas": [
+      2,
+      6,
+      18,
+      54,
+      162,
+      486,
+      729
+    ],
+    "danos": [
+      1,
+      2,
+      6,
+      18,
+      54,
+      162,
+      486
+    ],
+    "ladrillos": [
+      3,
+      4,
+      5,
+      5,
+      6,
+      7,
+      7
+    ],
+    "velocidades": [
+      1250,
+      1550,
+      1900,
+      2300,
+      2750,
+      3250,
+      3800
+    ],
+    "giro": 0.5,
+    "semilla": 1047
+  }
+}

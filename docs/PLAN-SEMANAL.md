@@ -28,6 +28,7 @@ Duración: rompe 26–32 s (velocidades ×0,4–0,7 para cumplir 25–60 s); dob
 | dom 2026-12-27 | 18:00 | dobla | Dobla · octógono fuego ×2 (EN) | 109 | 4,0 | en contenido/semana, sube la nube |
 
 **Vacías:** jue 23 18:00 y dom 27 18:00 quedaron sin pieza rompe (rechazadas en ronda 2: espiral fuego 7 y neón 4, 3,71 → `contenido/reserva/`); las ocupan dobla aprobados movidos desde vie 25 12:00 y dom 27 12:00 (prioridad 18:00). Quedan vacías vie 25 12:00 y dom 27 12:00.
+**17-12 (ritual jue):** se intentó rellenar vie 25 12:00 y dom 27 12:00; 4 piezas nuevas rechazadas por el revisor (ver DECISIONES 17-12, en `contenido/reserva/`). Siguen vacías. Plan B: `contenido/reserva/2026-12-25-rompe-espiral-lava.json` (3,86, no aprobada) NO se usa; si Santiago aprueba alguna a mano, fecha alternativa vie 25 12:00 / dom 27 12:00.
 **Riesgo:** dobla 5/8 = 62,5 % (> 60 %): la lectura obliga (solo rompe hielo y dobla ×2 pasan); rompe 3/8.
 
 ## 🔒 Semana lun 2026-12-14 → dom 2026-12-20 (armada el dom 13-12 22:00 → lun 14 03:00; el ritual del jue 10 NO corrió)

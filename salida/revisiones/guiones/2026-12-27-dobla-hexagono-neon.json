@@ -1,0 +1,6 @@
+{"id":"2026-12-27-dobla-hexagono-neon","canal":"bolita-lab","aprobado":false,"promedio":3.14,
+"puntajes":{"gancho":4,"claridad":4,"creatividad_movimiento":2,"no_amontonado":4,"sorpresa_giro":3,"valor_comentario":3,"parecido_referente":4},
+"bloqueantes":{"B1":true,"B3":false,"B4":true,"B5":true,"B6":true,"B8":true,"B9":false},
+"motivos":["B9/B3: reutiliza la pieza ya programada 2026-12-19 12:00 «dobla hexágono neón» (fon4_GZm5wI, PLAN-SEMANAL l.46): misma forma hexagono, paleta neon, regla x2, radio 64 y achique 0.86; solo cambian tónica (60→62) y semilla (40→133). Para el espectador es el mismo video 8 días después.","Título casi idéntico al del 19-12 («Every bounce doubles the balls… will the neon hexagon burst?», solo añade ⚡): viola 'título no repetido'.","Creatividad del movimiento 2: misma config que una pieza ya publicada; semilla 133 no está en la lista de usadas pero eso no basta.","Ritmo en banda (17,8 s, 33,6 div/s) y música sintetizada propia: sin problema; semilla 133 sin repetir."],
+"cambios":["Cambiar forma o paleta a una combinación no publicada/programada (p. ej. octógono o cuadrado neón, o hexágono fuego si no lo usa otra pieza) con radio/achique/tónica distintos al bloque 64/0.86; semilla nueva.","Título y emoji distintos al del 19-12.","Mantener la ranura dom 27-12 12:00 con plan B fechado."],
+"revisor":"sonnet","fecha":"2026-12-17"}
