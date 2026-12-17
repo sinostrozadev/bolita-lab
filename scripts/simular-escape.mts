@@ -26,7 +26,7 @@ const PREROLL = 3;
 export const FIN = 40;
 /** Teaser inicial (s) y final con estadísticas (s). */
 export const TEASER = 6;
-export const OUTRO = 20;
+export const OUTRO = 10;
 /** El teaser termina este tiempo ANTES del escape del jefe (no revela el final). */
 export const TEASER_ANTES = 1.2;
 const T_MAX = 160;
@@ -399,7 +399,7 @@ export const preparar = (ruta: string, raiz = process.cwd()) => {
     if (!r.ok) throw new Error(`mundo ${i} (${g.nombre}): no escapa con la semilla ${g.semilla}`);
     const sm = aSimMundo(g, r, f, capaBase);
     if (g.lento && g.lento > 1) {
-      const desde = r.escapeFrame - 45, largo = r.duracion - desde;
+      const desde = r.escapeFrame - 60, largo = r.duracion - desde;
       sm.lento = { desde, largo, factor: g.lento };
       sm.duracion = r.duracion + Math.round(largo * (g.lento - 1));
       r.duracion = sm.duracion;
@@ -445,7 +445,7 @@ export const preparar = (ruta: string, raiz = process.cwd()) => {
   const canales = [mx.L.slice(0, n), mx.R.slice(0, n)];
   const fd = Math.round(1.5 * SR);
   for (const c of canales) for (let i = 0; i < fd; i++) c[n - 1 - i] *= i / fd;
-  masterizar(canales, { rmsDb: -16, techoDb: -1 });
+  masterizar(canales, { rmsDb: -16, techoDb: -2.5 });
   const rutaWav = path.join(raiz, 'public/audio/generado', `${guion.id}.wav`);
   fs.mkdirSync(path.dirname(rutaWav), { recursive: true });
   escribirWav(rutaWav, canales);

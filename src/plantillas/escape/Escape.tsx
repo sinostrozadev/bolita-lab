@@ -9,7 +9,7 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 're
 import { AbsoluteFill, Audio, cancelRender, continueRender, delayRender, staticFile, useCurrentFrame, type CalculateMetadataFunction } from 'remotion';
 import { PALETA, TIPO } from '../../marca/tokens';
 import { loadFont as cargarBricolage } from '@remotion/google-fonts/BricolageGrotesque';
-import { EVX, corto, aSimLocal, type GuionEscape, type SimEscape, type SimMundo, type Mundo } from './guion';
+import { EVX, corto, aSimLocal, aVideoLocal, type GuionEscape, type SimEscape, type SimMundo, type Mundo } from './guion';
 
 const W = 1920, H = 1080;
 const rutaSim = (id: string) => staticFile(`sim/${id}.json`);
@@ -135,6 +135,7 @@ const dibujarMundo = (ctx: CanvasRenderingContext2D, sim: SimEscape, sm: SimMund
     g.addColorStop(0, rgba(col, 0.05)); g.addColorStop(1, rgba(col, 0.22));
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, sm.radios[nivel], 0, 2 * Math.PI); ctx.fill();
   }
+  const muchas = sm.pos.length > 4;
   const numeros: { x: number; y: number; txt: string; tam: number; ancho: number; pop: number; color: string; prio: number; v?: number; k?: number }[] = [];
   for (let k = 0; k < K; k++) {
     const c = sm.capas[k];
@@ -188,6 +189,8 @@ const dibujarMundo = (ctx: CanvasRenderingContext2D, sim: SimEscape, sm: SimMund
       const dano = 1 - vida / c.vida;
       const verde = curaHace < 20 ? 1 - curaHace / 20 : 0;
       if (verde > 0) sanando = true;
+      const unica = c.n > 1 && c.blind.length >= c.n - 1;
+      if (unica) { ctx.save(); ctx.shadowColor = '#FFE23D'; ctx.shadowBlur = 30 + 14 * Math.sin(f * 0.25); ctx.lineWidth = 8; ctx.strokeStyle = '#FFE23D'; ctx.stroke(); ctx.restore(); }
       ctx.fillStyle = flash > 0 ? mezcla(col, '#ffffff', 0.35 + 0.65 * flash) : verde > 0 ? mezcla(mezcla(col, '#000000', 0.42 + 0.25 * dano), '#3DFF8F', 0.7 * verde) : mezcla(col, '#000000', 0.42 + 0.25 * dano);
       ctx.fill('evenodd');
       ctx.lineWidth = 5;
@@ -212,7 +215,7 @@ const dibujarMundo = (ctx: CanvasRenderingContext2D, sim: SimEscape, sm: SimMund
       }
       const pop = desde < 10 ? 1 - desde / 10 : 0;
       const colN = sanando ? '#B6FFD0' : '#ffffff';
-      if (c.n === 1 && k <= nivel + 1) { const aq = -Math.PI / 2; numeros.push({ x: cx + rm * Math.cos(aq), y: cy + rm * Math.sin(aq), txt: corto(vida), tam: Math.min(grosor * 1.05, 84), ancho: grosor * 5, pop, color: colN, prio: Math.abs(k - nivel) }); }
+      if (c.n === 1 && k === nivel) { const aq = -Math.PI / 2; numeros.push({ x: cx + rm * Math.cos(aq), y: cy + rm * Math.sin(aq), txt: corto(vida), tam: Math.min(grosor * 1.05, 84), ancho: grosor * 5, pop, color: colN, prio: Math.abs(k - nivel) }); }
       else if (k === nivel) numeros.push({ x: cx + rm * Math.cos(am), y: cy + rm * Math.sin(am), txt: corto(vida), tam: tamN, ancho: anchoN, pop, color: colN, prio: Math.abs(k - nivel) + (k < nivel ? 5 : 0), v: vida + (desde < 30 ? -1e12 : 0), k });
     }
   }
@@ -220,16 +223,22 @@ const dibujarMundo = (ctx: CanvasRenderingContext2D, sim: SimEscape, sm: SimMund
   // Prioridad: capa actual, luego la siguiente…; un número que se montaría sobre otro ya puesto no se dibuja.
   numeros.sort((a, b) => a.prio - b.prio);
   // Capas con muchos ladrillos (≥ 12): solo las 8 cifras más relevantes (golpeadas hace poco o con menos vida).
-  if (sm.capas[nivel] && sm.capas[nivel].n >= 12) {
+  if (sm.capas[nivel] && (sm.capas[nivel].n >= 12 || muchas)) {
     const deCapa = numeros.filter((n) => n.k === nivel).sort((a, b) => (a.v ?? 0) - (b.v ?? 0));
-    const fuera = new Set(deCapa.slice(8));
+    const fuera = new Set(deCapa.slice(muchas ? 4 : 8));
     for (let q = numeros.length - 1; q >= 0; q--) if (fuera.has(numeros[q])) numeros.splice(q, 1);
   }
   const cajas: number[][] = [];
+  // Las bolas reservan su lugar: ningún número se dibuja encima de una bola.
+  for (const pos of sm.pos) {
+    const j = Math.max(0, Math.min(pos.length / 2 - 1, Math.round(f + sim.preroll)));
+    const r = sm.radiosBola[nivel] * 1.3;
+    cajas.push([pos[2 * j] + sx, pos[2 * j + 1] + sy, r, r]);
+  }
   for (const n of numeros) {
     ctx.font = `800 ${n.tam.toFixed(1)}px "${TIPO.display}"`;
     const rel = (ctx.measureText(n.txt).width + n.tam * 0.16) / n.tam;
-    const tam = Math.min(n.tam, n.ancho / rel) * (1 + 0.3 * n.pop);
+    const tam = Math.min(n.tam, n.ancho / rel) * (muchas ? 1 : 1 + 0.3 * n.pop);
     // Legibilidad mínima en pantalla (con el zoom aplicado): si quedaría < 15 px no se dibuja.
     if (tam * zoom < 15 || zoom > 1.8) continue;
     const bw = (tam * rel) / 2 + 2, bh = tam * 0.42 + 2;
@@ -305,7 +314,7 @@ const dibujarMundo = (ctx: CanvasRenderingContext2D, sim: SimEscape, sm: SimMund
   // Daño flotante de los últimos golpes (rojo en la maldición) y ola verde de cada curación.
   const rojo = sm.capas[0].dano < (sim.mundos[Math.max(0, sim.mundos.indexOf(sm) - 1)]?.capas.slice(-1)[0].dano ?? 0) / 4;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  for (let q = pre.popups.length - 1, nP = 0; q >= 0 && nP < 14; q--) {
+  for (let q = pre.popups.length - 1, nP = 0; q >= 0 && nP < (muchas ? 4 : 10); q--) {
     const p = pre.popups[q];
     const t = (f - p.f) / fps;
     if (t < 0) continue;
@@ -313,7 +322,7 @@ const dibujarMundo = (ctx: CanvasRenderingContext2D, sim: SimEscape, sm: SimMund
     nP++;
     const dx = p.x - cx0, dy = p.y - cy0, m = Math.hypot(dx, dy) || 1;
     const x = p.x - (dx / m) * 40 + sx, y = p.y - (dy / m) * 40 - 60 * t + sy;
-    const tam = (rojo ? 44 : 38) * (t < 0.08 ? 0.6 + 5 * t : 1);
+    const tam = (rojo ? 44 : 38) * (t < 0.08 && !muchas ? 0.6 + 5 * t : 1);
     const txt = `-${corto(p.dano)}`;
     ctx.font = `800 ${tam}px "${TIPO.display}"`;
     const bw = ctx.measureText(txt).width / 2 + 4, bh = tam * 0.45;
@@ -389,7 +398,7 @@ const hudIzq = (ctx: CanvasRenderingContext2D, c: Ctx, rotas: number, fPop: numb
   const corte = Math.ceil(pal.length / 2);
   texto(ctx, pal.slice(0, corte).join(' '), x0, 70, 50, PALETA.tinta, 'left', 380);
   texto(ctx, pal.slice(corte).join(' '), x0, 128, 50, '#FFE23D', 'left', 380);
-  texto(ctx, 'LAYERS BROKEN', x0, 200, 30, PALETA.tintaSuave, 'left', 380);
+  texto(ctx, 'LAYERS BROKEN', x0, 200, 36, PALETA.tintaSuave, 'left', 380);
   const pop = fPop.length ? Math.max(0, 1 - (f - fPop[fPop.length - 1]) / 12) : 0;
   texto(ctx, String(rotas), x0, 285, 130 * (1 + 0.12 * pop), '#ffffff', 'left');
   ctx.font = `800 130px "${TIPO.display}"`;
@@ -420,11 +429,11 @@ const hudDer = (ctx: CanvasRenderingContext2D, c: Ctx, w: number, nivel: number,
   const xR = 1850;
   const m = c.mundos[w], sm = c.sim.mundos[w];
   const col = sm.colores[Math.min(nivel, sm.colores.length - 1)];
-  texto(ctx, `WORLD ${w + 1}/${c.mundos.length}`, xR, 92, 34, PALETA.tintaSuave, 'right', 380);
+  texto(ctx, `WORLD ${w + 1}/${c.mundos.length}`, xR, 92, 40, PALETA.tintaSuave, 'right', 380);
   texto(ctx, m.nombre, xR, 160, 74, col, 'right', 390);
-  texto(ctx, 'DAMAGE', xR, 262, 30, PALETA.tintaSuave, 'right');
+  texto(ctx, 'DAMAGE', xR, 262, 36, PALETA.tintaSuave, 'right');
   texto(ctx, corto(sm.capas[nivel].dano), xR, 326, 92, '#ffffff', 'right', 390);
-  texto(ctx, m.bolas > 1 ? `BALLS` : 'BALL', xR, 430, 30, PALETA.tintaSuave, 'right');
+  texto(ctx, m.bolas > 1 ? `BALLS` : 'BALL', xR, 430, 36, PALETA.tintaSuave, 'right');
   if (m.bolas > 4) texto(ctx, `× ${m.bolas}`, xR - 80, 488, 60, '#ffffff', 'right');
   for (let b = 0; b < Math.min(4, m.bolas > 4 ? 1 : m.bolas); b++) {
     const x = xR - 24 - b * 62;
@@ -434,17 +443,19 @@ const hudDer = (ctx: CanvasRenderingContext2D, c: Ctx, w: number, nivel: number,
   // Reglas activas del mundo.
   let yR = 580;
   const chip = (t: string, colr: string) => {
-    ctx.font = `800 30px "${TIPO.display}"`;
-    const a = ctx.measureText(t).width + 36;
+    ctx.font = `800 34px "${TIPO.display}"`;
+    const a = ctx.measureText(t).width + 40;
     ctx.fillStyle = rgba(colr, 0.18); ctx.strokeStyle = colr; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.roundRect(xR - a, yR - 26, a, 52, 26); ctx.fill(); ctx.stroke();
-    texto(ctx, t, xR - a / 2, yR + 1, 30, colr, 'center', 9999, false);
+    texto(ctx, t, xR - a / 2, yR + 1, 34, colr, 'center', 9999, false);
     yR += 68;
   };
-  if (sm.capas.some((q) => q.blind.length)) chip('ARMOR', '#D1D5DB');
+  const unaSalida = sm.capas.every((q) => q.n > 1 && q.blind.length >= q.n - 1);
+  if (unaSalida) chip('1 WEAK BRICK', '#FFE23D');
+  else if (sm.capas.some((q) => q.blind.length)) chip('ARMOR', '#D1D5DB');
   if (sm.capas.some((q) => q.regen > 0)) chip('WALLS HEAL', '#3DFF8F');
   if (m.forma === 'anillos') chip('SOLID RINGS', '#FF8A3D');
-  if (m.forma === 'espiral') chip('SPIRAL', '#2EF2FF');
+  if (m.forma === 'espiral' && !unaSalida) chip('SPIRAL', '#2EF2FF');
   // Anillos enteros: barra de vida del anillo actual (con la curación en verde).
   if (m.forma === 'anillos') {
     const q = sm.capas[nivel], h = pre.hist[nivel][0];
@@ -455,15 +466,15 @@ const hudDer = (ctx: CanvasRenderingContext2D, c: Ctx, w: number, nivel: number,
     if (q.regen > 0 && vida > 0 && vida < q.vida) { const v2 = Math.min(q.vida, vida + (q.regen * (f - fUlt)) / c.sim.fps); sana = v2 > vida + 1; vida = v2; }
     if (!vivo) vida = 0;
     const yB = yR + 10, an = 360, x0 = xR - an;
-    texto(ctx, m.tipoAviso === 'jefe' ? 'CORE HP' : 'RING HP', x0, yB, 30, PALETA.tintaSuave, 'left');
-    texto(ctx, `${corto(vida)} / ${corto(q.vida)}`, xR, yB, 36, sana ? '#3DFF8F' : '#ffffff', 'right', 220);
+    texto(ctx, m.tipoAviso === 'jefe' ? 'CORE HP' : 'RING HP', x0, yB, 32, PALETA.tintaSuave, 'left', 145);
+    texto(ctx, `${corto(vida)} / ${corto(q.vida)}`, xR, yB, 36, sana ? '#3DFF8F' : '#ffffff', 'right', 195);
     ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fillRect(x0, yB + 30, an, 26);
     const u = Math.max(0, Math.min(1, vida / q.vida));
     ctx.fillStyle = sana ? '#3DFF8F' : sm.colores[nivel]; ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 12;
     ctx.fillRect(x0, yB + 30, an * u, 26); ctx.shadowBlur = 0;
     ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 2; ctx.strokeRect(x0, yB + 30, an, 26);
   }
-  if (tiempo >= 0) { texto(ctx, 'TIME', xR, 900, 30, PALETA.tintaSuave, 'right'); texto(ctx, fmtT(tiempo), xR, 958, 72, '#ffffff', 'right'); }
+  if (tiempo >= 0) { texto(ctx, 'TIME', xR, 900, 36, PALETA.tintaSuave, 'right'); texto(ctx, fmtT(tiempo), xR, 958, 72, '#ffffff', 'right'); }
   void golpes;
 };
 
@@ -473,24 +484,27 @@ const tarjeta = (ctx: CanvasRenderingContext2D, c: Ctx, w: number, lf: number) =
   const a = lf < 10 ? lf / 10 : lf > TARJETA - 20 ? (TARJETA - lf) / 20 : 1;
   const s = 0.85 + 0.15 * easeOut(lf / 14);
   ctx.save(); ctx.globalAlpha = a;
-  ctx.fillStyle = 'rgba(8,8,18,0.9)'; ctx.beginPath(); ctx.roundRect(500, 340, 920, 400, 30); ctx.fill();
-  ctx.strokeStyle = rgba(c.sim.mundos[w].colores[0], 0.8); ctx.lineWidth = 4; ctx.stroke();
-  ctx.translate(960, 540); ctx.scale(s, s); ctx.translate(-960, -540);
-  texto(ctx, m.tipoAviso === 'jefe' ? 'LAYERS 95–100' : `WORLD ${w + 1}`, 960, 400, 48, PALETA.tintaSuave);
-  texto(ctx, m.nombre, 960, 510, 150, c.sim.mundos[w].colores[0], 'center', 900);
+  // Banda superior opaca: nunca tapa el centro del anillo (la acción sigue a la vista).
+  ctx.translate(960, 0); ctx.scale(s, s); ctx.translate(-960, 0);
+  ctx.fillStyle = 'rgba(8,8,18,0.97)'; ctx.beginPath(); ctx.roundRect(540, 14, 840, m.aviso ? 196 : 140, 26); ctx.fill();
+  ctx.strokeStyle = c.sim.mundos[w].colores[0]; ctx.lineWidth = 4; ctx.stroke();
+  texto(ctx, m.tipoAviso === 'jefe' ? 'LAYERS 93–100' : `WORLD ${w + 1}`, 600, 48, 36, PALETA.tintaSuave, 'left');
+  texto(ctx, m.nombre, 960, 100, 92, c.sim.mundos[w].colores[0], 'center', 780);
   if (m.aviso) {
     const col = COLOR_AVISO[m.tipoAviso];
-    ctx.font = `800 56px "${TIPO.display}"`;
-    const an = ctx.measureText(m.aviso).width + 70;
-    ctx.fillStyle = col; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.roundRect(960 - an / 2, 610, an, 84, 42); ctx.fill(); ctx.stroke();
-    texto(ctx, m.aviso, 960, 655, 56, '#0B0B12', 'center', 9999, false);
+    ctx.font = `800 44px "${TIPO.display}"`;
+    const an = ctx.measureText(m.aviso).width + 56;
+    ctx.fillStyle = col; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.roundRect(960 - an / 2, 148, an, 54, 27); ctx.fill(); ctx.stroke();
+    texto(ctx, m.aviso, 960, 176, 44, '#0B0B12', 'center', 9999, false);
   }
   ctx.restore();
 };
 
-const avisoCura = (ctx: CanvasRenderingContext2D, c: Ctx, w: number, pre: Pre, fs: number) => {
-  const ultCura = pre.curas.filter((x) => x <= fs).pop();
+const avisoCura = (ctx: CanvasRenderingContext2D, c: Ctx, w: number, pre: Pre, fs: number, siempre = false) => {
+  const previas = pre.curas.filter((x) => x <= fs);
+  const ultCura = previas.pop();
+  if (!siempre && previas.length >= 2) return;
   if (ultCura !== undefined && fs - ultCura < 50) {
     const u = (fs - ultCura) / 50;
     ctx.globalAlpha = u < 0.8 ? 1 : (1 - u) / 0.2;
@@ -514,19 +528,36 @@ const dibujar = (ctx: CanvasRenderingContext2D, c: Ctx, f: number, pregunta: str
       const fila = Math.floor(k / 10), col = k % 10;
       const ap = easeOut((lf - k * 0.6) / 14);
       if (ap <= 0) continue;
-      const s2 = cel * ap * (lf > 90 ? 1 + 0.07 * Math.max(0, Math.sin(lf * 0.07 - (k % 10) * 0.35 - Math.floor(k / 10) * 0.35)) : 1);
+      const s2 = cel * ap * (lf > 60 ? 1 + 0.07 * Math.max(0, Math.sin(lf * 0.07 - (k % 10) * 0.35 - Math.floor(k / 10) * 0.35)) : 1);
       ctx.fillStyle = c.colores100[k]; ctx.shadowColor = c.colores100[k]; ctx.shadowBlur = 14;
       ctx.fillRect(gx + col * (cel + gap) + (cel - s2) / 2, gy + fila * (cel + gap) + (cel - s2) / 2, s2, s2);
       ctx.shadowBlur = 0;
+    }
+    // La bola libre vuela rebotando sobre la cuadrícula (y la ilumina al pasar).
+    {
+      const tri = (t: number, p: number) => { const x = (t / p) % 2; return x < 1 ? x : 2 - x; };
+      const area = 10 * (cel + gap) - gap;
+      for (let j = 10; j >= 0; j--) {
+        const t = Math.max(0, lf - j * 1.5) / sim.fps;
+        const bx = gx + 30 + (area - 60) * tri(t + 0.3, 1.7), by = gy + 30 + (area - 60) * tri(t + 0.9, 1.3);
+        if (j === 0) {
+          const halo = ctx.createRadialGradient(bx, by, 10, bx, by, 90);
+          halo.addColorStop(0, 'rgba(255,226,61,0.8)'); halo.addColorStop(1, 'rgba(255,226,61,0)');
+          ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(bx, by, 90, 0, 6.29); ctx.fill();
+          ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(bx, by, 30, 0, 6.29); ctx.fill();
+          ctx.lineWidth = 7; ctx.strokeStyle = '#FFE23D'; ctx.stroke();
+        } else { ctx.fillStyle = `rgba(255,255,255,${0.35 * (1 - j / 11)})`; ctx.beginPath(); ctx.arc(bx, by, 30 * (1 - j / 14), 0, 6.29); ctx.fill(); }
+      }
     }
     ctx.globalAlpha = u;
     const xT = 1420;
     texto(ctx, 'IT ESCAPED!', xT, 250, 130, '#FFE23D', 'center', 760);
     texto(ctx, `${sim.totalCapas} / ${sim.totalCapas} LAYERS`, xT, 390, 76, '#ffffff', 'center', 760);
-    const tiempo = (sim.finalFrame - t0) / sim.fps;
+    const ultM = sim.mundos[sim.mundos.length - 1];
+    const tiempo = (ultM.inicio + aVideoLocal(ultM, ultM.escapeFrame)) / sim.fps;
     const golpes = c.golpesAcum[c.golpesAcum.length - 1];
     texto(ctx, `TIME ${fmtT(tiempo)}  ·  ${golpes.toLocaleString('en-US')} HITS`, xT, 490, 52, PALETA.tintaSuave, 'center', 760);
-    if (lf > 90) { ctx.globalAlpha = Math.min(1, (lf - 90) / 30); texto(ctx, 'WHICH WORLD WAS', xT, 640, 60, '#2EF2FF', 'center', 760); texto(ctx, 'THE HARDEST?', xT, 710, 60, '#2EF2FF', 'center', 760); texto(ctx, 'TELL US IN THE COMMENTS', xT, 800, 42, PALETA.tintaSuave, 'center', 760); }
+    if (lf > 45) { ctx.globalAlpha = Math.min(1, (lf - 45) / 20); texto(ctx, 'WHICH WORLD WAS', xT, 640, 60, '#2EF2FF', 'center', 760); texto(ctx, 'THE HARDEST?', xT, 710, 60, '#2EF2FF', 'center', 760); texto(ctx, 'TELL US IN THE COMMENTS', xT, 800, 42, PALETA.tintaSuave, 'center', 760); }
     ctx.globalAlpha = 1;
     return;
   }
@@ -541,7 +572,16 @@ const dibujar = (ctx: CanvasRenderingContext2D, c: Ctx, f: number, pregunta: str
   const sm = sim.mundos[w], pre = c.pres[w];
   const fs = teaser ? lf : aSimLocal(sm, lf); // cuadro de la simulación (cámara lenta del jefe)
   // Cámara: alejamiento al entrar (el hueco del mundo nuevo = la prisión anterior).
-  const zoom = teaser || w === 0 ? 1 : 1 + (ZOOM0 - 1) * (1 - easeOut(lf / ZOOM_DUR));
+  let zoom = teaser || w === 0 ? 1 : 1 + (ZOOM0 - 1) * (1 - easeOut(lf / ZOOM_DUR));
+  // Golpe final del jefe: cámara lenta con acercamiento (y vuelta al escapar).
+  const esFinal = !teaser && w === sim.mundos.length - 1 && !!sm.lento && !!pre.escape;
+  const vEsc = esFinal ? aVideoLocal(sm, pre.escape!.f) : 0;
+  let uLento = 0;
+  if (esFinal && lf >= sm.lento!.desde) {
+    uLento = Math.min(1, (lf - sm.lento!.desde) / Math.max(1, vEsc - sm.lento!.desde));
+    const vuelta = lf > vEsc ? easeOut((lf - vEsc) / 50) : 0;
+    zoom *= 1 + 0.22 * easeOut(uLento) * (1 - vuelta);
+  }
   let sx = 0, sy = 0;
   const sacude = (f0: number, amp: number, s: number) => { const dt = (fs - f0) / sim.fps; if (dt < 0 || dt > 0.6) return; const a = amp * Math.exp(-dt / 0.11); sx += a * Math.sin(dt * 70 + s); sy += a * Math.cos(dt * 83 + s * 1.7); };
   for (const r of pre.rompes) sacude(r.f, 6, r.f);
@@ -565,15 +605,15 @@ const dibujar = (ctx: CanvasRenderingContext2D, c: Ctx, f: number, pregunta: str
   if (teaserA) {
     texto(ctx, '100', 70, 200, 230, '#FFE23D', 'left', 420);
     texto(ctx, 'LAYERS.', 70, 350, 96, '#ffffff', 'left', 420);
-    texto(ctx, 'EACH ONE', 70, 470, 70, '#ffffff', 'left', 420);
-    texto(ctx, 'HARDER.', 70, 550, 70, '#FF4D5B', 'left', 420);
+    texto(ctx, 'CAN IT', 70, 500, 96, '#2EF2FF', 'left', 420);
+    texto(ctx, 'ESCAPE?', 70, 600, 96, '#2EF2FF', 'left', 420);
     return;
   }
   if (teaser) {
     texto(ctx, 'LAYER 100', 70, 130, 90, '#FFE23D', 'left', 400);
     texto(ctx, '300,000,000 HP', 70, 230, 62, '#ffffff', 'left', 400);
     texto(ctx, 'IT HEALS.', 70, 330, 80, '#3DFF8F', 'left', 400);
-    texto(ctx, 'STARTING AT LAYER 1…', 70, 1000, 40, PALETA.tintaSuave, 'left', 400);
+    texto(ctx, 'STARTING AT LAYER 1…', 70, 960, 64, '#ffffff', 'left', 760);
     // Barra de vida grande del jefe, abajo al centro.
     {
       const q = sm.capas[sm.capas.length - 1], h = pre.hist[sm.capas.length - 1][0];
@@ -587,17 +627,39 @@ const dibujar = (ctx: CanvasRenderingContext2D, c: Ctx, f: number, pregunta: str
       texto(ctx, `${corto(vida)} / 300M`, 960, 1026, 34, '#ffffff', 'center', 780);
     }
     // Vida del anillo 100 en el teaser.
-    avisoCura(ctx, c, w, pre, fs);
+    avisoCura(ctx, c, w, pre, fs, true);
     // Corte al negro en los últimos cuadros del teaser.
     if (f > t0 - 12) { ctx.fillStyle = `rgba(0,0,0,${(f - (t0 - 12)) / 12})`; ctx.fillRect(0, 0, W, H); }
     return;
   }
+  const enEscape = !!pre.escape && fs >= pre.escape.f;
+  const aHud = enEscape ? 0.3 : w > 0 && lf < 30 ? 0.3 + (0.7 * lf) / 30 : 1;
+  if (esFinal && uLento > 0 && !enEscape) {
+    const v = ctx.createRadialGradient(960, 540, 350, 960, 540, 1100);
+    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(0,0,0,${0.55 * easeOut(uLento * 3)})`);
+    ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  }
   const rotasTot = sm.capaBase + rotas;
   const fPop = pre.cruces.filter((cr) => cr.f <= fs).map((cr) => cr.f);
+  ctx.globalAlpha = aHud;
   hudIzq(ctx, c, rotasTot, fPop, pregunta, fs);
   const golpes = (c.golpesAcum[w - 1] ?? 0) + pre.golpesTot.filter((g) => g <= fs).length;
-  hudDer(ctx, c, w, nivel, fs, (f - t0) / sim.fps, golpes, pre);
-  avisoCura(ctx, c, w, pre, fs);
+  hudDer(ctx, c, w, nivel, fs, f / sim.fps, golpes, pre);
+  ctx.globalAlpha = 1;
+  if (!enEscape) avisoCura(ctx, c, w, pre, fs);
+  if (esFinal && uLento > 0 && !enEscape) {
+    ctx.globalAlpha = Math.min(1, uLento * 4);
+    texto(ctx, 'SLOW MOTION', 960, 1010, 44, '#FFE23D');
+    ctx.globalAlpha = 1;
+  }
+  if (esFinal && enEscape) {
+    const u = (lf - vEsc) / 30;
+    const sE = 0.6 + 0.4 * easeOut(u);
+    ctx.save(); ctx.translate(960, 520); ctx.scale(sE, sE);
+    texto(ctx, 'IT ESCAPED!', 0, 0, 190, '#FFE23D', 'center', 1500);
+    texto(ctx, '100 / 100', 0, 150, 96, '#ffffff', 'center', 1200);
+    ctx.restore();
+  }
   // Mitad del camino: la capa 50.
   if (c.mitad !== null && f >= c.mitad && f < c.mitad + 150) {
     const u = (f - c.mitad) / 150;
