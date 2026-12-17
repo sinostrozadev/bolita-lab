@@ -1,0 +1,24 @@
+{
+  "clave": "2026-12-24-1800-dobla-cuadrado-hielo",
+  "videoId": "I2p9UXN8aZ8",
+  "titulo": "Christmas Eve: will the ice square burst? 🎄🤯",
+  "publishAt": "2026-12-24T21:00:00.000Z",
+  "canal": "UCi1_1_ItZCLY4axLshZcuZQ",
+  "subidoEn": "2026-12-17T04:26:31.106Z",
+  "run": "https://github.com/sinostrozadev/bolita-lab/actions/runs/49975438102",
+  "subidoAqui": true,
+  "comentario": "Christmas Eve: will the ice square burst? 🎄🤯 👇",
+  "hoja": "salida/revisiones/hojas/2026-12-24-dobla-cuadrado-hielo.jpg",
+  "verificado": {
+    "videoId": "I2p9UXN8aZ8",
+    "titulo": "Christmas Eve: will the ice square burst? 🎄🤯",
+    "privacyStatus": "private",
+    "publishAt": "2026-12-24T21:00:00Z",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "processingStatus": "succeeded",
+    "duracion": "PT24S",
+    "regionRestriction": null,
+    "verificadoEn": "2026-12-17T04:26:31.106Z"
+  }
+}
