@@ -1,0 +1,167 @@
+# Render del LARGO "escape" (src/plantillas/escape) en la nube, POR TRAMOS en paralelo. Solo a mano; NO sube nada.
+#   preparar (1 job) : scripts/simular-escape.mts <guion> --preparar → public/sim/<id>.json + wav + props
+#   tramo   (N jobs) : cada runner renderiza un rango de frames SIN audio (mismo códec/crf/fps en todos)
+#   final   (1 job)  : une los tramos (-c copy, verifica el total de frames), pega el wav ENTERO una sola vez (AAC 320k)
+#                      y deja además una versión 540p para revisar. Artifact "escape-<id>-<run>" (7 días).
+# Bajarlo: gh run download <run> -n escape-<id>-<run> -D salida/largos/nube
+name: Producir escape
+run-name: ${{ format('Producir escape · {0}', inputs.guion) }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      guion:
+        description: 'Guion del largo escape (ej. contenido/prototipos/largo-escape/2026-12-15-escape-100.json)'
+        required: true
+        type: string
+      tramos:
+        description: 'Runners en paralelo (1–20)'
+        default: '16'
+        type: string
+      crf:
+        description: 'CRF de h264 (igual en todos los tramos)'
+        default: '18'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: producir-escape-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GUION: ${{ inputs.guion }}
+  CRF: ${{ inputs.crf || '18' }}
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      id: ${{ steps.datos.outputs.id }}
+      tramos: ${{ steps.datos.outputs.tramos }}
+      frames: ${{ steps.datos.outputs.frames }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Dependencias
+        run: npm ci --no-audit --no-fund
+      - name: Simulación + audio + props
+        run: |
+          [ -f "$GUION" ] || { echo "::error::No existe $GUION"; exit 1; }
+          npx tsx scripts/simular-escape.mts "$GUION" --preparar
+      - name: Reparto en tramos
+        id: datos
+        run: |
+          id=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).id)' "$GUION")
+          frames=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).duracionFrames)' "salida/trabajo/$id.props.json")
+          n="${{ inputs.tramos || '16' }}"
+          [ "$n" -ge 1 ] 2>/dev/null || n=16; [ "$n" -le 20 ] || n=20
+          tramos=$(node -e '
+            const [D,n]=process.argv.slice(1).map(Number); const t=[];
+            for(let i=0;i<n;i++){const a=Math.floor(i*D/n), b=Math.floor((i+1)*D/n)-1; t.push({i:String(i).padStart(2,"0"),a,b});}
+            console.log(JSON.stringify(t));' "$frames" "$n")
+          { echo "id=$id"; echo "frames=$frames"; echo "tramos=$tramos"; } >> "$GITHUB_OUTPUT"
+          echo "Largo $id · $frames frames · $n tramo(s)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preparado
+          path: |
+            public/sim
+            public/audio/generado
+            salida/trabajo
+          retention-days: 2
+
+  tramo:
+    needs: preparar
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: true
+      matrix:
+        t: ${{ fromJSON(needs.preparar.outputs.tramos) }}
+    env:
+      ID: ${{ needs.preparar.outputs.id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Dependencias
+        run: npm ci --no-audit --no-fund
+      - name: Caché del Chrome de Remotion
+        uses: actions/cache@v4
+        with:
+          path: node_modules/.remotion
+          key: chrome-remotion-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Chrome headless de Remotion
+        run: npx remotion browser ensure
+      - uses: actions/download-artifact@v4
+        with:
+          name: preparado
+          path: .
+      - name: Tramo ${{ matrix.t.i }} (frames ${{ matrix.t.a }}–${{ matrix.t.b }}, sin audio)
+        run: |
+          echo "CPU $(nproc) · RAM $(awk '/MemTotal/ {print int($2/1024)}' /proc/meminfo) MB"
+          mkdir -p tramos
+          npx remotion render src/entradas/escape.tsx Escape "tramos/tramo-${{ matrix.t.i }}.mp4" \
+            --props="$PWD/salida/trabajo/$ID.props.json" --frames=${{ matrix.t.a }}-${{ matrix.t.b }} --muted \
+            --concurrency=$(nproc) --codec=h264 --crf="$CRF" --pixel-format=yuv420p --timeout=240000
+          ls -la tramos
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tramo-${{ matrix.t.i }}
+          path: tramos/
+          retention-days: 2
+          compression-level: 0
+
+  final:
+    needs: [preparar, tramo]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ID: ${{ needs.preparar.outputs.id }}
+      FRAMES: ${{ needs.preparar.outputs.frames }}
+    steps:
+      - name: ffmpeg del sistema
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null
+          ffmpeg -hide_banner -version | head -1
+      - uses: actions/download-artifact@v4
+        with:
+          name: preparado
+          path: .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tramo-*
+          path: tramos
+          merge-multiple: true
+      - name: Unir tramos + audio entero
+        run: |
+          ls -la tramos
+          for f in $(ls tramos/tramo-*.mp4 | sort); do echo "file '$PWD/$f'"; done > lista.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i lista.txt -c copy video.mp4
+          n=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 video.mp4)
+          echo "frames unidos: $n · esperados: $FRAMES"
+          [ "$n" = "$FRAMES" ] || { echo "::error::faltan o sobran frames ($n ≠ $FRAMES)"; exit 1; }
+          mkdir -p resultado
+          ffmpeg -y -loglevel error -i video.mp4 -i "public/audio/generado/$ID.wav" -map 0:v -map 1:a -c:v copy \
+            -c:a aac -b:a 320k -shortest -movflags +faststart "resultado/$ID.mp4"
+          ffmpeg -y -loglevel error -i "resultado/$ID.mp4" -vf scale=960:540 -c:v libx264 -crf 26 -preset veryfast \
+            -c:a aac -b:a 128k -movflags +faststart "resultado/$ID-540p.mp4"
+          cp "salida/trabajo/$ID.props.json" resultado/
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of compact "resultado/$ID.mp4"
+          ffmpeg -hide_banner -i "resultado/$ID.mp4" -af ebur128=peak=true -f null - 2>&1 | tail -14 || true
+          ls -la resultado
+      - uses: actions/upload-artifact@v4
+        with:
+          name: escape-${{ needs.preparar.outputs.id }}-${{ github.run_id }}
+          path: resultado/
+          retention-days: 7
+          compression-level: 0
