@@ -514,9 +514,11 @@ const vigia = async () => {
   const ranuras: Ranura[] = [];
   const vacias: string[] = [];
   const plan = fs.existsSync('docs/PLAN-SEMANAL.md') ? fs.readFileSync('docs/PLAN-SEMANAL.md', 'utf8') : '';
-  for (const b of plan.matchAll(/```json\n([\s\S]*?)\n```/g)) {
+  let planLeido = false;
+  for (const b of plan.matchAll(/```json[ \t]*\n?([\s\S]*?)```/g)) {
     try {
-      for (const r of (JSON.parse(b[1]).ranuras ?? []) as Array<Record<string, string>>) {
+      const j = JSON.parse(b[1]); if (Array.isArray(j.ranuras)) planLeido = true;
+      for (const r of (j.ranuras ?? []) as Array<Record<string, string>>) {
         if (!r.fecha || !r.hora) continue;
         const c = horaChile(r.fecha, r.hora);
         if (/vac[ií]a|cancel|descart/i.test(`${r.estado ?? ''}`)) {
@@ -539,7 +541,7 @@ const vigia = async () => {
   const fmt = (d: Date) => d.toLocaleString('es-CL', { timeZone: 'America/Santiago', weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
   const problemas: string[] = [];
   for (const r of ranuras.sort((a, b) => +a.cuando - +b.cuando)) {
-    const v = videos.find((x) => x.id === r.videoId) ?? videos.find((x) => Math.abs(+cuandoDe(x) - +r.cuando) <= 10 * 60_000);
+    const v = videos.find((x) => x.id === r.videoId) ?? videos.find((x) => !/\(versi[oó]n anterior\)/i.test(x.snippet?.title ?? '') && Math.abs(+cuandoDe(x) - +r.cuando) <= 10 * 60_000);
     if (!v) { problemas.push(`- **Ranura sin video**: ${fmt(r.cuando)} ${r.que}${r.videoId ? ` (el plan dice ${r.videoId})` : ''}`); continue; }
     const fecha = cuandoDe(v);
     if (Math.abs(+fecha - +r.cuando) > 10 * 60_000) problemas.push(`- **Hora distinta**: ${r.que} debía salir ${fmt(r.cuando)}; ${v.id} está para ${+fecha ? fmt(fecha) : 'SIN FECHA'}`);
@@ -552,6 +554,7 @@ const vigia = async () => {
       problemas.push(`- **Privado sin fecha** (subido ${fmt(new Date(subido))}): ${v.id} «${v.snippet?.title}» → ¿programarlo o marcarlo "(versión anterior)"?`);
   }
   if (vacias.length) problemas.push(`- **${vacias.length} ranura(s) declaradas VACÍAS en los próximos 7 días** (no saldrá nada): ${vacias.slice(0, 15).join(' · ')}${vacias.length > 15 ? ' …' : ''}`);
+  if (!planLeido) problemas.push('- **docs/PLAN-SEMANAL.md sin bloque JSON de ranuras legible**: la vigía no puede comparar contra el plan (revisa el bloque ```json).');
   const titulo = process.env.VIGIA_CANAL ?? canal;
   const cuerpo = problemas.length
     ? `Revisión automática de las próximas ${horas} h (${ranuras.length} ranuras, ${videos.length} videos mirados).\n\n${problemas.join('\n')}\n\nNada se borró ni se cambió: esto solo avisa.`
