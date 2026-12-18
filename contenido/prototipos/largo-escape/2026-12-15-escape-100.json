@@ -669,11 +669,15 @@
         2100
       ],
       "giro": 0.4,
-      "semilla": 7,
+      "semilla": 1,
       "objetivo": 40,
       "pulso": {
         "cada": 7,
         "cura": 0.25
+      },
+      "refuerzo": {
+        "en": 17,
+        "bolas": 1
       }
     },
     {

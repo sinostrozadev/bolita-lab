@@ -33,7 +33,7 @@ const T_MAX = 160;
 
 type Lad = { capa: number; i: number; a0: number; a1: number; vida: number; tUlt: number; vivo: boolean; blind: boolean };
 type Metricas = { curaMax: number; ultCapa: number; dur: number; golpes: number; maxHueco: number; primeraRotura: number; casi: number; tramoMax: number; cruces: number[]; puntaje: number };
-type Res = { ok: boolean; escapeFrame: number; duracion: number; pos: number[][]; eventos: number[][]; capas: SimMundo['capas']; radios: number[]; radiosBola: number[]; m: Metricas };
+type Res = { activa?: number[]; ok: boolean; escapeFrame: number; duracion: number; pos: number[][]; eventos: number[][]; capas: SimMundo['capas']; radios: number[]; radiosBola: number[]; m: Metricas };
 
 const wrap = (a: number) => { const t = a % (2 * Math.PI); return t < 0 ? t + 2 * Math.PI : t; };
 
@@ -76,7 +76,9 @@ export const simularMundo = (g: Mundo, semilla: number): Res => {
 
   let nivel = 0;
   let rapidez = g.velocidades[0];
-  const B = g.bolas;
+  const B = g.bolas + (g.refuerzo?.bolas ?? 0);
+  const tRef = g.refuerzo?.en ?? Infinity;
+  const activa: number[] = Array.from({ length: B }, (_, b) => (b < g.bolas ? 0 : -1));
   const bolas = Array.from({ length: B }, (_, b) => {
     const dir = azar() * 2 * Math.PI + (b * 2 * Math.PI) / B;
     return { x: CX - 50 * Math.cos(dir), y: CY - 50 * Math.sin(dir), vx: rapidez * Math.cos(dir), vy: rapidez * Math.sin(dir) };
@@ -105,8 +107,16 @@ export const simularMundo = (g: Mundo, semilla: number): Res => {
     }
     if (paso % SUB === 0) bolas.forEach((o, b) => pos[b].push(Math.round(o.x), Math.round(o.y)));
     if (escape >= 0 && t * FPS - PREROLL > escape + FIN) break;
+    if (t >= tRef && activa[B - 1] < 0 && escape < 0) {
+      for (let b = g.bolas; b < B; b++) {
+        const dir = azar() * 2 * Math.PI;
+        bolas[b] = { x: CX, y: CY, vx: rapidez * Math.cos(dir), vy: rapidez * Math.sin(dir) };
+        activa[b] = Math.round(t * FPS - PREROLL);
+      }
+    }
     for (let b = 0; b < B; b++) {
       const o = bolas[b];
+      if (activa[b] < 0) continue;
       o.x += o.vx * DT; o.y += o.vy * DT;
       if (escape >= 0) continue;
       const rb = radiosBola[nivel];
@@ -195,7 +205,7 @@ export const simularMundo = (g: Mundo, semilla: number): Res => {
   const escapeFrame = ok ? Math.round(escape) : n;
   const duracion = Math.min(n, escapeFrame + FIN);
   const posC = pos.map((p) => p.slice(0, (duracion + PREROLL) * 2));
-  return { ok, escapeFrame, duracion, pos: posC, eventos, capas, radios, radiosBola, m: medir(eventos, escapeFrame, g, ok) };
+  return { activa: activa.map((a) => Math.max(0, a)), ok, escapeFrame, duracion, pos: posC, eventos, capas, radios, radiosBola, m: medir(eventos, escapeFrame, g, ok) };
 };
 
 const medir = (eventos: number[][], escapeFrame: number, g: Mundo, ok: boolean): Metricas => {
@@ -387,6 +397,7 @@ export const leerGuion = (ruta: string) => GuionEscape.parse(JSON.parse(fs.readF
 const aSimMundo = (g: Mundo, r: Res, inicio: number, capaBase: number): SimMundo => ({
   inicio, duracion: r.duracion, escapeFrame: r.escapeFrame, capaBase, radios: r.radios, capas: r.capas, radiosBola: r.radiosBola,
   colores: PALETAS_ESCAPE[g.paleta].slice(0, g.capas) as string[], pos: r.pos, eventos: r.eventos,
+  ...(g.refuerzo ? { activa: r.activa } : {}),
 });
 
 export const preparar = (ruta: string, raiz = process.cwd()) => {

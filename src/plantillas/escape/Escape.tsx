@@ -135,7 +135,7 @@ const dibujarMundo = (ctx: CanvasRenderingContext2D, sim: SimEscape, sm: SimMund
     g.addColorStop(0, rgba(col, 0.05)); g.addColorStop(1, rgba(col, 0.22));
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, sm.radios[nivel], 0, 2 * Math.PI); ctx.fill();
   }
-  const muchas = sm.pos.length > 4;
+  const muchas = sm.pos.length > 3 || (sm.capas[Math.min(K - 1, pre.cruces.filter((q) => q.f <= f).length)]?.n ?? 0) >= 10;
   const numeros: { x: number; y: number; txt: string; tam: number; ancho: number; pop: number; color: string; prio: number; v?: number; k?: number }[] = [];
   for (let k = 0; k < K; k++) {
     const c = sm.capas[k];
@@ -194,8 +194,11 @@ const dibujarMundo = (ctx: CanvasRenderingContext2D, sim: SimEscape, sm: SimMund
       ctx.fillStyle = flash > 0 ? mezcla(col, '#ffffff', 0.35 + 0.65 * flash) : verde > 0 ? mezcla(mezcla(col, '#000000', 0.42 + 0.25 * dano), '#3DFF8F', 0.7 * verde) : mezcla(col, '#000000', 0.42 + 0.25 * dano);
       ctx.fill('evenodd');
       ctx.lineWidth = 5;
-      ctx.strokeStyle = flash > 0 ? '#ffffff' : sanando ? '#3DFF8F' : col;
-      ctx.shadowColor = sanando ? '#3DFF8F' : col; ctx.shadowBlur = 12 + 26 * flash + (sanando ? 10 + 8 * Math.sin(f * 0.3) : 0);
+      const unico = c.n > 2 && c.blind.length === c.n - 1;
+      const pul = unico ? 0.5 + 0.5 * Math.sin(f * 0.25) : 0;
+      ctx.strokeStyle = flash > 0 ? '#ffffff' : unico ? mezcla('#FFE23D', '#ffffff', pul * 0.6) : sanando ? '#3DFF8F' : col;
+      if (unico) ctx.lineWidth = 7 + 4 * pul;
+      ctx.shadowColor = unico ? '#FFE23D' : sanando ? '#3DFF8F' : col; ctx.shadowBlur = 12 + 26 * flash + (unico ? 18 + 22 * pul : 0) + (sanando ? 10 + 8 * Math.sin(f * 0.3) : 0);
       ctx.stroke(); ctx.shadowBlur = 0;
       const nG = Math.floor(dano * 7 + 0.001);
       if (nG > 0) {
@@ -225,7 +228,7 @@ const dibujarMundo = (ctx: CanvasRenderingContext2D, sim: SimEscape, sm: SimMund
   // Capas con muchos ladrillos (≥ 12): solo las 8 cifras más relevantes (golpeadas hace poco o con menos vida).
   if (sm.capas[nivel] && (sm.capas[nivel].n >= 12 || muchas)) {
     const deCapa = numeros.filter((n) => n.k === nivel).sort((a, b) => (a.v ?? 0) - (b.v ?? 0));
-    const fuera = new Set(deCapa.slice(muchas ? 4 : 8));
+    const fuera = new Set(deCapa.slice(muchas ? 3 : 8));
     for (let q = numeros.length - 1; q >= 0; q--) if (fuera.has(numeros[q])) numeros.splice(q, 1);
   }
   const cajas: number[][] = [];
@@ -291,7 +294,8 @@ const dibujarMundo = (ctx: CanvasRenderingContext2D, sim: SimEscape, sm: SimMund
   if (pre.escape) {
     const t = (f - pre.escape.f) / fps;
     if (t >= 0) {
-      const brillo = Math.max(0, 0.85 - 1.1 * t);
+      const ultimo = sim.mundos.indexOf(sm) === sim.mundos.length - 1;
+      const brillo = Math.max(0, (ultimo ? 0.3 : 0.85) - 1.1 * t);
       const fondo = ctx.createRadialGradient(pre.escape.x, pre.escape.y, 0, pre.escape.x, pre.escape.y, 1700);
       fondo.addColorStop(0, `rgba(255,255,255,${brillo})`); fondo.addColorStop(0.35, rgba(sm.colores[K - 1], brillo * 0.9)); fondo.addColorStop(1, rgba(sm.colores[Math.max(0, K - 3)], brillo * 0.5));
       ctx.fillStyle = fondo; ctx.fillRect(-W, -H, 3 * W, 3 * H);
@@ -314,7 +318,7 @@ const dibujarMundo = (ctx: CanvasRenderingContext2D, sim: SimEscape, sm: SimMund
   // Daño flotante de los últimos golpes (rojo en la maldición) y ola verde de cada curación.
   const rojo = sm.capas[0].dano < (sim.mundos[Math.max(0, sim.mundos.indexOf(sm) - 1)]?.capas.slice(-1)[0].dano ?? 0) / 4;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  for (let q = pre.popups.length - 1, nP = 0; q >= 0 && nP < (muchas ? 4 : 10); q--) {
+  for (let q = pre.popups.length - 1, nP = 0; q >= 0 && nP < (muchas ? 3 : 10); q--) {
     const p = pre.popups[q];
     const t = (f - p.f) / fps;
     if (t < 0) continue;
@@ -345,6 +349,7 @@ const dibujarMundo = (ctx: CanvasRenderingContext2D, sim: SimEscape, sm: SimMund
   const rb = sm.radiosBola[nivel] * (escapo ? 1.4 : 1);
   const colB = sm.colores[nivel];
   sm.pos.forEach((pos, b) => {
+    if (sm.activa && f < sm.activa[b]) return;
     const idx = f + sim.preroll;
     const n = pos.length / 2;
     const P = (j: number) => {
@@ -433,9 +438,10 @@ const hudDer = (ctx: CanvasRenderingContext2D, c: Ctx, w: number, nivel: number,
   texto(ctx, m.nombre, xR, 160, 74, col, 'right', 390);
   texto(ctx, 'DAMAGE', xR, 262, 36, PALETA.tintaSuave, 'right');
   texto(ctx, corto(sm.capas[nivel].dano), xR, 326, 92, '#ffffff', 'right', 390);
-  texto(ctx, m.bolas > 1 ? `BALLS` : 'BALL', xR, 430, 36, PALETA.tintaSuave, 'right');
-  if (m.bolas > 4) texto(ctx, `× ${m.bolas}`, xR - 80, 488, 60, '#ffffff', 'right');
-  for (let b = 0; b < Math.min(4, m.bolas > 4 ? 1 : m.bolas); b++) {
+  const nB = sm.activa ? sm.activa.filter((a) => a <= f).length : m.bolas;
+  texto(ctx, nB > 1 ? `BALLS` : 'BALL', xR, 430, 36, PALETA.tintaSuave, 'right');
+  if (nB > 4) texto(ctx, `× ${nB}`, xR - 80, 488, 60, '#ffffff', 'right');
+  for (let b = 0; b < Math.min(4, nB > 4 ? 1 : nB); b++) {
     const x = xR - 24 - b * 62;
     ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(x, 488, 22, 0, 6.29); ctx.fill();
     ctx.lineWidth = 5; ctx.strokeStyle = col; ctx.stroke();
@@ -486,17 +492,22 @@ const tarjeta = (ctx: CanvasRenderingContext2D, c: Ctx, w: number, lf: number) =
   ctx.save(); ctx.globalAlpha = a;
   // Banda superior opaca: nunca tapa el centro del anillo (la acción sigue a la vista).
   ctx.translate(960, 0); ctx.scale(s, s); ctx.translate(-960, 0);
-  ctx.fillStyle = 'rgba(8,8,18,0.97)'; ctx.beginPath(); ctx.roundRect(540, 14, 840, m.aviso ? 196 : 140, 26); ctx.fill();
-  ctx.strokeStyle = c.sim.mundos[w].colores[0]; ctx.lineWidth = 4; ctx.stroke();
-  texto(ctx, m.tipoAviso === 'jefe' ? 'LAYERS 93–100' : `WORLD ${w + 1}`, 600, 48, 36, PALETA.tintaSuave, 'left');
-  texto(ctx, m.nombre, 960, 100, 92, c.sim.mundos[w].colores[0], 'center', 780);
+  // Franja delgada arriba (≈ 64 px): solo roza el borde del anillo exterior.
+  const colM = c.sim.mundos[w].colores[0];
+  const et = m.tipoAviso === 'jefe' ? 'LAYERS 93–100' : `WORLD ${w + 1}`;
+  ctx.font = `800 52px "${TIPO.display}"`; const aN = ctx.measureText(m.nombre).width;
+  ctx.font = `800 28px "${TIPO.display}"`; const aE = ctx.measureText(et).width;
+  ctx.font = `800 32px "${TIPO.display}"`; const aA = m.aviso ? ctx.measureText(m.aviso).width + 40 : 0;
+  const ancho = aE + 24 + aN + (m.aviso ? 24 + aA : 0) + 60;
+  const x0 = 960 - ancho / 2;
+  ctx.fillStyle = 'rgba(8,8,18,0.97)'; ctx.beginPath(); ctx.roundRect(x0, 6, ancho, 64, 20); ctx.fill();
+  ctx.strokeStyle = colM; ctx.lineWidth = 3; ctx.stroke();
+  texto(ctx, et, x0 + 30, 39, 28, PALETA.tintaSuave, 'left', 9999, false);
+  texto(ctx, m.nombre, x0 + 30 + aE + 24, 40, 52, colM, 'left', 9999, false);
   if (m.aviso) {
-    const col = COLOR_AVISO[m.tipoAviso];
-    ctx.font = `800 44px "${TIPO.display}"`;
-    const an = ctx.measureText(m.aviso).width + 56;
-    ctx.fillStyle = col; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.roundRect(960 - an / 2, 148, an, 54, 27); ctx.fill(); ctx.stroke();
-    texto(ctx, m.aviso, 960, 176, 44, '#0B0B12', 'center', 9999, false);
+    const xa = x0 + 30 + aE + 24 + aN + 24;
+    ctx.fillStyle = COLOR_AVISO[m.tipoAviso]; ctx.beginPath(); ctx.roundRect(xa, 18, aA, 42, 21); ctx.fill();
+    texto(ctx, m.aviso, xa + aA / 2, 40, 32, '#0B0B12', 'center', 9999, false);
   }
   ctx.restore();
 };
@@ -580,7 +591,7 @@ const dibujar = (ctx: CanvasRenderingContext2D, c: Ctx, f: number, pregunta: str
   if (esFinal && lf >= sm.lento!.desde) {
     uLento = Math.min(1, (lf - sm.lento!.desde) / Math.max(1, vEsc - sm.lento!.desde));
     const vuelta = lf > vEsc ? easeOut((lf - vEsc) / 50) : 0;
-    zoom *= 1 + 0.22 * easeOut(uLento) * (1 - vuelta);
+    void vuelta; // sin acercamiento: el anillo exterior (r = 500) llena el alto del cuadro
   }
   let sx = 0, sy = 0;
   const sacude = (f0: number, amp: number, s: number) => { const dt = (fs - f0) / sim.fps; if (dt < 0 || dt > 0.6) return; const a = amp * Math.exp(-dt / 0.11); sx += a * Math.sin(dt * 70 + s); sy += a * Math.cos(dt * 83 + s * 1.7); };
@@ -613,7 +624,8 @@ const dibujar = (ctx: CanvasRenderingContext2D, c: Ctx, f: number, pregunta: str
     texto(ctx, 'LAYER 100', 70, 130, 90, '#FFE23D', 'left', 400);
     texto(ctx, '300,000,000 HP', 70, 230, 62, '#ffffff', 'left', 400);
     texto(ctx, 'IT HEALS.', 70, 330, 80, '#3DFF8F', 'left', 400);
-    texto(ctx, 'STARTING AT LAYER 1…', 70, 960, 64, '#ffffff', 'left', 760);
+    texto(ctx, 'STARTING AT', 70, 440, 46, '#ffffff', 'left', 360);
+    texto(ctx, 'LAYER 1…', 70, 500, 46, '#ffffff', 'left', 360);
     // Barra de vida grande del jefe, abajo al centro.
     {
       const q = sm.capas[sm.capas.length - 1], h = pre.hist[sm.capas.length - 1][0];
@@ -647,27 +659,42 @@ const dibujar = (ctx: CanvasRenderingContext2D, c: Ctx, f: number, pregunta: str
   hudDer(ctx, c, w, nivel, fs, f / sim.fps, golpes, pre);
   ctx.globalAlpha = 1;
   if (!enEscape) avisoCura(ctx, c, w, pre, fs);
+  // Refuerzo a mitad de mundo (+N BALL) y, en el jefe, hito por anillo caído.
+  const hito = (txt: string, f0: number, color: string) => {
+    const d = fs - f0; if (d < 0 || d > 60) return;
+    ctx.globalAlpha = d < 48 ? 1 : (60 - d) / 12;
+    const sH = 0.7 + 0.3 * easeOut(d / 10);
+    ctx.save(); ctx.translate(960, 540); ctx.scale(sH, sH);
+    texto(ctx, txt, 0, 0, 84, color, 'center', 700);
+    ctx.restore(); ctx.globalAlpha = 1;
+  };
+  if (sm.activa) { const fR = Math.max(...sm.activa); if (fR > 0) hito(`+${sm.activa.filter((a) => a === fR).length} BALL!`, fR, '#2EF2FF'); }
+  if (c.mundos[w].tipoAviso === 'jefe' && !enEscape) pre.cruces.forEach((cr, k) => { if (k < sm.capas.length - 1) hito(`RING ${k + 1}/${sm.capas.length} DOWN`, cr.f, '#FFE23D'); });
   if (esFinal && uLento > 0 && !enEscape) {
     ctx.globalAlpha = Math.min(1, uLento * 4);
-    texto(ctx, 'SLOW MOTION', 960, 1010, 44, '#FFE23D');
+    ctx.fillStyle = 'rgba(5,5,10,0.85)'; ctx.beginPath(); ctx.roundRect(56, 790, 380, 70, 20); ctx.fill();
+    ctx.strokeStyle = '#FFE23D'; ctx.lineWidth = 3; ctx.stroke();
+    texto(ctx, 'SLOW MOTION', 246, 826, 44, '#FFE23D', 'center', 350);
     ctx.globalAlpha = 1;
   }
   if (esFinal && enEscape) {
-    const u = (lf - vEsc) / 30;
-    const sE = 0.6 + 0.4 * easeOut(u);
-    ctx.save(); ctx.translate(960, 520); ctx.scale(sE, sE);
-    texto(ctx, 'IT ESCAPED!', 0, 0, 190, '#FFE23D', 'center', 1500);
-    texto(ctx, '100 / 100', 0, 150, 96, '#ffffff', 'center', 1200);
-    ctx.restore();
+    if (lf - vEsc > 40) {
+      const u2 = (lf - vEsc - 40) / 30;
+      const sE2 = 0.6 + 0.4 * easeOut(u2);
+      ctx.save(); ctx.globalAlpha = Math.min(1, u2 * 2); ctx.translate(960, 540); ctx.scale(sE2, sE2);
+      ctx.fillStyle = 'rgba(5,5,10,0.8)'; ctx.beginPath(); ctx.roundRect(-450, -120, 900, 300, 36); ctx.fill();
+      texto(ctx, 'IT ESCAPED!', 0, -20, 150, '#FFE23D', 'center', 860);
+      texto(ctx, '100 / 100', 0, 110, 80, '#ffffff', 'center', 860);
+      ctx.restore();
+    }
   }
   // Mitad del camino: la capa 50.
   if (c.mitad !== null && f >= c.mitad && f < c.mitad + 150) {
     const u = (f - c.mitad) / 150;
     ctx.globalAlpha = u < 0.08 ? u / 0.08 : u > 0.85 ? (1 - u) / 0.15 : 1;
-    ctx.fillStyle = 'rgba(8,8,18,0.88)'; ctx.beginPath(); ctx.roundRect(560, 40, 800, 170, 26); ctx.fill();
-    ctx.strokeStyle = '#FFE23D'; ctx.lineWidth = 4; ctx.stroke();
-    texto(ctx, 'HALFWAY! 50 / 100', 960, 100, 70, '#FFE23D');
-    texto(ctx, 'NOW IT GETS HARD', 960, 168, 44, '#ffffff');
+    ctx.fillStyle = 'rgba(8,8,18,0.95)'; ctx.beginPath(); ctx.roundRect(580, 6, 760, 64, 20); ctx.fill();
+    ctx.strokeStyle = '#FFE23D'; ctx.lineWidth = 3; ctx.stroke();
+    texto(ctx, 'HALFWAY! 50/100 · NOW IT GETS HARD', 960, 40, 40, '#FFE23D', 'center', 720, false);
     ctx.globalAlpha = 1;
   }
   tarjeta(ctx, c, w, lf);

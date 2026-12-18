@@ -50,6 +50,8 @@ export const Mundo = z.object({
   pulso: z.object({ cada: z.number().positive(), cura: z.number().min(0).max(1) }).optional(),
   /** Cámara lenta en el escape (factor, p. ej. 3). Solo el jefe. */
   lento: z.number().min(1).max(6).optional(),
+  /** Refuerzo a mitad de mundo: a los `en` s entran `bolas` bolas nuevas desde el centro (evento visible). */
+  refuerzo: z.object({ en: z.number().positive(), bolas: z.number().int().min(1).max(8) }).optional(),
 });
 export type Mundo = z.infer<typeof Mundo>;
 
@@ -80,6 +82,8 @@ export type SimMundo = {
   eventos: number[][];
   /** Cámara lenta en cuadros LOCALES de la simulación: [desde, desde+largo] se muestran a 1/factor. */
   lento?: { desde: number; largo: number; factor: number };
+  /** Cuadro local (sim) en que entra cada bola (0 = desde el inicio). */
+  activa?: number[];
 };
 
 /** Cuadro local de video → cuadro (fraccionario) de la simulación, con la cámara lenta. */
