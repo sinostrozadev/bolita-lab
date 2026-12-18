@@ -20,6 +20,24 @@ for r in "$@"; do
 done
 if [ ${#rutas[@]} -eq 0 ]; then echo "Nada que commitear (ninguna ruta existe)."; exit 0; fi
 
+# Hojas de contacto e imágenes: se commitean CHICAS (< 500 KB) para revisarlas en GitHub sin bajar el mp4.
+achicar() {
+  local f="$1" t="$1.tmp.jpg" ancho
+  for ancho in 1600 1200 900 700; do
+    [ "$(stat -c %s "$f")" -le 500000 ] && return 0
+    if command -v convert >/dev/null; then convert "$f" -resize "${ancho}x>" -strip -quality 72 "$t"
+    elif command -v ffmpeg >/dev/null; then ffmpeg -loglevel error -y -i "$f" -vf "scale='min($ancho,iw)':-2" -q:v 6 "$t"
+    else npx --no-install remotion ffmpeg -loglevel error -y -i "$f" -vf "scale='min($ancho,iw)':-2" -q:v 6 "$t" || return 0
+    fi
+    [ -s "$t" ] && mv "$t" "$f"
+  done
+  echo "hoja $f: $(stat -c %s "$f") bytes"
+}
+for r in "${rutas[@]}"; do
+  if [ -f "$r" ]; then case "$r" in *.jpg|*.jpeg) achicar "$r" ;; esac
+  elif [ -d "$r" ]; then while IFS= read -r -d '' f; do achicar "$f"; done < <(find "$r" -name '*.jpg' -size +500k -print0); fi
+done
+
 # -A respeta .gitignore: los mp4/wav/logs de salida/ nunca entran.
 git add -A -- "${rutas[@]}"
 if git diff --cached --quiet; then echo "Nada que commitear."; exit 0; fi
