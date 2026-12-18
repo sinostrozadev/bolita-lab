@@ -1,0 +1,49 @@
+name: godot-prueba
+on:
+  push:
+    branches: [godot-prueba]
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        modo: [compat-llvmpipe, forwardplus-lavapipe]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencias
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-vulkan-drivers ffmpeg unzip >/dev/null
+          nproc; free -g
+      - name: Godot 4.8
+        run: |
+          curl -sL -o g.zip https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          unzip -q g.zip && mv Godot_v4.8-stable_linux.x86_64 godot && chmod +x godot
+      - name: Determinismo + banco headless
+        run: |
+          ./godot --headless --path proyecto -s bench.gd -- --hash=11 2>&1 | grep HASH | tee hash.txt
+          ./godot --headless --path proyecto -s bench.gd -- --hash=11 2>&1 | grep HASH | tee -a hash.txt
+          ./godot --headless --path proyecto -s bench.gd -- --n=1000 2>&1 | grep -E "BENCH|MEJOR" | tee -a hash.txt
+      - name: Render 20 s 1080p60
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          if [ "${{ matrix.modo }}" = "compat-llvmpipe" ]; then EXTRA="--rendering-method gl_compatibility --rendering-driver opengl3"; else EXTRA="--rendering-method forward_plus --rendering-driver vulkan"; fi
+          S=$(date +%s)
+          xvfb-run -a -s "-screen 0 1920x1080x24" ./godot $EXTRA --path proyecto --write-movie $PWD/b.avi --fixed-fps 60 --quit-after 1200 -- --seed=11 --log=$PWD/eventos.txt 2>&1 | grep -vE "^$" | tail -25 | tee render.txt
+          E=$(date +%s); echo "WALL_SEGUNDOS $((E-S))" | tee -a render.txt
+          ls -la b.avi | tee -a render.txt
+          ffmpeg -hide_banner -loglevel error -y -i b.avi -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -an batalla20-${{ matrix.modo }}.mp4
+          ls -la *.mp4 | tee -a render.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: godot-${{ matrix.modo }}
+          path: |
+            hash.txt
+            render.txt
+            eventos.txt
+            batalla20-*.mp4
