@@ -1,0 +1,180 @@
+{
+  "id": "2026-12-18-batalla-paises",
+  "titulo": "8 PAÍSES · SOLO 1 SOBREVIVE",
+  "semilla": 25,
+  "arena": {
+    "ancho": 1300,
+    "alto": 820,
+    "cierre": {
+      "desde": 22,
+      "hasta": 60,
+      "minimo": 0.34
+    },
+    "subita": 2.5,
+    "obstaculos": [
+      {
+        "x": 360,
+        "y": 260,
+        "w": 74,
+        "h": 74
+      },
+      {
+        "x": 866,
+        "y": 486,
+        "w": 74,
+        "h": 74
+      }
+    ]
+  },
+  "entidades": [
+    {
+      "nombre": "CHILE",
+      "color": "#FF4D5B",
+      "piel": {
+        "tipo": "bandera",
+        "bandera": {
+          "tipo": "chile",
+          "colores": [
+            "#FFFFFF",
+            "#D52B1E",
+            "#0039A6"
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "ARGENTINA",
+      "color": "#7CCBFF",
+      "piel": {
+        "tipo": "bandera",
+        "bandera": {
+          "tipo": "argentina",
+          "colores": [
+            "#74ACDF",
+            "#FFFFFF",
+            "#F6B40E"
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "BRASIL",
+      "color": "#3DFF8F",
+      "piel": {
+        "tipo": "bandera",
+        "bandera": {
+          "tipo": "brasil",
+          "colores": [
+            "#009C3B",
+            "#FFDF00",
+            "#002776"
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "MÉXICO",
+      "color": "#2EF2C0",
+      "piel": {
+        "tipo": "bandera",
+        "bandera": {
+          "tipo": "mexico",
+          "colores": [
+            "#006847",
+            "#FFFFFF",
+            "#CE1126"
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "COLOMBIA",
+      "color": "#FFE23D",
+      "piel": {
+        "tipo": "bandera",
+        "bandera": {
+          "tipo": "colombia",
+          "colores": [
+            "#FCD116",
+            "#003893",
+            "#CE1126"
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "JAPÓN",
+      "color": "#FF8FD8",
+      "piel": {
+        "tipo": "bandera",
+        "bandera": {
+          "tipo": "japon",
+          "colores": [
+            "#FFFFFF",
+            "#BC002D"
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "FRANCIA",
+      "color": "#5C7CFF",
+      "piel": {
+        "tipo": "bandera",
+        "bandera": {
+          "tipo": "v",
+          "colores": [
+            "#0055A4",
+            "#FFFFFF",
+            "#EF4135"
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "ALEMANIA",
+      "color": "#FF9A3D",
+      "piel": {
+        "tipo": "bandera",
+        "bandera": {
+          "tipo": "h",
+          "colores": [
+            "#1A1A1A",
+            "#DD0000",
+            "#FFCE00"
+          ]
+        }
+      }
+    }
+  ],
+  "recogibles": {
+    "primero": 0.8,
+    "inicial": 5,
+    "cada": 2.2,
+    "max": 6,
+    "pesos": {
+      "laser": 3,
+      "sierra": 3,
+      "misiles": 3,
+      "x2": 1.4,
+      "escudo": 1.4,
+      "botiquin": 1.3
+    }
+  },
+  "trampas": {
+    "primero": 9,
+    "cada": 5.5,
+    "duracion": 14,
+    "max": 3,
+    "pesos": {
+      "pinchos": 2,
+      "puerta-div2": 1.5,
+      "puerta-x2": 0.8
+    }
+  },
+  "dano": 0.36,
+  "victoria": "ultimo",
+  "duracionMax": 105,
+  "intro": 3.5,
+  "outro": 6
+}
