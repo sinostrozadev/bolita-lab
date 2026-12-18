@@ -512,12 +512,17 @@ const vigia = async () => {
   const ahora = Date.now(), hasta = ahora + horas * 3600_000;
   type Ranura = { cuando: Date; que: string; videoId?: string };
   const ranuras: Ranura[] = [];
+  const vacias: string[] = [];
   const plan = fs.existsSync('docs/PLAN-SEMANAL.md') ? fs.readFileSync('docs/PLAN-SEMANAL.md', 'utf8') : '';
   for (const b of plan.matchAll(/```json\n([\s\S]*?)\n```/g)) {
     try {
       for (const r of (JSON.parse(b[1]).ranuras ?? []) as Array<Record<string, string>>) {
-        if (!r.fecha || !r.hora || /vac[ií]a|cancel|descart/i.test(`${r.estado ?? ''}`)) continue;
+        if (!r.fecha || !r.hora) continue;
         const c = horaChile(r.fecha, r.hora);
+        if (/vac[ií]a|cancel|descart/i.test(`${r.estado ?? ''}`)) {
+          if (+c > ahora && +c <= ahora + 7 * 86400_000) vacias.push(`${r.fecha} ${r.hora} ${r.formato ?? ''}`);
+          continue;
+        }
         if (+c > ahora && +c <= hasta) ranuras.push({ cuando: c, que: `${r.formato ?? ''} «${r.tema ?? r.id ?? ''}»`, videoId: r.videoId || undefined });
       }
     } catch { avisar('PLAN-SEMANAL: bloque JSON inválido'); }
@@ -546,6 +551,7 @@ const vigia = async () => {
     if (v.status?.privacyStatus === 'private' && !v.status?.publishAt && ahora - subido < 7 * 86400_000 && !/\((versi[oó]n anterior|revisar|prueba)/i.test(v.snippet?.title ?? ''))
       problemas.push(`- **Privado sin fecha** (subido ${fmt(new Date(subido))}): ${v.id} «${v.snippet?.title}» → ¿programarlo o marcarlo "(versión anterior)"?`);
   }
+  if (vacias.length) problemas.push(`- **${vacias.length} ranura(s) declaradas VACÍAS en los próximos 7 días** (no saldrá nada): ${vacias.slice(0, 15).join(' · ')}${vacias.length > 15 ? ' …' : ''}`);
   const titulo = process.env.VIGIA_CANAL ?? canal;
   const cuerpo = problemas.length
     ? `Revisión automática de las próximas ${horas} h (${ranuras.length} ranuras, ${videos.length} videos mirados).\n\n${problemas.join('\n')}\n\nNada se borró ni se cambió: esto solo avisa.`
