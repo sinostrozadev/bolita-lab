@@ -26,9 +26,13 @@ Duración: rompe 26–32 s (velocidades ×0,4–0,7 para cumplir 25–60 s); dob
 | sáb 2026-12-26 | 12:00 | dobla | Dobla · círculo neón ×2 (EN) | 97 | 4,0 | en contenido/semana, sube la nube |
 | sáb 2026-12-26 | 18:00 | rompe | Rompe · hielo 6 capas (EN) | 911 | 3,71→4,0 (r2) | en contenido/semana, sube la nube |
 | dom 2026-12-27 | 18:00 | dobla | Dobla · octógono fuego ×2 (EN) | 109 | 4,0 | en contenido/semana, sube la nube |
+| mar 2026-12-22 | 12:00 | paredes | Paredes · «¿Puede una bolita romper el muro si las paredes se mueven?» (ES) | 16 | sesión principal (formato aprobado) | en contenido/semana, sube la nube |
+| jue 2026-12-24 | 12:00 | paredes | Paredes · lodo «¿Le alcanza la energía para romper el muro final?» (ES) | 8 | sesión principal | en contenido/semana, sube la nube |
+| dom 2026-12-27 | 12:00 | paredes | Paredes · bombas «Bombas, trampas y un muro de 5 capas: ¿lo rompe?» (ES) | 80 | sesión principal | en contenido/semana, sube la nube |
 
 **Vacías:** jue 23 18:00 y dom 27 18:00 quedaron sin pieza rompe (rechazadas en ronda 2: espiral fuego 7 y neón 4, 3,71 → `contenido/reserva/`); las ocupan dobla aprobados movidos desde vie 25 12:00 y dom 27 12:00 (prioridad 18:00). Quedan vacías vie 25 12:00 y dom 27 12:00.
 **17-12 (ritual jue):** se intentó rellenar vie 25 12:00 y dom 27 12:00; 4 piezas nuevas rechazadas por el revisor (ver DECISIONES 17-12, en `contenido/reserva/`). Siguen vacías. Plan B: `contenido/reserva/2026-12-25-rompe-espiral-lava.json` (3,86, no aprobada) NO se usa; si Santiago aprueba alguna a mano, fecha alternativa vie 25 12:00 / dom 27 12:00.
+**20-12 · prueba «paredes»** (plantilla Godot, ver DECISIONES 20-12): ocupa mar 22, jue 24 y dom 27 a las 12:00 (vie 25 12:00 queda libre = fecha del plan B). Lectura a 72 h contra la mediana de los Shorts de mecánica.
 **Riesgo:** dobla 5/8 = 62,5 % (> 60 %): la lectura obliga (solo rompe hielo y dobla ×2 pasan); rompe 3/8.
 
 ## 🔒 Semana lun 2026-12-14 → dom 2026-12-20 (armada el dom 13-12 22:00 → lun 14 03:00; el ritual del jue 10 NO corrió)
@@ -304,12 +308,11 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
 
 ## Plan (JSON)
 
-```json
-{
+```json{
   "version": 1,
   "canal": "bolita-lab",
   "zona": "America/Santiago",
-  "actualizado": "2026-12-14T07:00:00Z",
+  "actualizado": "2026-12-21T02:30:00Z",
   "semanas": [
     {
       "inicio": "2026-12-14",
@@ -1773,6 +1776,54 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
       "videoId": null,
       "referente": "outliers 2026-11-26 (ANATOMIA-OUTLIERS.md)",
       "porQue": "lectura 14-12: rompe hielo y dobla x2 sobre 2x la mediana (2.725) → se repiten con variación",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-22",
+      "hora": "12:00",
+      "formato": "short",
+      "plantilla": "paredes",
+      "tema": "Paredes · paredes que se mueven (ES)",
+      "tipo": "evergreen",
+      "serie": "paredes-prueba",
+      "contingencia": null,
+      "estado": "en contenido/semana, sube la nube",
+      "guion": "contenido/semana/2026-12-22-1200-paredes-moviles-16.json",
+      "videoId": null,
+      "referente": "Bolita Paredes (prototipo Godot, rondas 1–5)",
+      "porQue": "prueba de formato nuevo: 3 Shorts, lectura a 72 h vs mediana de mecánica",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-24",
+      "hora": "12:00",
+      "formato": "short",
+      "plantilla": "paredes",
+      "tema": "Paredes · lodo (ES)",
+      "tipo": "evergreen",
+      "serie": "paredes-prueba",
+      "contingencia": null,
+      "estado": "en contenido/semana, sube la nube",
+      "guion": "contenido/semana/2026-12-24-1200-paredes-lodo-8.json",
+      "videoId": null,
+      "referente": "Bolita Paredes (prototipo Godot, rondas 1–5)",
+      "porQue": "prueba de formato nuevo: 3 Shorts, lectura a 72 h vs mediana de mecánica",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-27",
+      "hora": "12:00",
+      "formato": "short",
+      "plantilla": "paredes",
+      "tema": "Paredes · bombas (ES)",
+      "tipo": "evergreen",
+      "serie": "paredes-prueba",
+      "contingencia": null,
+      "estado": "en contenido/semana, sube la nube",
+      "guion": "contenido/semana/2026-12-27-1200-paredes-bombas-80.json",
+      "videoId": null,
+      "referente": "Bolita Paredes (prototipo Godot, rondas 1–5)",
+      "porQue": "prueba de formato nuevo: 3 Shorts, lectura a 72 h vs mediana de mecánica",
       "bloqueo": null
     }
   ]
