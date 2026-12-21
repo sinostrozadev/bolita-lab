@@ -10,7 +10,7 @@
 - **Elegir partidas:** `python3 production/selector.py --variantes production/variantes-pozo.json --semillas 120 --desde …`
   (criterio escrito en el archivo). Cada guion lleva `variacion` (tema, muro, paleta, gancho) y `seleccion`.
 - **Determinismo entre máquinas verificado:** mismo hash en el PC y en Actions.
-- **Largo (túnel 16:9, perfil `largo`):** en revisión, NO programado. `producir-paredes-largo.yml` lo renderiza completo
+- **Largo (túnel 16:9, perfil `largo`, plantilla de guion `paredes-largo`):** APROBADO 21-12, sáb 26-12 19:00 (`contenido/semana/2026-12-26-1900-paredes-largo-10-muros.json`). `semana.yml` lo despacha a `producir-paredes-largo.yml` con subida (carátula provisional; la GPT en `contenido/caratulas/<clave>.png` dispara la pasada `subir-nube.mts caratula`). Antes: `producir-paredes-largo.yml` lo renderiza completo
   (1920×1080 30 fps, hoja de 48, espectrograma) desde `contenido/prototipos/paredes/largo-*.json`. v0.6: energía 70 al
   entrar a cada etapa + `etapas.gasto_mult` calibrado + rescate bajo 15 (2/etapa); lote 60: 48 % victorias, mediana de
   la energía mínima por etapa 26–34; apertura de 5 s, marcador de etapa fijo, resumen de 3 s por muro, color = golpes

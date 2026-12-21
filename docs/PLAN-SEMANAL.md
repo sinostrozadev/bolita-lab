@@ -29,7 +29,7 @@ Duración: rompe 26–32 s (velocidades ×0,4–0,7 para cumplir 25–60 s); dob
 | mar 2026-12-22 | 12:00 | paredes | Paredes · «¿Puede una bolita romper el muro si las paredes se mueven?» (ES) | 16 | sesión principal (formato aprobado) | programado `ND5bLNgG9eo` (privado + publishAt verificado por API, processed) |
 | jue 2026-12-24 | 12:00 | paredes | Paredes · lodo «¿Le alcanza la energía para romper el muro final?» (ES) | 8 | sesión principal | programado `nRAhlpbJ-88` (privado + publishAt verificado por API, processed) |
 | dom 2026-12-27 | 12:00 | paredes | Paredes · bombas «Bombas, trampas y un muro de 5 capas: ¿lo rompe?» (ES) | 80 | sesión principal | programado `LV5jjMGArBo` (privado + publishAt verificado por API, processed) |
-| sáb 2026-12-26 | 19:00 | paredes-largo | **Largo** · «1 bolita contra 10 muros: ¿hasta dónde llega? 🧱» (ES + EN) · 12:48 | 43 | sesión principal (hoja de 48 + sonido) | en contenido/semana, la nube renderiza (~1 h) y sube |
+| sáb 2026-12-26 | 19:00 | paredes-largo | **Largo** · «1 bolita contra 10 muros: ¿hasta dónde llega? 🧱» (ES + EN) · 12:48 | 43 | sesión principal (hoja de 48 + sonido) | programado `39kkF2pp85Y` (privado + publishAt 26-12 19:00, processed, 12:49; carátula GPT llegada 21-12, se pone por la pasada de carátula) |
 
 **Vacías:** jue 23 18:00 y dom 27 18:00 quedaron sin pieza rompe (rechazadas en ronda 2: espiral fuego 7 y neón 4, 3,71 → `contenido/reserva/`); las ocupan dobla aprobados movidos desde vie 25 12:00 y dom 27 12:00 (prioridad 18:00). Quedan vacías vie 25 12:00 y dom 27 12:00.
 **17-12 (ritual jue):** se intentó rellenar vie 25 12:00 y dom 27 12:00; 4 piezas nuevas rechazadas por el revisor (ver DECISIONES 17-12, en `contenido/reserva/`). Siguen vacías. Plan B: `contenido/reserva/2026-12-25-rompe-espiral-lava.json` (3,86, no aprobada) NO se usa; si Santiago aprueba alguna a mano, fecha alternativa vie 25 12:00 / dom 27 12:00.
@@ -1837,12 +1837,12 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
       "tipo": "evergreen",
       "serie": "paredes-prueba",
       "contingencia": null,
-      "estado": "en contenido/semana, la nube renderiza y sube",
+      "estado": "programado",
       "guion": "contenido/semana/2026-12-26-1900-paredes-largo-10-muros.json",
-      "videoId": null,
+      "videoId": "39kkF2pp85Y",
       "referente": "«1 Ball vs 100 Layers» (Th3dAkBKYTk) como control",
       "porQue": "primer largo de paredes; lectura a 48 h y 7 días contra el largo 1 Ball vs 100 Layers",
-      "bloqueo": "carátula GPT pendiente (provisional puesta; plan B jue 24 20:00)"
+      "bloqueo": null
     }
   ]
 }
