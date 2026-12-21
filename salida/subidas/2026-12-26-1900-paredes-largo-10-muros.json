@@ -1,0 +1,28 @@
+{
+  "clave": "2026-12-26-1900-paredes-largo-10-muros",
+  "videoId": "39kkF2pp85Y",
+  "titulo": "1 bolita contra 10 muros: ¿hasta dónde llega? 🧱",
+  "publishAt": "2026-12-26T22:00:00.000Z",
+  "canal": "UCi1_1_ItZCLY4axLshZcuZQ",
+  "subidoEn": "2026-12-21T03:49:06.953Z",
+  "run": "https://github.com/sinostrozadev/bolita-lab/actions/runs/50719650368",
+  "subidoAqui": true,
+  "comentario": "1 bolita contra 10 muros: ¿hasta dónde llega? 🧱 👇",
+  "hoja": "salida/revisiones/hojas/paredes-largo-43.jpg",
+  "verificado": {
+    "videoId": "39kkF2pp85Y",
+    "titulo": "1 bolita contra 10 muros: ¿hasta dónde llega? 🧱",
+    "privacyStatus": "private",
+    "publishAt": "2026-12-26T22:00:00Z",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "processingStatus": "succeeded",
+    "duracion": "PT12M49S",
+    "regionRestriction": null,
+    "verificadoEn": "2026-12-21T03:49:06.952Z"
+  },
+  "caratula": {
+    "ruta": "contenido/caratulas/provisional/2026-12-26-1900-paredes-largo-10-muros.jpg",
+    "puestaEn": "2026-12-21T03:49:06Z"
+  }
+}
