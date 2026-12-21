@@ -564,8 +564,26 @@ const vigia = async () => {
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `problemas=${problemas.length}\n`);
 };
 
+// Pasada posterior de carátula: el video ya está subido (registro en salida/subidas/<clave>.json) y llega la carátula
+// (la GPT, o la provisional del plan B). Pone la imagen con thumbnails.set y anota en el registro cuál quedó puesta.
+const caratula = async () => {
+  if (!opc.clave || !opc.miniatura) fallar('uso: caratula --clave <clave> --miniatura <png|jpg>', 2);
+  const reg = rutaRegistro(opc.clave!);
+  if (!fs.existsSync(reg)) fallar(`sin registro ${rel(reg)}: el video no está subido`);
+  const r = JSON.parse(fs.readFileSync(reg, 'utf8')) as Registro & { caratula?: { ruta: string; puestaEn: string } };
+  const ruta = path.isAbsolute(opc.miniatura!) ? opc.miniatura! : path.join(RAIZ, opc.miniatura!);
+  if (!fs.existsSync(ruta)) fallar(`no existe ${opc.miniatura}`);
+  if (r.caratula?.ruta === rel(ruta)) return console.log(`= ${r.videoId} ya tiene ${rel(ruta)}`);
+  if (fs.statSync(ruta).size > 2 * 1024 * 1024) fallar(`carátula > 2 MB (${rel(ruta)}): thumbnails.set la rechaza`);
+  const yt = google.youtube({ version: 'v3', auth: cliente() });
+  await yt.thumbnails.set({ videoId: r.videoId, media: { mimeType: /\.jpe?g$/i.test(ruta) ? 'image/jpeg' : 'image/png', body: fs.createReadStream(ruta) } });
+  fs.writeFileSync(reg, JSON.stringify({ ...r, caratula: { ruta: rel(ruta), puestaEn: new Date().toISOString() } }, null, 2) + '\n');
+  console.log(`  ✓ carátula ${rel(ruta)} puesta en ${r.videoId}`);
+};
+
 const main = async () => {
   switch (sub) {
+    case 'caratula': return caratula();
     case 'tras-estreno': return trasEstreno();
     case 'vigia': return vigia();
     case 'desprogramar': return desprogramar();

@@ -1,40 +1,76 @@
-# Largo «Bolita Paredes» (perfil largo, 10 muros) renderizado COMPLETO en la nube a 1920×1080, para revisión.
-# NO sube a YouTube: deja el mp4, una hoja de 48 cuadros, el espectrograma y el informe de sonido en un artifact.
-# Lee un guion json (props: semilla, perfil, ov, fps). Comprueba que la partida da el mismo hash que en el PC.
-name: Producir paredes largo (revisión)
-run-name: ${{ format('Paredes largo · {0}', inputs.guion || 'contenido/prototipos/paredes/largo-43.json') }}
+# Largo «Bolita Paredes» (plantilla paredes-largo: perfil largo, 10 muros, túnel 16:9) en la nube. Un guion por run:
+#   Godot 4.8 → chequeo de que la semilla da el MISMO hash que en el PC → render COMPLETO 1920×1080 a 30 fps (~1 h)
+#   → controles (DURACIÓN, ≥ 8 min, pentatónica, pico) → hoja de 48 cuadros + hoja de los 10 resúmenes (un cuadro 1,5 s
+#   después de que cae cada muro, tiempos sacados de la simulación) → carátula PROVISIONAL (fotograma + texto) → artifacts
+#   (el grande con el mp4 y uno chico de revisión, sin mp4) → (si subir) subida por API privada con publishAt de la
+#   ranura del nombre, con la carátula GPT si ya está en contenido/caratulas/<clave>.png y si no con la provisional.
+# Modo solo_caratula: el video ya está subido y llegó la carátula GPT → se pone con thumbnails.set (no renderiza).
+# Lo despacha semana.yml para contenido/semana/*-paredes-largo-*.json; a mano siempre.
+name: Producir paredes largo
+run-name: ${{ format('Producir paredes largo · {0}{1}', inputs.guion || 'contenido/semana/2026-12-26-1900-paredes-largo-10-muros.json', inputs.solo_caratula && ' · carátula' || '') }}
 
 on:
   workflow_dispatch:
     inputs:
       guion:
-        description: 'Guion del largo (ej. contenido/prototipos/paredes/largo-43.json)'
+        description: 'Guion del largo (contenido/semana/AAAA-MM-DD-HHMM-paredes-largo-<slug>.json)'
         required: true
         type: string
-  push:
-    branches: [paredes]
-    paths: ['contenido/prototipos/paredes/largo-*.json', '.github/workflows/producir-paredes-largo.yml']
+      subir:
+        description: 'Subir a YouTube por API (privado + publishAt) y commitear salida/subidas/'
+        default: false
+        type: boolean
+      solo_caratula:
+        description: 'No renderizar: poner la carátula de contenido/caratulas/<clave>.png al video ya subido'
+        default: false
+        type: boolean
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: paredes-largo-${{ inputs.guion }}
+  cancel-in-progress: false
 
 jobs:
   largo:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     env:
-      GUION: ${{ inputs.guion || 'contenido/prototipos/paredes/largo-43.json' }}
+      GUION: ${{ inputs.guion }}
       LIBGL_ALWAYS_SOFTWARE: '1'
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        if: inputs.solo_caratula
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Pasada de carátula (video ya subido)
+        if: inputs.solo_caratula
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_CLIENT_JSON: ${{ secrets.YOUTUBE_CLIENT_JSON }}
+          YT_CANAL_ID: UCi1_1_ItZCLY4axLshZcuZQ
+        run: |
+          clave=$(basename "$GUION" .json)
+          mini=$(ls contenido/caratulas/$clave.png contenido/caratulas/$clave.jpg 2>/dev/null | head -1)
+          [ -n "$mini" ] || { echo "::error::no hay contenido/caratulas/$clave.(png|jpg)"; exit 1; }
+          npm ci --no-audit --no-fund
+          npx tsx scripts/subir-nube.mts caratula --clave "$clave" --miniatura "$mini"
+          .github/scripts/commit-bot.sh "bot: carátula $clave" salida/subidas
+
       - name: Paquetes
+        if: ${{ !inputs.solo_caratula }}
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb libgl1-mesa-dri ffmpeg unzip jq >/dev/null
           nproc; free -g; df -h .
 
       - name: Caché de Godot 4.8
+        if: ${{ !inputs.solo_caratula }}
         id: cache-godot
         uses: actions/cache@v4
         with:
@@ -42,27 +78,29 @@ jobs:
           key: godot-4.8-stable-linux-x86_64
 
       - name: Godot 4.8
-        if: steps.cache-godot.outputs.cache-hit != 'true'
+        if: ${{ !inputs.solo_caratula && steps.cache-godot.outputs.cache-hit != 'true' }}
         run: |
           mkdir -p ~/godot && cd ~/godot
           curl -sSL -o g.zip https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
           unzip -q g.zip && rm g.zip && mv Godot_v4.8-stable_linux.x86_64 godot && chmod +x godot
 
       - name: Envoltorio y hash
+        if: ${{ !inputs.solo_caratula }}
         id: datos
         run: |
           printf '#!/usr/bin/env bash\nexec xvfb-run -a -s "-screen 0 1920x1920x24" %s/godot/godot --rendering-driver opengl3 "$@"\n' "$HOME" > ~/godot/godot-x
           chmod +x ~/godot/godot-x
           ~/godot/godot --headless --path paredes --import >/dev/null 2>&1 || true
           semilla=$(jq -r .props.semilla "$GUION"); perfil=$(jq -r .props.perfil "$GUION"); ov=$(jq -c '.props.ov // {}' "$GUION")
-          obtenido=$(~/godot/godot --headless --path paredes -s production/sim_cli.gd -- --seed="$semilla" --perfil="$perfil" --ov="$ov" 2>&1 \
-            | grep '^RESULT' | sed 's/^RESULT //' | jq -r .hash)
-          esperado=$(jq -r .props.hash "$GUION")
-          echo "hash esperado $esperado · obtenido $obtenido"
-          [ "$esperado" = "$obtenido" ] || { echo "::error::hash distinto"; exit 1; }
+          ~/godot/godot --headless --path paredes -s production/sim_cli.gd -- --seed="$semilla" --perfil="$perfil" --ov="$ov" 2>&1 \
+            | grep '^RESULT' | sed 's/^RESULT //' > partida.json
+          obtenido=$(jq -r .hash partida.json); esperado=$(jq -r .props.hash "$GUION")
+          echo "hash esperado $esperado · obtenido $obtenido"; jq -c '{result, s, etapa_s}' partida.json
+          [ "$esperado" = "$obtenido" ] || { echo "::error::hash distinto: la partida no es la del PC"; exit 1; }
           { echo "id=$(jq -r .id "$GUION")"; echo "semilla=$semilla"; } >> "$GITHUB_OUTPUT"
 
       - name: Renderizar completo 1920×1080
+        if: ${{ !inputs.solo_caratula }}
         env:
           ID: ${{ steps.datos.outputs.id }}
         run: |
@@ -74,7 +112,8 @@ jobs:
           production/render.sh "${{ steps.datos.outputs.semilla }}" h "$ID" | tee ../render.log
           echo "⏱ render: $(( $(date +%s) - inicio )) s" | tee -a ../render.log
 
-      - name: Hoja de 48 cuadros y controles
+      - name: Hojas, controles y carátula provisional
+        if: ${{ !inputs.solo_caratula }}
         env:
           ID: ${{ steps.datos.outputs.id }}
         run: |
@@ -83,26 +122,44 @@ jobs:
           paso=$(( n / 48 ))
           ffmpeg -hide_banner -loglevel error -y -i "$v" -vf "select='not(mod(n\,$paso))',scale=480:-1,drawtext=text='%{pts\:hms}':x=8:y=8:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.6,tile=6x8" \
             -frames:v 1 -q:v 3 "salida/largo/hoja48-$ID.jpg"
+          # un cuadro 1,5 s después de que cae cada muro (9 de la simulación + el final): prueba de que salen los 10 resúmenes
+          dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$v")
+          ts=$(jq -r '[.etapa_s[] + 1.5] | map(tostring) | join(" ")' partida.json); ts="$ts $(awk -v d="$dur" 'BEGIN{printf "%.2f", d-2.4}')"
+          i=0; for t in $ts; do ffmpeg -hide_banner -loglevel error -y -ss "$t" -i "$v" -frames:v 1 -vf scale=640:-1 "r$(printf %02d $i).jpg"; i=$((i+1)); done
+          ffmpeg -hide_banner -loglevel error -y -framerate 1 -i r%02d.jpg -vf tile=5x2 -frames:v 1 -q:v 3 "salida/largo/resumenes-$ID.jpg"; rm -f r*.jpg
           grep -E "DURACIÓN|NUMEROS|VIDEO|render" render.log
           cat "salida/largo/sonido-$ID.txt"
           grep -q "DURACIÓN OK" render.log
-          dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$v"); echo "duración $dur s"
-          awk -v d="$dur" 'BEGIN{ exit !(d >= 480) }' || { echo "::error::el largo dura menos de 8 min"; exit 1; }
+          grep -q "fuera de la pentatónica: 0" "salida/largo/sonido-$ID.txt" || { echo "::error::notas fuera de la escala"; exit 1; }
+          pico=$(grep -m1 'Peak level dB' "salida/largo/sonido-$ID.txt" | awk '{print $NF}')
+          awk -v p="$pico" 'BEGIN{ exit !(p < -0.5) }' || { echo "::error::saturación (pico $pico dB)"; exit 1; }
+          echo "duración $dur s"; awk -v d="$dur" 'BEGIN{ exit !(d >= 480) }' || { echo "::error::el largo dura menos de 8 min"; exit 1; }
+          # carátula provisional (plan B si no llega la GPT): un cuadro del muro 7 + el reto escrito. JPG < 2 MB.
+          f=paredes/presentation/fonts/RussoOne.ttf; t7=$(jq -r '.etapa_s[5] + 20' partida.json)
+          vf="scale=1280:720,eq=brightness=-0.08:saturation=1.25"
+          vf="$vf,drawbox=x=0:y=40:w=760:h=250:color=black@0.62:t=fill"
+          vf="$vf,drawtext=fontfile=$f:text='10 MUROS':x=40:y=60:fontsize=118:fontcolor=white:borderw=6:bordercolor=black"
+          vf="$vf,drawbox=x=36:y=200:w=700:h=76:color=0xFFD166@1:t=fill"
+          vf="$vf,drawtext=fontfile=$f:text='¿HASTA DÓNDE LLEGA?':x=52:y=212:fontsize=54:fontcolor=black"
+          ffmpeg -hide_banner -loglevel error -y -ss "$t7" -i "$v" -frames:v 1 -vf "$vf" -q:v 3 "salida/largo/caratula-provisional-$ID.jpg" \
+            || { echo "::warning::carátula provisional sin texto (drawtext falló)"; ffmpeg -hide_banner -loglevel error -y -ss "$t7" -i "$v" -frames:v 1 -vf scale=1280:720 -q:v 3 "salida/largo/caratula-provisional-$ID.jpg"; }
+          ls -la salida/largo/
 
-      - name: Artifact
-        if: always()
+      - name: Artifact (mp4 + todo)
+        if: ${{ always() && !inputs.solo_caratula }}
         uses: actions/upload-artifact@v4
         with:
           name: paredes-largo-${{ steps.datos.outputs.id }}-${{ github.run_id }}
           path: |
             salida/largo/
             render.log
+            partida.json
           retention-days: 14
           compression-level: 0
           if-no-files-found: warn
 
       - name: Artifact chico para revisar en el PC (sin mp4)
-        if: always()
+        if: ${{ always() && !inputs.solo_caratula }}
         uses: actions/upload-artifact@v4
         with:
           name: revision-largo-${{ steps.datos.outputs.id }}-${{ github.run_id }}
@@ -112,5 +169,45 @@ jobs:
             salida/largo/*.txt
             salida/largo/*.csv
             render.log
+            partida.json
           retention-days: 14
           if-no-files-found: warn
+
+      - uses: actions/setup-node@v4
+        if: success() && inputs.subir && !inputs.solo_caratula
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Subir a YouTube (API, privado con publishAt) y verificar
+        id: subida
+        if: success() && inputs.subir && !inputs.solo_caratula
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_CLIENT_JSON: ${{ secrets.YOUTUBE_CLIENT_JSON }}
+          YT_CANAL_ID: UCi1_1_ItZCLY4axLshZcuZQ
+          YT_CATEGORIA_LARGO: '24'
+          YT_IDIOMA: es
+          YT_TAGS_EXTRA: 'bolita,simulación,física,satisfying,breakout,ladrillos'
+          YT_ESPERAR_MIN: '40'
+          ID: ${{ steps.datos.outputs.id }}
+        run: |
+          npm ci --no-audit --no-fund
+          clave=$(basename "$GUION" .json)
+          mkdir -p contenido/caratulas/provisional salida/revisiones/hojas
+          cp "salida/largo/caratula-provisional-$ID.jpg" "contenido/caratulas/provisional/$clave.jpg"
+          cp "salida/largo/hoja48-$ID.jpg" "salida/revisiones/hojas/$ID.jpg"
+          gpt=$(ls contenido/caratulas/$clave.png contenido/caratulas/$clave.jpg 2>/dev/null | head -1 || true)
+          mini=${gpt:-contenido/caratulas/provisional/$clave.jpg}
+          echo "carátula: $mini"
+          npx tsx scripts/subir-nube.mts subir --meta "$GUION" --mp4 "salida/largo/$ID.mp4" --clave "$clave" --tipo largo \
+            --miniatura "$mini" --hoja "salida/revisiones/hojas/$ID.jpg" --ranura-de "$GUION"
+          # el registro anota cuál carátula quedó puesta (la pasada de la GPT la reemplaza)
+          r=salida/subidas/$(echo "$clave" | sed 's/[^A-Za-z0-9_.-]/_/g').json
+          jq --arg m "$mini" --arg t "$(date -u +%FT%TZ)" '.caratula = {ruta: $m, puestaEn: $t}' "$r" > r.tmp && mv r.tmp "$r"
+
+      - name: Commit del registro de subida
+        if: always() && inputs.subir && !inputs.solo_caratula && steps.subida.outcome != 'skipped'
+        run: |
+          clave=$(basename "$GUION" .json); id="${{ steps.datos.outputs.id }}"
+          .github/scripts/commit-bot.sh "bot: subida $clave" salida/subidas "salida/revisiones/hojas/$id.jpg" contenido/caratulas/provisional

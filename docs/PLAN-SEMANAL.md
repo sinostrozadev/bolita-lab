@@ -29,9 +29,11 @@ Duración: rompe 26–32 s (velocidades ×0,4–0,7 para cumplir 25–60 s); dob
 | mar 2026-12-22 | 12:00 | paredes | Paredes · «¿Puede una bolita romper el muro si las paredes se mueven?» (ES) | 16 | sesión principal (formato aprobado) | programado `ND5bLNgG9eo` (privado + publishAt verificado por API, processed) |
 | jue 2026-12-24 | 12:00 | paredes | Paredes · lodo «¿Le alcanza la energía para romper el muro final?» (ES) | 8 | sesión principal | programado `nRAhlpbJ-88` (privado + publishAt verificado por API, processed) |
 | dom 2026-12-27 | 12:00 | paredes | Paredes · bombas «Bombas, trampas y un muro de 5 capas: ¿lo rompe?» (ES) | 80 | sesión principal | programado `LV5jjMGArBo` (privado + publishAt verificado por API, processed) |
+| sáb 2026-12-26 | 19:00 | paredes-largo | **Largo** · «1 bolita contra 10 muros: ¿hasta dónde llega? 🧱» (ES + EN) · 12:48 | 43 | sesión principal (hoja de 48 + sonido) | en contenido/semana, la nube renderiza (~1 h) y sube |
 
 **Vacías:** jue 23 18:00 y dom 27 18:00 quedaron sin pieza rompe (rechazadas en ronda 2: espiral fuego 7 y neón 4, 3,71 → `contenido/reserva/`); las ocupan dobla aprobados movidos desde vie 25 12:00 y dom 27 12:00 (prioridad 18:00). Quedan vacías vie 25 12:00 y dom 27 12:00.
 **17-12 (ritual jue):** se intentó rellenar vie 25 12:00 y dom 27 12:00; 4 piezas nuevas rechazadas por el revisor (ver DECISIONES 17-12, en `contenido/reserva/`). Siguen vacías. Plan B: `contenido/reserva/2026-12-25-rompe-espiral-lava.json` (3,86, no aprobada) NO se usa; si Santiago aprueba alguna a mano, fecha alternativa vie 25 12:00 / dom 27 12:00.
+**21-12 · largo «paredes» sáb 26 19:00 — plan B fechado:** (1) carátula: el pedido GPT `paredes/production/PEDIDO-bolita-lab-paredes-largo-10-muros.md` lo envía el agente de arte; el PNG va a `contenido/caratulas/2026-12-26-1900-paredes-largo-10-muros.png` y `semana.yml` despacha la pasada de carátula. El video se sube desde ya con la **carátula provisional** (fotograma del muro 7 + «10 MUROS / ¿HASTA DÓNDE LLEGA?», `contenido/caratulas/provisional/`), así que nunca está sin miniatura; si el **jue 24-12 20:00** no hay GPT, la provisional queda como definitiva para el sábado y la GPT se pone cuando llegue. (2) Si el render o la subida fallan dos veces, el largo pasa al **mié 30-12 19:00**: renombrar el guion a `2026-12-30-1900-paredes-largo-10-muros.json` (si ya estaba subido, desprogramarlo antes con `"desprogramar"` en su registro).
 **20-12 · prueba «paredes»** (plantilla Godot, ver DECISIONES 20-12): ocupa mar 22, jue 24 y dom 27 a las 12:00 (vie 25 12:00 queda libre = fecha del plan B). Lectura a 72 h contra la mediana de los Shorts de mecánica.
 **Riesgo:** dobla 5/8 = 62,5 % (> 60 %): la lectura obliga (solo rompe hielo y dobla ×2 pasan); rompe 3/8.
 
@@ -312,7 +314,7 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
   "version": 1,
   "canal": "bolita-lab",
   "zona": "America/Santiago",
-  "actualizado": "2026-12-21T02:30:00Z",
+  "actualizado": "2026-12-21T05:00:00Z",
   "semanas": [
     {
       "inicio": "2026-12-14",
@@ -1825,6 +1827,22 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
       "referente": "Bolita Paredes (prototipo Godot, rondas 1–5)",
       "porQue": "prueba de formato nuevo: 3 Shorts, lectura a 72 h vs mediana de mecánica",
       "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-26",
+      "hora": "19:00",
+      "formato": "largo",
+      "plantilla": "paredes-largo",
+      "tema": "Largo paredes · 1 bolita contra 10 muros (ES)",
+      "tipo": "evergreen",
+      "serie": "paredes-prueba",
+      "contingencia": null,
+      "estado": "en contenido/semana, la nube renderiza y sube",
+      "guion": "contenido/semana/2026-12-26-1900-paredes-largo-10-muros.json",
+      "videoId": null,
+      "referente": "«1 Ball vs 100 Layers» (Th3dAkBKYTk) como control",
+      "porQue": "primer largo de paredes; lectura a 48 h y 7 días contra el largo 1 Ball vs 100 Layers",
+      "bloqueo": "carátula GPT pendiente (provisional puesta; plan B jue 24 20:00)"
     }
   ]
 }

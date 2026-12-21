@@ -181,6 +181,13 @@ func _process(delta: float) -> void:
 				_on_event(e)
 	elif end_t < 0.0:
 		end_t = vt
+		if sim.etapas_n > 1 and sim.result == "victoria":
+			# el último muro no manda evento "etapa" (es la victoria): su resumen sale sobre la pantalla final
+			var k: int = sim.etapa_s.size()
+			var t_prev: float = 0.0 if k == 0 else float(sim.etapa_s[k - 1])
+			var r_prev: int = 0 if k == 0 else int(sim.rotas_etapas[k - 1])
+			resumen = {"t": vt, "n": sim.etapas_n, "dur": sim.seconds() - t_prev, "paredes": sim.broken - r_prev,
+				"emin": sim.min_e_etapa, "dano": sim.dmg()}
 	if end_t >= 0.0 and quit_on_end and vt - end_t >= hold:
 		get_tree().quit()
 	cam_t = lerpf(cam_t, _cam_t_target(), minf(1.0, 5.0 * delta))
@@ -895,15 +902,6 @@ func _banners() -> void:
 		draw_rect(Rect2(VW - w - 12, VH - 44, w, 34), Color(0.03, 0.03, 0.06, 0.82))
 		draw_rect(Rect2(VW - w - 12, VH - 44, 5, 34), Color("ffd166"))
 		_txt(et, Vector2(VW - 12 - w * 0.5 + 2, VH - 27), fs, Color(1, 1, 1, 0.95), 4)
-	if not resumen.is_empty() and vt - float(resumen["t"]) < 3.0:
-		var ra := clampf(minf(vt - float(resumen["t"]), 3.0 - (vt - float(resumen["t"]))) / 0.25, 0.0, 1.0)
-		var py := VH * 0.72
-		draw_rect(Rect2(VW * 0.18, py - 46, VW * 0.64, 96), Color(0.02, 0.02, 0.05, 0.82 * ra))
-		draw_rect(Rect2(VW * 0.18, py - 46, VW * 0.64, 4), Color(1, 0.82, 0.4, ra))
-		_txt("MURO %d DE %d DERRIBADO" % [int(resumen["n"]), sim.etapas_n], Vector2(cx, py - 18), 28, Color(1, 0.84, 0.4, ra), 6)
-		var d: float = resumen["dur"]
-		_txt("%d:%02d  ·  %s PAREDES  ·  DAÑO %s  ·  ENERGÍA MÍNIMA %d" % [int(d) / 60, int(d) % 60, _fmt(int(resumen["paredes"])), _fmt(int(resumen["dano"])), int(resumen["emin"])],
-			Vector2(cx, py + 22), 18, Color(1, 1, 1, ra), 4)
 	if end_t >= 0.0:
 		var u := clampf((vt - end_t - 0.5) / 0.6, 0.0, 1.0)
 		if u > 0.0:
@@ -922,6 +920,15 @@ func _banners() -> void:
 				else:
 					t2 = "SE QUEDÓ EN EL TRAMO %d DE %d" % [sim.current_tramo + 1, sim.tramo_y.size()]
 			_txt(t2, Vector2(cx, cy + 40), 24 if modo == "tunel" else 20, Color(1, 1, 1, u), 5)
+	if not resumen.is_empty() and vt - float(resumen["t"]) < 3.0:
+		var ra := clampf(minf(vt - float(resumen["t"]), 3.0 - (vt - float(resumen["t"]))) / 0.25, 0.0, 1.0)
+		var py := VH * 0.72
+		draw_rect(Rect2(VW * 0.18, py - 46, VW * 0.64, 96), Color(0.02, 0.02, 0.05, 0.82 * ra))
+		draw_rect(Rect2(VW * 0.18, py - 46, VW * 0.64, 4), Color(1, 0.82, 0.4, ra))
+		_txt("MURO %d DE %d DERRIBADO" % [int(resumen["n"]), sim.etapas_n], Vector2(cx, py - 18), 28, Color(1, 0.84, 0.4, ra), 6)
+		var d: float = resumen["dur"]
+		_txt("%d:%02d  ·  %s PAREDES  ·  DAÑO %s  ·  ENERGÍA MÍNIMA %d" % [int(d) / 60, int(d) % 60, _fmt(int(resumen["paredes"])), _fmt(int(resumen["dano"])), int(resumen["emin"])],
+			Vector2(cx, py + 22), 18, Color(1, 1, 1, ra), 4)
 
 func _exit_tree() -> void:
 	var path := OS.get_environment("VIEW_LOG")
