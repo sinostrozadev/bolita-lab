@@ -1,1 +1,7 @@
-{"_nota": "Túnel horizontal (largo 16:9): es la config base tal cual."}
+{"_nota": "Túnel horizontal corto (16:9). v0.6: ladrillos grandes (6 columnas × 12 filas por tramo, 1,5× más largos) para que se lea a 1920×1080; vida inicial ×2,25 y crecimiento por fila ^1,5 (mismos golpes totales), nivel cada 5 paredes, energía por pared ×2,25, orbes cada 3–5 filas. Lote 120: 54 % victorias.",
+ "mundo": {"columnas": 6, "alto_fila": 54.0, "alto_ladrillo": 42.0, "filas_por_tramo": 12},
+ "ladrillos": {"hp0": 3.6, "crecimiento_fila": 1.018},
+ "progreso": {"nivel_base": 5, "nivel_paso": 1},
+ "energia": {"por_pared": 0.68},
+ "orbes": {"orbe_cada_min": 3, "orbe_cada_max": 5},
+ "muro_final": {"hp_mult": 52.0}}

@@ -78,3 +78,21 @@ for r in sorted(rows, key=score, reverse=True)[:12]:
           f"muro={100*r['muro_final_frac']:4.0f}% mej={len(r['mejoras']):2d}/{len(r['perdidas'])} muerto={r['muerto_s']:4.1f} {tag(r)} score={score(r):.0f}")
 hs = {r["seed"]: r["hash"] for r in rows}
 print(f"\nhashes distintos: {len(set(hs.values()))}/{n}")
+
+
+def apuro_por_etapa(rs):
+    """Mediana, por etapa, de la energía mínima dentro de la etapa (entre las partidas que la jugaron)."""
+    import statistics as st
+    n = max((len(r.get("e_min_etapas", [])) for r in rs), default=0)
+    out = []
+    for k in range(n):
+        v = [r["e_min_etapas"][k] for r in rs if len(r.get("e_min_etapas", [])) > k]
+        if v:
+            out.append((k + 1, round(st.median(v), 1), len(v)))
+    return out
+
+
+if __name__ == "__main__" and len(sys.argv) > 1:
+    _rs = [json.loads(l) for l in open(sys.argv[1])]
+    if any("e_min_etapas" in r for r in _rs):
+        print("apuro por etapa (mediana de la energía mínima · partidas): " + " · ".join(f"E{k} {m} ({n})" for k, m, n in apuro_por_etapa(_rs)))

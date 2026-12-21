@@ -398,6 +398,11 @@ func _brick_color(br: Dictionary) -> Color:
 			return Color("6b1426")
 	return _band_color(int(br["max_hp"]))
 
+## Tamaño de letra que hace caber el texto en el ancho dado (nunca más grande que size).
+func _fit(s: String, size: int, ancho: float) -> int:
+	var w := font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x + 2.0 * 8.0
+	return size if w <= ancho else maxi(12, int(floor(size * ancho / w)))
+
 ## Texto en pantalla (sin transformación). center = centro del texto.
 func _txt(s: String, center: Vector2, size: int, col: Color, outline := 0, ocol := Color(0, 0, 0, 0.85)) -> void:
 	var w := 2000.0
@@ -869,8 +874,10 @@ func _banners() -> void:
 			if tema != "":
 				l1 = tema + "  ·  " + l1
 			var g := OS.get_environment("VIEW_GANCHO")
-			_txt(l1, Vector2(cx, cy - 24), 30 if tema == "" else 24, Color(1, 0.6, 0.65, a), 6)
-			_txt(g if g != "" else "¿LLEGA?", Vector2(cx, cy + 30), 54 if g.length() <= 10 else 40, Color(1, 1, 1, a), 8)
+			if g == "":
+				g = "¿LLEGA?"
+			_txt(l1, Vector2(cx, cy - 24), _fit(l1, 30, VW - 40.0), Color(1, 0.6, 0.65, a), 6)
+			_txt(g, Vector2(cx, cy + 30), _fit(g, 54, VW - 40.0), Color(1, 1, 1, a), 8)
 	if end_t >= 0.0:
 		var u := clampf((vt - end_t - 0.5) / 0.6, 0.0, 1.0)
 		if u > 0.0:

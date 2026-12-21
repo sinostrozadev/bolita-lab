@@ -29,6 +29,10 @@ var muro_k := 0                 # muro que toca pelear ahora (el primero sin der
 var etapas_n := 1
 var etapa_s: Array = []         # segundo en que cayó cada muro de etapa
 var escombros := 0
+var e_min_etapas: Array = []   # energía mínima dentro de cada etapa terminada (el apuro de cada etapa)
+var min_e_etapa := 1.0e9
+var rescates_etapa := 0
+var rescates := 0
 var dano_tramo: Array = []      # daño de la bola al entrar a cada tramo (para calibrar la vida contra el daño esperado)
 var _rows_stage := 1
 var golpes_cuartil: Array = [[], [], [], []]   # golpes que costó cada pared común, por cuartil de su etapa (muestra)
@@ -398,7 +402,12 @@ func drain_rate() -> float:
 	var extra := 0.0
 	if etapas_n > 1:
 		extra = float(cfg["etapas"].get("gasto_por_etapa", 0.0)) * muro_k + float(cfg["etapas"].get("gasto_por_etapa2", 0.0)) * muro_k * muro_k
-	return float(E["gasto_base"]) + float(E["gasto_por_tramo"]) * current_tramo + extra
+	var base := float(E["gasto_base"])
+	if etapas_n > 1 and cfg["etapas"].has("gasto_mult"):
+		# gasto calibrado por etapa (el tema de cada etapa la hace más o menos cara): mismo apuro en todas
+		var gm: Array = cfg["etapas"]["gasto_mult"]
+		base *= float(gm[mini(muro_k, gm.size() - 1)])
+	return base + float(E["gasto_por_tramo"]) * current_tramo + extra
 
 # ------------------------------------------------------------------ paso
 func step() -> void:
@@ -460,6 +469,18 @@ func step() -> void:
 	if energy < min_energy:
 		min_energy = energy
 		min_energy_tick = tick
+	if energy < min_e_etapa:
+		min_e_etapa = energy
+	if etapas_n > 1 and cfg["etapas"].has("rescate"):
+		# rescate: con la energía bajo el umbral aparece UNA energía que busca la bola (tope por etapa). Hay apuro sin
+		# que la etapa sea una lotería: la segunda vez ya no hay red.
+		var RS: Dictionary = cfg["etapas"]["rescate"]
+		if energy < float(RS["umbral"]) and rescates_etapa < int(RS["por_etapa"]) and energy > 0.0:
+			rescates_etapa += 1
+			rescates += 1
+			orbs.append({"x": W * (0.25 + 0.5 * play_rng.randf()), "y": float(balls[0]["y"]) + 220.0, "type": "energia",
+				"alive": true, "tramo": -1})
+			events.append({"t": "rescate"})
 	if energy < 50.0:
 		low_ticks += 1
 	if tick % 300 == 0:
@@ -694,10 +715,17 @@ func _destroy(bi: int) -> void:
 			if not g["final"]:
 				# etapa superada: recompensa grande y a la siguiente
 				var R: Dictionary = cfg["etapas"]
-				energy = minf(float(cfg["energia"]["max"]), energy + float(R["recompensa_energia"]))
+				if R.has("energia_al_entrar"):
+					# cada etapa arranca con la misma energía: las etapas son independientes y cada una tiene su apuro
+					energy = float(R["energia_al_entrar"])
+				else:
+					energy = minf(float(cfg["energia"]["max"]), energy + float(R["recompensa_energia"]))
 				var opts := ["dano2" if count_perm("dano2") == 0 else "dano", "tam", "vel", "dano"]
 				orbs.append({"x": W * 0.5, "y": br["y"] + br["h"] + 60.0, "type": opts[play_rng.randi_range(0, 3)], "alive": true, "tramo": -1})
 				etapa_s.append(snappedf(seconds(), 0.1))
+				e_min_etapas.append(snappedf(min_e_etapa, 0.1))
+				min_e_etapa = energy
+				rescates_etapa = 0
 				muro_k += 1
 				events.append({"t": "etapa", "n": int(g["etapa"]) + 1, "i": bi})
 		else:
@@ -834,7 +862,7 @@ func summary() -> Dictionary:
 		"energia_min": snappedf(min_energy, 0.1), "energia_min_s": snappedf(min_energy_tick * TICK, 0.1), "energia_fin": snappedf(energy, 0.1),
 		"muro_final_hp": int(fg["hp_max"]), "muro_final_restante": maxi(0, int(fg["hp"])),
 		"muro_final_frac": snappedf(muro_frac(fg), 0.001),
-		"etapas": etapas_n, "etapa_alcanzada": mini(muro_k, muros.size() - 1) + 1, "etapa_s": etapa_s,
+		"etapas": etapas_n, "etapa_alcanzada": mini(muro_k, muros.size() - 1) + 1, "etapa_s": etapa_s, "e_min_etapas": e_min_etapas + [snappedf(min_e_etapa, 0.1)], "rescates": rescates,
 		"pelea_final_s": snappedf((tick - final_reached_tick) * TICK, 0.1) if final_reached_tick >= 0 else -1.0,
 		"escombros": escombros, "dano_tramo": dano_tramo, "golpes_cuartil": golpes_cuartil,
 		"en_muro": int(muro_actual()["reached"]) >= 0, "muro_actual_frac": snappedf(muro_frac(muro_actual()), 0.001),
