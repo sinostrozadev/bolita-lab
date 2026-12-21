@@ -540,7 +540,6 @@ export const Carrera: React.FC<GuionCarrera> = (props) => {
       {/* Viñeta de cámara lenta */}
       {lenta && <AbsoluteFill style={{ boxShadow: `inset 0 0 240px ${colores[ganadora]}30` }} />}
 
-      {!celebrando && <Marcador sim={sim} frame={frame} colores={colores} etiquetas={etiquetas} iconos={iconos} opacidad={hud * marcadorIn} />}
       <Podio sim={sim} frame={frame} colores={colores} iconos={iconos} opacidad={podioOp * (props.votacion ? 1 - tamVotacion(sim, frame) : 1)} />
       {/* Avisos narrativos en el lugar del llamado, hasta que el llamado entra (sin llamado: hasta la cámara lenta) */}
       {!celebrando && <Aviso sim={sim} colores={colores} etiquetas={etiquetas} centroY={LLAMADO_CENTRO_Y} hasta={textoDelLlamado ? llamadoDesde : sim.camaraLenta.desde} />}
@@ -549,6 +548,9 @@ export const Carrera: React.FC<GuionCarrera> = (props) => {
 
       {/* Dos bloques fijos (frame 0 → cierre): la pregunta arriba, la intriga abajo. */}
       <BloqueTexto texto={textoArriba} color={PALETA.neon.cian} top={ARRIBA_TOP} tam={tamArriba(textoArriba)} opacidad={fadeCierre} />
+      {/* El marcador va ENCIMA de la placa de la pregunta: con 2 líneas la placa baja hasta y ≈ 480 y
+          tapaba a medias la fila del 1.º (revisión 2026-12-21). */}
+      {!celebrando && <Marcador sim={sim} frame={frame} colores={colores} etiquetas={etiquetas} iconos={iconos} opacidad={hud * marcadorIn} />}
       {props.votacion
         ? <PanelVotacion colores={colores} etiquetas={etiquetas} acciones={props.participantes.map((_, i) => accionVoto(i))} opacidad={fadeCierre}
             frameFinal={sim.frameGanadora} ganador={sim.ganadora}

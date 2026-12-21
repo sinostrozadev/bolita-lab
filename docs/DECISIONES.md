@@ -130,3 +130,8 @@
   | repeticiones 14→21-12: hielo-2 1.330, hexágono hielo 1.021, 7 muros 1.268, espiral 1.297, círculo fuego 1.491, 1→1024 1.233, hexágono neón 1.246, lava 1.268, círculo hielo 1.075, hielo-3 1.321, neón 5 1.493 | 1.0–1.5 k | en la mediana, ninguna pasa 2× |
   | `ND5bLNgG9eo` paredes (22-12, 48 h) / `nRAhlpbJ-88` (24-12) | 217 / 69 | prueba en curso, lectura aparte (muy bajo la mediana a ~48 h) |
   Decisión: nada pasó 2×; rompe y dobla ×2 siguen como formatos fijos con variación visible (forma, paleta, vidas), sin bucles ni largo. 6 de 10 ranuras (rechazadas por el revisor: rompe fuego 6, dobla hexágono fuego, rompe arcoíris 7, rompe espiral hielo 6 → `contenido/reserva/`). Hallazgo: rompe de 5 capas con la receta dura 12–14 s y `anillos` ~4 s: fuera de banda.
+- 2026-12-21 · **Plantilla carrera: el marcador se dibuja encima de la placa de la pregunta** (`src/plantillas/carrera/Carrera.tsx`, solo orden de capas).
+  Visto en la revisión semanal (hojas de contacto de postres y elementos, fotogramas 1,5 s, 25 %, 50 % y 75 %): la fila del **1.º** salía velada.
+  Causa: la pregunta de 2 líneas (72 px) con su placa semitransparente y su sombra baja hasta y ≈ 480, y el marcador empieza en y = 430 → la placa,
+  dibujada después, cubría la fila de la líder, justo la más importante. Ahora el marcador va después del `BloqueTexto` de arriba; su panel oscuro
+  propio sigue tapando el tablero. No cambia la simulación, las posiciones ni el contrato de props.
