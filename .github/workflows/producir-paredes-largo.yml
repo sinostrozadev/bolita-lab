@@ -100,3 +100,17 @@ jobs:
           retention-days: 14
           compression-level: 0
           if-no-files-found: warn
+
+      - name: Artifact chico para revisar en el PC (sin mp4)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: revision-largo-${{ steps.datos.outputs.id }}-${{ github.run_id }}
+          path: |
+            salida/largo/*.jpg
+            salida/largo/*.png
+            salida/largo/*.txt
+            salida/largo/*.csv
+            render.log
+          retention-days: 14
+          if-no-files-found: warn

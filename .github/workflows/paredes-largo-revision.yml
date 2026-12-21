@@ -1,0 +1,36 @@
+# Saca del artifact grande de un largo (mp4 de ~380 MB) solo lo que se revisa en el PC (hoja de 48, espectrograma,
+# onda, informes): el PC no baja archivos > 50 MB. Por push en la rama paredes o a mano con el id del run.
+name: Paredes largo · material de revisión
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Run de producir-paredes-largo.yml'
+        required: true
+        type: string
+  push:
+    branches: [paredes]
+    paths: ['.github/workflows/paredes-largo-revision.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  extraer:
+    runs-on: ubuntu-latest
+    env:
+      RUN: ${{ inputs.run_id || '50711620089' }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ env.RUN }}
+          github-token: ${{ github.token }}
+          path: a
+      - run: |
+          mkdir r
+          find a -type f ! -name '*.mp4' -exec cp {} r/ \;
+          ls -la r
+      - uses: actions/upload-artifact@v4
+        with:
+          name: revision-largo-${{ env.RUN }}
+          path: r/
+          retention-days: 14
