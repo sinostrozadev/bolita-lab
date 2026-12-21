@@ -1,7 +1,20 @@
 # RELEVO — Bolita Paredes (para retomar)
 
-**Última actualización:** 2026-12-20 noche · prototipo v0.5 (quinta vuelta: pantalla limpia) · git local sin remoto (no hacer push sin
-permiso de Santiago).
+**Última actualización:** 2026-12-21 madrugada · v0.6 · EN PRODUCCIÓN dentro del repo del canal
+(`sinostrozadev/bolita-lab`, carpeta `paredes/`; el repo viejo `bolita-paredes` quedó congelado en `f0b5a47`).
+
+## Producción (desde 2026-12-20)
+- **Short (pozo 9:16): aprobado como formato.** Guion `contenido/semana/AAAA-MM-DD-HHMM-paredes-<slug>.json` → `semana.yml` →
+  `.github/workflows/producir-paredes.yml` (Godot 4.8 descargado, xvfb + llvmpipe, 1080×1920 60 fps, chequeo de hash de la
+  partida contra `props.hash`, DURACIÓN, pentatónica, pico; `subir=true` → `scripts/subir-nube.mts`). ~5 min por Short.
+- **Elegir partidas:** `python3 production/selector.py --variantes production/variantes-pozo.json --semillas 120 --desde …`
+  (criterio escrito en el archivo). Cada guion lleva `variacion` (tema, muro, paleta, gancho) y `seleccion`.
+- **Determinismo entre máquinas verificado:** mismo hash en el PC y en Actions.
+- **Largo (túnel 16:9, perfil `largo`):** en revisión, NO programado. `producir-paredes-largo.yml` lo renderiza completo
+  (1920×1080 30 fps, hoja de 48, espectrograma) desde `contenido/prototipos/paredes/largo-*.json`. v0.6: energía 70 al
+  entrar a cada etapa + `etapas.gasto_mult` calibrado + rescate bajo 15 (2/etapa); lote 60: 48 % victorias, mediana de
+  la energía mínima por etapa 26–34; apertura de 5 s, marcador de etapa fijo, resumen de 3 s por muro, color = golpes
+  necesarios, grave corto. Carátula: `production/PEDIDO-bolita-lab-paredes-largo-10-muros.md` (sin enviar).
 
 ## Estado
 - **Simulación** determinista (`core/sim.gd`, motor 0.3.0):

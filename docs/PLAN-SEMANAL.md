@@ -26,9 +26,9 @@ Duración: rompe 26–32 s (velocidades ×0,4–0,7 para cumplir 25–60 s); dob
 | sáb 2026-12-26 | 12:00 | dobla | Dobla · círculo neón ×2 (EN) | 97 | 4,0 | en contenido/semana, sube la nube |
 | sáb 2026-12-26 | 18:00 | rompe | Rompe · hielo 6 capas (EN) | 911 | 3,71→4,0 (r2) | en contenido/semana, sube la nube |
 | dom 2026-12-27 | 18:00 | dobla | Dobla · octógono fuego ×2 (EN) | 109 | 4,0 | en contenido/semana, sube la nube |
-| mar 2026-12-22 | 12:00 | paredes | Paredes · «¿Puede una bolita romper el muro si las paredes se mueven?» (ES) | 16 | sesión principal (formato aprobado) | en contenido/semana, sube la nube |
-| jue 2026-12-24 | 12:00 | paredes | Paredes · lodo «¿Le alcanza la energía para romper el muro final?» (ES) | 8 | sesión principal | en contenido/semana, sube la nube |
-| dom 2026-12-27 | 12:00 | paredes | Paredes · bombas «Bombas, trampas y un muro de 5 capas: ¿lo rompe?» (ES) | 80 | sesión principal | en contenido/semana, sube la nube |
+| mar 2026-12-22 | 12:00 | paredes | Paredes · «¿Puede una bolita romper el muro si las paredes se mueven?» (ES) | 16 | sesión principal (formato aprobado) | programado `ND5bLNgG9eo` (privado + publishAt verificado por API, processed) |
+| jue 2026-12-24 | 12:00 | paredes | Paredes · lodo «¿Le alcanza la energía para romper el muro final?» (ES) | 8 | sesión principal | programado `nRAhlpbJ-88` (privado + publishAt verificado por API, processed) |
+| dom 2026-12-27 | 12:00 | paredes | Paredes · bombas «Bombas, trampas y un muro de 5 capas: ¿lo rompe?» (ES) | 80 | sesión principal | programado `LV5jjMGArBo` (privado + publishAt verificado por API, processed) |
 
 **Vacías:** jue 23 18:00 y dom 27 18:00 quedaron sin pieza rompe (rechazadas en ronda 2: espiral fuego 7 y neón 4, 3,71 → `contenido/reserva/`); las ocupan dobla aprobados movidos desde vie 25 12:00 y dom 27 12:00 (prioridad 18:00). Quedan vacías vie 25 12:00 y dom 27 12:00.
 **17-12 (ritual jue):** se intentó rellenar vie 25 12:00 y dom 27 12:00; 4 piezas nuevas rechazadas por el revisor (ver DECISIONES 17-12, en `contenido/reserva/`). Siguen vacías. Plan B: `contenido/reserva/2026-12-25-rompe-espiral-lava.json` (3,86, no aprobada) NO se usa; si Santiago aprueba alguna a mano, fecha alternativa vie 25 12:00 / dom 27 12:00.
@@ -1787,9 +1787,9 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
       "tipo": "evergreen",
       "serie": "paredes-prueba",
       "contingencia": null,
-      "estado": "en contenido/semana, sube la nube",
+      "estado": "programado",
       "guion": "contenido/semana/2026-12-22-1200-paredes-moviles-16.json",
-      "videoId": null,
+      "videoId": "ND5bLNgG9eo",
       "referente": "Bolita Paredes (prototipo Godot, rondas 1–5)",
       "porQue": "prueba de formato nuevo: 3 Shorts, lectura a 72 h vs mediana de mecánica",
       "bloqueo": null
@@ -1803,9 +1803,9 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
       "tipo": "evergreen",
       "serie": "paredes-prueba",
       "contingencia": null,
-      "estado": "en contenido/semana, sube la nube",
+      "estado": "programado",
       "guion": "contenido/semana/2026-12-24-1200-paredes-lodo-8.json",
-      "videoId": null,
+      "videoId": "nRAhlpbJ-88",
       "referente": "Bolita Paredes (prototipo Godot, rondas 1–5)",
       "porQue": "prueba de formato nuevo: 3 Shorts, lectura a 72 h vs mediana de mecánica",
       "bloqueo": null
@@ -1819,9 +1819,9 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
       "tipo": "evergreen",
       "serie": "paredes-prueba",
       "contingencia": null,
-      "estado": "en contenido/semana, sube la nube",
+      "estado": "programado",
       "guion": "contenido/semana/2026-12-27-1200-paredes-bombas-80.json",
-      "videoId": null,
+      "videoId": "LV5jjMGArBo",
       "referente": "Bolita Paredes (prototipo Godot, rondas 1–5)",
       "porQue": "prueba de formato nuevo: 3 Shorts, lectura a 72 h vs mediana de mecánica",
       "bloqueo": null
