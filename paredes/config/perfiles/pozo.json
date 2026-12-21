@@ -1,0 +1,5 @@
+{"_nota": "Pozo vertical (Short 9:16): 6 tramos, 1 muro jefe. Muro final con núcleo chico y duro (15 % de la vida, recibe 45 % del daño) y muro que aprieta (+2/s de gasto por segundo de pelea): peleas cortas y derrotas ajustadas.",
+ "mundo": {"tramos": 6, "filas_por_tramo": 20},
+ "energia": {"gasto_base": 3.4, "gasto_muro_final": 11.0, "gasto_muro_rampa": 2.0, "recarga_final": 45.0},
+ "orbes": {"orbe_cada_min": 3, "orbe_cada_max": 5},
+ "muro_final": {"hp_mult": 62.0, "nucleo_frac": 0.15, "nucleo_factor": 0.45}}

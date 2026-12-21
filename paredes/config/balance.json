@@ -1,0 +1,192 @@
+{
+ "_nota": "Todo el balance vive aquí. Cambiar un valor cambia el resultado de las semillas viejas (config_hash en el resumen).",
+ "mundo": {
+  "ancho": 540.0,
+  "columnas": 9,
+  "alto_fila": 36.0,
+  "alto_ladrillo": 28.0,
+  "margen_ladrillo": 3.0,
+  "inicio_y": 220.0,
+  "respiro_entre_tramos": 90.0,
+  "tramos": 9,
+  "filas_por_tramo": 18,
+  "muro_final_alto": 200.0,
+  "muro_final_respiro": 140.0,
+  "max_segundos": 420
+ },
+ "bola": {
+  "radio": 12.0,
+  "radio_por_tamano": 4.0,
+  "gravedad": 3600.0,
+  "rebote": 600.0,
+  "vel_max": 1150.0,
+  "vel_por_mejora": 0.12,
+  "min_vx_frac": 0.22,
+  "jitter_rad": 0.08,
+  "paso_max_px": 5.0
+ },
+ "progreso": {
+  "dano_inicial": 1,
+  "nivel_base": 10,
+  "nivel_paso": 3,
+  "dano_frac": 0.35
+ },
+ "energia": {
+  "inicial": 80.0,
+  "max": 100.0,
+  "gasto_base": 3.0,
+  "gasto_por_tramo": 0.25,
+  "gasto_muro_final": 9.0,
+  "por_pared": 0.3,
+  "por_golpe_muro_final": 0.0,
+  "orbe": 22.0,
+  "trampa": 10.0,
+  "gracia_s": 1.5,
+  "recarga_final": 30.0
+ },
+ "ladrillos": {
+  "hp0": 1.6,
+  "crecimiento_fila": 1.012,
+  "variacion": 0.35,
+  "factor_pared_llena": 1.5,
+  "cada_pared_llena": 5,
+  "relleno_min": 0.5,
+  "relleno_max": 0.78,
+  "blindaje_factor": 0.5,
+  "regen_por_s": 0.07,
+  "bomba_radio": 115.0,
+  "bomba_mult": 4.0,
+  "trampa_hp_frac": 0.35,
+  "movil_vel": 1.3,
+  "lodo_gravedad": 0.45,
+  "lodo_rebote": 0.55,
+  "lodo_vel_max": 420.0
+ },
+ "muro_final": {
+  "hp_mult": 68.0,
+  "capas": 5,
+  "capa_alto": 40.0,
+  "nucleo_frac": 0.2,
+  "nucleo_factor": 0.5,
+  "grietas": 3,
+  "empuje": 1.8,
+  "escombros_min": 3,
+  "escombros_max": 5,
+  "escombros_hp": 3.0,
+  "escombros_dist": 150.0
+ },
+ "tramos": [
+  {
+   "blindado": 0.0,
+   "bomba": 0.03,
+   "regen": 0.0,
+   "trampa": 0.0,
+   "movil": 0.0,
+   "lodo": 0.0
+  },
+  {
+   "blindado": 0.08,
+   "bomba": 0.04,
+   "regen": 0.0,
+   "trampa": 0.0,
+   "movil": 0.0,
+   "lodo": 0.0
+  },
+  {
+   "blindado": 0.1,
+   "bomba": 0.04,
+   "regen": 0.0,
+   "trampa": 0.009,
+   "movil": 0.18,
+   "lodo": 0.0
+  },
+  {
+   "blindado": 0.12,
+   "bomba": 0.04,
+   "regen": 0.08,
+   "trampa": 0.012,
+   "movil": 0.18,
+   "lodo": 0.7
+  },
+  {
+   "blindado": 0.14,
+   "bomba": 0.04,
+   "regen": 0.1,
+   "trampa": 0.018,
+   "movil": 0.22,
+   "lodo": 0.7
+  },
+  {
+   "blindado": 0.16,
+   "bomba": 0.05,
+   "regen": 0.12,
+   "trampa": 0.021,
+   "movil": 0.25,
+   "lodo": 0.8
+  },
+  {
+   "blindado": 0.18,
+   "bomba": 0.05,
+   "regen": 0.12,
+   "trampa": 0.024,
+   "movil": 0.25,
+   "lodo": 0.8
+  },
+  {
+   "blindado": 0.2,
+   "bomba": 0.05,
+   "regen": 0.14,
+   "trampa": 0.03,
+   "movil": 0.25,
+   "lodo": 0.8
+  },
+  {
+   "blindado": 0.22,
+   "bomba": 0.05,
+   "regen": 0.15,
+   "trampa": 0.03,
+   "movil": 0.3,
+   "lodo": 0.8
+  }
+ ],
+ "orbes": {
+  "_pesos": "peso relativo por tipo; temp_s = duración de las temporales",
+  "pesos": {
+   "dano": 24,
+   "dano2": 4,
+   "tam": 10,
+   "vel": 8,
+   "multi": 10,
+   "perfora": 8,
+   "explosion": 8,
+   "iman": 4,
+   "energia": 14
+  },
+  "max": {
+   "dano2": 1,
+   "tam": 3,
+   "vel": 3
+  },
+  "temp_s": {
+   "multi": 8.0,
+   "perfora": 6.0,
+   "explosion": 8.0,
+   "iman": 10.0
+  },
+  "multi_extra": 2,
+  "max_bolas": 5,
+  "iman_radio": 230.0,
+  "iman_vel": 520.0,
+  "explosion_radio": 72.0,
+  "explosion_frac": 0.5,
+  "grieta_vel": 170.0,
+  "orbe_cada_min": 5,
+  "orbe_cada_max": 8
+ },
+ "jefes": {
+  "cada": 3,
+  "hp_mult": 40.0,
+  "alto": 56.0,
+  "energia": 60.0
+ }
+}

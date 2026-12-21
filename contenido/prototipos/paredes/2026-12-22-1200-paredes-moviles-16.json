@@ -1,0 +1,69 @@
+{
+ "plantilla": "paredes",
+ "id": "2026-12-22-paredes-moviles-16",
+ "titulo": "¿Puede una bolita romper el muro si las paredes se mueven? 🧱⚡",
+ "descripcion": "Una bolita cae por un pozo de paredes que se mueven de lado a lado. Cada orbe le da una mejora; cada trampa le roba una. Al fondo la espera un muro de 5 capas con núcleo de acero, y la energía se le acaba mientras pelea. ¿Llega a romperlo?\n\nSimulación física hecha en código (Godot), sin edición: lo que pasa es lo que salió.",
+ "hashtags": [
+  "#shorts",
+  "#bolita",
+  "#simulacion",
+  "#satisfying",
+  "#fisica"
+ ],
+ "idioma": "es",
+ "localizaciones": {
+  "en": {
+   "titulo": "Can a ball break the wall when the walls keep moving? 🧱⚡",
+   "descripcion": "A ball falls through a shaft of moving walls. Orbs give upgrades, traps steal them. At the bottom: a 5-layer wall with a steel core, and the ball's energy drains while it fights. Does it break through?\n\nPhysics simulation made in code (Godot), no editing."
+  }
+ },
+ "contieneSintetico": false,
+ "_sintetico": "animación evidente hecha por código, sin personas ni lugares realistas ni voz: la skill monetizacion-youtube §2 no exige la divulgación",
+ "variacion": {
+  "semilla": 16,
+  "tema": "PAREDES QUE SE MUEVEN",
+  "muro_hp_mult": 70.0,
+  "paleta": "neon",
+  "gancho": "¿ROMPE EL MURO?",
+  "resultado": "derrota",
+  "nota": "cada Short cambia semilla, tema de dificultades, tamaño del muro, paleta y gancho (política de contenido repetitivo)"
+ },
+ "seleccion": {
+  "resultado": "derrota",
+  "desde_s": 6,
+  "largo_s": 35.8,
+  "pelea_s": 8.7,
+  "pelea_frac": 0.243,
+  "energia_fin": 0.0,
+  "muro_frac": 0.011,
+  "ganadas": [
+   "dano",
+   "tam",
+   "explosion",
+   "dano2"
+  ],
+  "perdidas": [
+   "dano",
+   "tam"
+  ],
+  "puntaje": 4.351
+ },
+ "props": {
+  "semilla": 16,
+  "perfil": "pozo",
+  "ov": {
+   "tema": {
+    "movil": 2.2
+   },
+   "muro_final": {
+    "hp_mult": 70.0
+   }
+  },
+  "desde_s": 6,
+  "intro": 1,
+  "paleta": "neon",
+  "tema_txt": "PAREDES QUE SE MUEVEN",
+  "gancho": "¿ROMPE EL MURO?",
+  "hash": "46f4fdf3149ef5f2"
+ }
+}

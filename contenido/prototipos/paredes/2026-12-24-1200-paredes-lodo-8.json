@@ -1,0 +1,74 @@
+{
+ "plantilla": "paredes",
+ "id": "2026-12-24-paredes-lodo-8",
+ "titulo": "¿Le alcanza la energía para romper el muro final? 🔋🧱",
+ "descripcion": "Zonas de lodo que la frenan, orbes que la mejoran y trampas que le quitan lo ganado. Cada segundo gasta energía, y frente al muro gasta más. ¿Rompe las 5 capas antes de quedarse en cero?\n\nSimulación física hecha en código (Godot), sin edición: lo que pasa es lo que salió.",
+ "hashtags": [
+  "#shorts",
+  "#bolita",
+  "#simulacion",
+  "#satisfying",
+  "#fisica"
+ ],
+ "idioma": "es",
+ "localizaciones": {
+  "en": {
+   "titulo": "Does it have enough energy to break the final wall? 🔋🧱",
+   "descripcion": "Mud that slows it down, orbs that power it up and traps that take it all back. Every second costs energy, and the wall costs more. Can it break all 5 layers before hitting zero?\n\nPhysics simulation made in code (Godot), no editing."
+  }
+ },
+ "contieneSintetico": false,
+ "_sintetico": "animación evidente hecha por código, sin personas ni lugares realistas ni voz: la skill monetizacion-youtube §2 no exige la divulgación",
+ "variacion": {
+  "semilla": 8,
+  "tema": "LODO",
+  "muro_hp_mult": 52.0,
+  "paleta": "brasa",
+  "gancho": "¿SE QUEDA SIN ENERGÍA?",
+  "resultado": "victoria",
+  "nota": "cada Short cambia semilla, tema de dificultades, tamaño del muro, paleta y gancho (política de contenido repetitivo)"
+ },
+ "seleccion": {
+  "resultado": "victoria",
+  "desde_s": 10,
+  "largo_s": 36.3,
+  "pelea_s": 7.3,
+  "pelea_frac": 0.201,
+  "energia_fin": 4.7,
+  "muro_frac": 0.0,
+  "ganadas": [
+   "dano",
+   "multi",
+   "vel",
+   "dano2",
+   "tam",
+   "perfora"
+  ],
+  "perdidas": [
+   "vel",
+   "dano",
+   "tam"
+  ],
+  "puntaje": 4.446
+ },
+ "props": {
+  "semilla": 8,
+  "perfil": "pozo",
+  "ov": {
+   "tema": {
+    "fijo": {
+     "lodo": 0.8
+    }
+   },
+   "muro_final": {
+    "hp_mult": 52.0
+   }
+  },
+  "desde_s": 10,
+  "intro": 1,
+  "paleta": "brasa",
+  "tema_txt": "LODO",
+  "gancho": "¿SE QUEDA SIN ENERGÍA?",
+  "hash": "7d0cafc9f09e6e09"
+ }
+}

@@ -1,0 +1,170 @@
+# Shorts «Bolita Paredes» (plantilla paredes: proyecto Godot en paredes/) en la nube. Un guion por run:
+#   Godot 4.8 (descargado, caché) → chequeo de que la semilla da el MISMO hash que en el PC donde se eligió (si no, falla:
+#   las semillas se eligen corriendo el selector EN Actions, ver paredes/README.md) → render 1080×1920 a 60 fps con Movie Maker
+#   (xvfb + llvmpipe) + ffmpeg → chequeo de duración y analizador de sonido (falla si hay notas fuera de escala o saturación)
+#   → artifact "paredes-<id>-<run>" (14 días) → (si subir) subida por API privada con publishAt de la ranura y registro.
+# Lo despacha semana.yml para los guiones de contenido/semana/ con plantilla paredes; a mano siempre.
+name: Producir paredes (Godot)
+run-name: ${{ format('Producir paredes · {0}', inputs.guion) }}
+
+on:
+  workflow_call:
+    inputs:
+      guion: {required: true, type: string}
+      subir: {required: false, type: boolean, default: false}
+      publicar_en: {required: false, type: string, default: ''}
+    secrets:
+      YOUTUBE_TOKEN_JSON: {required: false}
+      YOUTUBE_CLIENT_JSON: {required: false}
+  workflow_dispatch:
+    inputs:
+      guion:
+        description: 'Ruta del guion (ej. contenido/semana/2026-12-22-1200-paredes-moviles-16.json)'
+        required: true
+        type: string
+      subir:
+        description: 'Subir a YouTube por API (privado + publishAt) y commitear salida/subidas/'
+        default: false
+        type: boolean
+      publicar_en:
+        description: 'Opcional: ranura "AAAA-MM-DD HH:MM" (Chile) o ISO. Vacío = del nombre del guion'
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paredes-${{ inputs.guion }}
+  cancel-in-progress: false
+
+jobs:
+  paredes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GUION: ${{ inputs.guion }}
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Paquetes (xvfb, mesa, ffmpeg)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri ffmpeg unzip jq >/dev/null
+          nproc; free -g
+
+      - name: Caché de Godot 4.8
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-4.8-stable-linux-x86_64
+
+      - name: Godot 4.8
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot && cd ~/godot
+          curl -sSL -o g.zip https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          unzip -q g.zip && rm g.zip && mv Godot_v4.8-stable_linux.x86_64 godot && chmod +x godot
+
+      - name: Envoltorio (pantalla virtual + OpenGL por software)
+        run: |
+          printf '#!/usr/bin/env bash\nexec xvfb-run -a -s "-screen 0 1920x1920x24" %s/godot/godot --rendering-driver opengl3 "$@"\n' "$HOME" > ~/godot/godot-x
+          chmod +x ~/godot/godot-x
+          ~/godot/godot --headless --version
+          ~/godot/godot --headless --path paredes --import >/dev/null 2>&1 || true
+
+      - name: Leer guion y comprobar el hash de la partida
+        id: datos
+        run: |
+          [ -f "$GUION" ] || { echo "::error::No existe $GUION"; exit 1; }
+          p() { jq -r "$1" "$GUION"; }
+          [ "$(p .plantilla)" = paredes ] || { echo "::error::plantilla '$(p .plantilla)' no va por este workflow"; exit 1; }
+          id=$(p .id); semilla=$(p .props.semilla); perfil=$(p .props.perfil); ov=$(jq -c '.props.ov // {}' "$GUION")
+          esperado=$(p .props.hash)
+          obtenido=$(~/godot/godot --headless --path paredes -s production/sim_cli.gd -- --seed="$semilla" --perfil="$perfil" --ov="$ov" 2>&1 \
+            | grep '^RESULT' | sed 's/^RESULT //' | jq -r .hash)
+          echo "hash esperado $esperado · obtenido $obtenido"
+          if [ "$esperado" != "$obtenido" ]; then
+            echo "::error::La partida NO es la misma que en el PC (hash distinto): elegir las semillas corriendo el selector en Actions"; exit 1
+          fi
+          { echo "id=$id"; echo "semilla=$semilla"; echo "perfil=$perfil"; echo "ov=$ov"; } >> "$GITHUB_OUTPUT"
+
+      - name: Renderizar 1080×1920 a 60 fps
+        env:
+          ID: ${{ steps.datos.outputs.id }}
+        run: |
+          cd paredes
+          export GODOT=$HOME/godot/godot-x FFMPEG=$(command -v ffmpeg)
+          export PERFIL=$(jq -r .props.perfil "../$GUION") OV=$(jq -c '.props.ov // {}' "../$GUION")
+          export VIEW_PALETA=$(jq -r '.props.paleta // ""' "../$GUION") VIEW_TEMA=$(jq -r '.props.tema_txt // ""' "../$GUION")
+          export VIEW_GANCHO=$(jq -r '.props.gancho // ""' "../$GUION")
+          export DESDE_S=$(jq -r .props.desde_s "../$GUION") INTRO=$(jq -r '.props.intro // 1' "../$GUION")
+          export RES=1080x1920 FPS=60 CHUNK_S=60 OUT=$PWD/../salida/paredes
+          inicio=$(date +%s)
+          production/render.sh "${{ steps.datos.outputs.semilla }}" v "$ID" | tee ../render.log
+          echo "⏱ render: $(( $(date +%s) - inicio )) s"
+          ls -la ../salida/paredes
+
+      - name: Control de calidad (duración, sonido, números)
+        env:
+          ID: ${{ steps.datos.outputs.id }}
+        run: |
+          grep -E "DURACIÓN|NUMEROS|VIDEO" render.log
+          grep -q "DURACIÓN OK" render.log || { echo "::error::duración"; exit 1; }
+          s=salida/paredes/sonido-$ID.txt; cat "$s"
+          grep -q "fuera de la pentatónica: 0" "$s" || { echo "::error::notas fuera de la escala"; exit 1; }
+          pico=$(grep -m1 "Peak level dB" "$s" | awk '{print $4}')
+          awk -v p="$pico" 'BEGIN{ exit !(p < -0.5) }' || { echo "::error::saturación (pico $pico dB)"; exit 1; }
+          largo=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "salida/paredes/$ID.mp4")
+          awk -v d="$largo" 'BEGIN{ exit !(d >= 25 && d <= 60) }' || { echo "::error::duración $largo s fuera de 25–60 s"; exit 1; }
+          echo "duración $largo s"
+
+      - name: Publicar resultado como artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paredes-${{ steps.datos.outputs.id }}-${{ github.run_id }}
+          path: |
+            salida/paredes/
+            render.log
+          retention-days: 14
+          compression-level: 0
+          if-no-files-found: warn
+
+      - uses: actions/setup-node@v4
+        if: success() && inputs.subir
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Subir a YouTube (API, privado con publishAt) y verificar
+        id: subida
+        if: success() && inputs.subir
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_CLIENT_JSON: ${{ secrets.YOUTUBE_CLIENT_JSON }}
+          YT_CANAL_ID: UCi1_1_ItZCLY4axLshZcuZQ
+          YT_CATEGORIA_SHORT: '24'
+          YT_IDIOMA: es
+          YT_TAGS_EXTRA: 'bolita,simulación,física,satisfying,bouncing ball'
+          PUBLICAR_EN: ${{ inputs.publicar_en }}
+          ID: ${{ steps.datos.outputs.id }}
+        run: |
+          npm ci --no-audit --no-fund
+          clave=$(basename "$GUION" .json)
+          a=(subir --meta "$GUION" --mp4 "salida/paredes/$ID.mp4" --clave "$clave" --tipo short --hoja "salida/revisiones/hojas/$ID.jpg")
+          if [ -n "$PUBLICAR_EN" ]; then a+=(--publicar-en "$PUBLICAR_EN"); else a+=(--ranura-de "$GUION"); fi
+          npx tsx scripts/subir-nube.mts "${a[@]}"
+
+      - name: Commit del registro de subida
+        if: always() && inputs.subir && steps.subida.outcome != 'skipped'
+        env:
+          RAMA: ${{ github.ref_name }}
+        run: |
+          id="${{ steps.datos.outputs.id }}"
+          if [ -f "salida/paredes/hoja-$id.jpg" ]; then mkdir -p salida/revisiones/hojas && cp "salida/paredes/hoja-$id.jpg" "salida/revisiones/hojas/$id.jpg"; fi
+          .github/scripts/commit-bot.sh "bot: subida $(basename "$GUION" .json)" salida/subidas "salida/revisiones/hojas/$id.jpg"

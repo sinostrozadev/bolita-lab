@@ -1,5 +1,6 @@
 # La semana sale sola: mira contenido/semana/ (guiones APROBADOS, nombre AAAA-MM-DD-HHMM-<plantilla>-<slug>.json, hora de Chile)
-# y despacha el render + subida de cada pieza que falte (producir-viral.yml para rompe/dobla, producir.yml para el resto de Shorts).
+# y despacha el render + subida de cada pieza que falte (producir-viral.yml para rompe/dobla, producir-paredes.yml para paredes
+# (Godot), producir.yml para el resto de Shorts).
 # Los largos de Bolita todavía no tienen render en la nube: se listan y se dejan a la sesión local.
 # Interruptor: la variable de repo BOLITA_SUBIR_API = 1 (todo) o prueba (1 pieza hasta la 1.ª subida verificada); si no, SOLO lista.
 #   Encender:  gh api -X POST repos/sinostrozadev/bolita-lab/actions/variables -f name=BOLITA_SUBIR_API -f value=1
@@ -49,7 +50,7 @@ jobs:
       - name: Despachar lo que falte
         run: |
           set -euo pipefail
-          for w in producir.yml producir-viral.yml; do
+          for w in producir.yml producir-viral.yml producir-paredes.yml; do
             gh run list -R "$GITHUB_REPOSITORY" -w "$w" -L 100 --json displayTitle,status,conclusion,createdAt
           done | jq -s 'add' > runs.json
           desde=$(date -u -d '24 hours ago' +%FT%TZ)
@@ -82,6 +83,7 @@ jobs:
             plantilla=$(jq -r .plantilla <<<"$p")
             case "$plantilla" in
               rompe|dobla) gh workflow run producir-viral.yml -R "$GITHUB_REPOSITORY" --ref master -f guion="$ruta" -f subir=true ;;
+              paredes) gh workflow run producir-paredes.yml -R "$GITHUB_REPOSITORY" --ref master -f guion="$ruta" -f subir=true ;;
               *) gh workflow run producir.yml -R "$GITHUB_REPOSITORY" --ref master -f guion="$ruta" -f subir=true ;;
             esac
             despachados=$((despachados + 1)); resumen "- ▶ $clave ($tipo, $ranura): despachado"

@@ -1,0 +1,12 @@
+[
+ {"nombre": "blindados", "perfil": "pozo", "ov": {"tema": {"blindado": 1.8}, "muro_final": {"hp_mult": 56.0}},
+  "paleta": "hielo", "tema_txt": "BLINDADOS", "gancho": "¿LE ALCANZA?"},
+ {"nombre": "trampas", "perfil": "pozo", "ov": {"tema": {"trampa": 1.8}, "muro_final": {"hp_mult": 62.0}},
+  "paleta": "lava", "tema_txt": "TRAMPAS", "gancho": "¿LLEGA ENTERA?"},
+ {"nombre": "moviles", "perfil": "pozo", "ov": {"tema": {"movil": 2.2}, "muro_final": {"hp_mult": 70.0}},
+  "paleta": "neon", "tema_txt": "PAREDES QUE SE MUEVEN", "gancho": "¿ROMPE EL MURO?"},
+ {"nombre": "bombas", "perfil": "pozo", "ov": {"tema": {"bomba": 2.2}, "muro_final": {"hp_mult": 66.0}},
+  "paleta": "selva", "tema_txt": "BOMBAS", "gancho": "¿LLEGA?"},
+ {"nombre": "lodo", "perfil": "pozo", "ov": {"tema": {"fijo": {"lodo": 0.8}}, "muro_final": {"hp_mult": 52.0}},
+  "paleta": "brasa", "tema_txt": "LODO", "gancho": "¿SE QUEDA SIN ENERGÍA?"}
+]

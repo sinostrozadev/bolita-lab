@@ -1,0 +1,70 @@
+{
+ "plantilla": "paredes",
+ "id": "2026-12-27-paredes-bombas-80",
+ "titulo": "Bombas, trampas y un muro de 5 capas: ¿lo rompe? 💣🧱",
+ "descripcion": "Un pozo lleno de bombas que revientan todo alrededor. La bolita junta mejoras, pierde algunas en las trampas y llega al muro final con la energía que le queda. ¿Le alcanza?\n\nSimulación física hecha en código (Godot), sin edición: lo que pasa es lo que salió.",
+ "hashtags": [
+  "#shorts",
+  "#bolita",
+  "#simulacion",
+  "#satisfying",
+  "#fisica"
+ ],
+ "idioma": "es",
+ "localizaciones": {
+  "en": {
+   "titulo": "Bombs, traps and a 5-layer wall: does it break? 💣🧱",
+   "descripcion": "A shaft full of bombs that blow up everything around them. The ball collects upgrades, loses some to traps and reaches the final wall with whatever energy is left. Is it enough?\n\nPhysics simulation made in code (Godot), no editing."
+  }
+ },
+ "contieneSintetico": false,
+ "_sintetico": "animación evidente hecha por código, sin personas ni lugares realistas ni voz: la skill monetizacion-youtube §2 no exige la divulgación",
+ "variacion": {
+  "semilla": 80,
+  "tema": "BOMBAS",
+  "muro_hp_mult": 66.0,
+  "paleta": "selva",
+  "gancho": "¿LLEGA?",
+  "resultado": "derrota",
+  "nota": "cada Short cambia semilla, tema de dificultades, tamaño del muro, paleta y gancho (política de contenido repetitivo)"
+ },
+ "seleccion": {
+  "resultado": "derrota",
+  "desde_s": 12,
+  "largo_s": 35.6,
+  "pelea_s": 8.8,
+  "pelea_frac": 0.245,
+  "energia_fin": 0.0,
+  "muro_frac": 0.002,
+  "ganadas": [
+   "multi",
+   "tam",
+   "dano",
+   "dano",
+   "tam",
+   "explosion"
+  ],
+  "perdidas": [
+   "tam"
+  ],
+  "puntaje": 4.103
+ },
+ "props": {
+  "semilla": 80,
+  "perfil": "pozo",
+  "ov": {
+   "tema": {
+    "bomba": 2.2
+   },
+   "muro_final": {
+    "hp_mult": 66.0
+   }
+  },
+  "desde_s": 12,
+  "intro": 1,
+  "paleta": "selva",
+  "tema_txt": "BOMBAS",
+  "gancho": "¿LLEGA?",
+  "hash": "9a973f435284d93f"
+ }
+}
