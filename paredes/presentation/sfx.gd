@@ -15,7 +15,9 @@ var log_lines: PackedStringArray = []
 var voces_max_vistas := 0
 var omitidos := 0
 var notes: Array = []        # marimba, 3 octavas desde Do4
-var low: Array = []          # cuerpo grave para el muro final, 2 octavas desde Do2
+var low: Array = []
+var low_corto: Array = []    # golpe grave corto (largo): muro/jefe sin colchón continuo
+var grave_corto := false     # lo activa el visor en el largo (etapas > 1); el Short conserva su sonido aprobado
 var bells: Array = []        # campana para mejoras
 var s_break: AudioStreamWAV
 var s_thud: AudioStreamWAV
@@ -41,6 +43,7 @@ func setup(seed_value: int) -> void:
 	for i in 10:
 		var semi: int = PENT[i % 5] + 12 * (i / 5) - 24
 		low.append(_reg(_freq(semi), _synth(_freq(semi), 0.55, [[1.0, 1.0, 6.0], [2.0, 0.35, 12.0], [5.0, 0.08, 30.0]], 0.18)))
+		low_corto.append(_reg(_freq(semi), _synth(_freq(semi), 0.2, [[1.0, 1.0, 16.0], [2.0, 0.35, 24.0], [5.0, 0.08, 40.0]], 0.22)))
 	for i in 5:
 		var semi: int = PENT[i] + 12
 		bells.append(_reg(_freq(semi), _synth(_freq(semi), 0.7, [[1.0, 1.0, 4.0], [2.76, 0.5, 7.0], [5.4, 0.25, 12.0]], 0.0)))
@@ -132,7 +135,7 @@ func on_event(e: Dictionary, final_frac: float) -> void:
 					return
 				var i := clampi(int((1.0 - final_frac) * 9.99), 0, 9)
 				var extra := minf(6.0, 2.0 * log(float(muro_acum)) / log(2.0))
-				_play("final", low[i], -7.0 + extra, MURO_GAP)
+				_play("final", low_corto[i] if grave_corto else low[i], -7.0 + extra, MURO_GAP)
 				_play("tic", notes[i % 5], -18.0 + extra, MURO_GAP)
 				muro_acum = 0
 				return

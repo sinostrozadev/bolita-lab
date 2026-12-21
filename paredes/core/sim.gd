@@ -29,6 +29,7 @@ var muro_k := 0                 # muro que toca pelear ahora (el primero sin der
 var etapas_n := 1
 var etapa_s: Array = []         # segundo en que cayó cada muro de etapa
 var escombros := 0
+var rotas_etapas: Array = []   # paredes rotas acumuladas al caer cada muro de etapa (resumen del video)
 var e_min_etapas: Array = []   # energía mínima dentro de cada etapa terminada (el apuro de cada etapa)
 var min_e_etapa := 1.0e9
 var rescates_etapa := 0
@@ -724,6 +725,7 @@ func _destroy(bi: int) -> void:
 				orbs.append({"x": W * 0.5, "y": br["y"] + br["h"] + 60.0, "type": opts[play_rng.randi_range(0, 3)], "alive": true, "tramo": -1})
 				etapa_s.append(snappedf(seconds(), 0.1))
 				e_min_etapas.append(snappedf(min_e_etapa, 0.1))
+				rotas_etapas.append(broken)
 				min_e_etapa = energy
 				rescates_etapa = 0
 				muro_k += 1

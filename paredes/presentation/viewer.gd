@@ -51,6 +51,7 @@ var lost_flash := -10.0
 var energy_shown := 80.0
 var wall_acc := {"sum": 0, "t": -10.0, "p": Vector2.ZERO}   # daño acumulado al muro (un solo rótulo, sin amontonar)
 var pill_pop := -10.0
+var resumen := {}               # resumen de 3 s al caer el muro de una etapa (largo)
 var nums := 0                   # números dibujados en el cuadro (medida de limpieza; VIEW_LOG=ruta la guarda)
 var nums_hist: PackedInt32Array = []
 var log_from_tick := 0
@@ -102,6 +103,7 @@ func _ready() -> void:
 	sfx = Sfx.new()
 	add_child(sfx)
 	sfx.setup(seed_value)
+	sfx.grave_corto = sim.etapas_n > 1
 	if modo == "tunel":
 		hud_h = 58.0
 		bot_h = 0.0
@@ -316,7 +318,14 @@ func _on_event(e: Dictionary) -> void:
 		"etapa":
 			shake = 14.0
 			_burst(sim.bricks[e["i"]], Color("ffd166"), 140)
-			_msg("¡ETAPA %d SUPERADA!  ENERGÍA LLENA" % int(e["n"]), Color("70e000"), 3)
+			# todo sale de la simulación (sirve igual en un render por tramos)
+			var k: int = sim.etapa_s.size() - 1
+			var t_prev: float = 0.0 if k == 0 else float(sim.etapa_s[k - 1])
+			var r_prev: int = 0 if k == 0 else int(sim.rotas_etapas[k - 1])
+			resumen = {"t": vt, "n": int(e["n"]), "dur": float(sim.etapa_s[k]) - t_prev, "paredes": int(sim.rotas_etapas[k]) - r_prev,
+				"emin": float(sim.e_min_etapas[k]), "dano": sim.dmg()}
+		"rescate":
+			_msg("¡ENERGÍA DE RESCATE!", Color("70e000"), 3)
 		"grieta":
 			shake = 10.0
 			_burst(sim.bricks[sim.muro_frente(sim.muro_actual())], Color("8a1c2b"), 30)
@@ -377,7 +386,7 @@ func _band_color(v: int) -> Color:
 	if sim.etapas_n > 1:
 		# en el largo la vida llega a miles: el color dice cuántos golpes le cuesta a la bola de ahora (amarillo = uno)
 		var hits := float(v) / float(sim.dmg())
-		return HIT_COLS[clampi(int(floor(log(maxf(0.25, hits)) / log(2.0))) + 2, 0, HIT_COLS.size() - 1)]
+		return HIT_COLS[clampi(int(ceil(hits)) - 1, 0, HIT_COLS.size() - 1)]
 	return HIT_COLS[clampi(idx, 0, HIT_COLS.size() - 1)]
 
 func _brick_color(br: Dictionary) -> Color:
@@ -861,12 +870,13 @@ func _banners() -> void:
 	var cx := VW * 0.5
 	var cy := (hud_h + VH - bot_h) * 0.5 - (40.0 if modo == "pozo" else 20.0)
 	var it := vt - intro_t0
-	if intro and it < 2.6 and it >= 0.0:
-		var a := clampf(2.6 - it, 0.0, 1.0)
+	var dur_intro := 5.0 if sim.etapas_n > 1 else 2.6
+	if intro and it < dur_intro and it >= 0.0:
+		var a := clampf(dur_intro - it, 0.0, 1.0)
 		draw_rect(Rect2(0, cy - 70, VW, 140), Color(0, 0, 0, 0.6 * a))
 		if sim.etapas_n > 1:
-			_txt("%d ETAPAS · %s PAREDES" % [sim.etapas_n, _fmt(sim.total_bricks)], Vector2(cx, cy - 24), 30, Color(1, 0.6, 0.65, a), 6)
-			_txt("¿LLEGA AL FINAL?", Vector2(cx, cy + 30), 50, Color(1, 1, 1, a), 8)
+			_txt("%d MUROS  ·  %s PAREDES" % [sim.etapas_n, _fmt(sim.total_bricks)], Vector2(cx, cy - 24), 30, Color(1, 0.6, 0.65, a), 6)
+			_txt("¿HASTA DÓNDE LLEGA?", Vector2(cx, cy + 30), 50, Color(1, 1, 1, a), 8)
 		else:
 			# gancho y tema por video (VIEW_GANCHO, VIEW_TEMA): ningún inicio idéntico a otro
 			var tema := OS.get_environment("VIEW_TEMA")
@@ -878,6 +888,22 @@ func _banners() -> void:
 				g = "¿LLEGA?"
 			_txt(l1, Vector2(cx, cy - 24), _fit(l1, 30, VW - 40.0), Color(1, 0.6, 0.65, a), 6)
 			_txt(g, Vector2(cx, cy + 30), _fit(g, 54, VW - 40.0), Color(1, 1, 1, a), 8)
+	if sim.etapas_n > 1 and modo == "tunel":
+		var et := "ETAPA %d/%d · %s" % [mini(sim.muro_k, sim.etapas_n - 1) + 1, sim.etapas_n, _etapa_nombre(mini(sim.muro_k, sim.etapas_n - 1))]
+		var fs := 20
+		var w := font.get_string_size(et, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 28.0
+		draw_rect(Rect2(VW - w - 12, VH - 44, w, 34), Color(0.03, 0.03, 0.06, 0.82))
+		draw_rect(Rect2(VW - w - 12, VH - 44, 5, 34), Color("ffd166"))
+		_txt(et, Vector2(VW - 12 - w * 0.5 + 2, VH - 27), fs, Color(1, 1, 1, 0.95), 4)
+	if not resumen.is_empty() and vt - float(resumen["t"]) < 3.0:
+		var ra := clampf(minf(vt - float(resumen["t"]), 3.0 - (vt - float(resumen["t"]))) / 0.25, 0.0, 1.0)
+		var py := VH * 0.72
+		draw_rect(Rect2(VW * 0.18, py - 46, VW * 0.64, 96), Color(0.02, 0.02, 0.05, 0.82 * ra))
+		draw_rect(Rect2(VW * 0.18, py - 46, VW * 0.64, 4), Color(1, 0.82, 0.4, ra))
+		_txt("MURO %d DE %d DERRIBADO" % [int(resumen["n"]), sim.etapas_n], Vector2(cx, py - 18), 28, Color(1, 0.84, 0.4, ra), 6)
+		var d: float = resumen["dur"]
+		_txt("%d:%02d  ·  %s PAREDES  ·  DAÑO %s  ·  ENERGÍA MÍNIMA %d" % [int(d) / 60, int(d) % 60, _fmt(int(resumen["paredes"])), _fmt(int(resumen["dano"])), int(resumen["emin"])],
+			Vector2(cx, py + 22), 18, Color(1, 1, 1, ra), 4)
 	if end_t >= 0.0:
 		var u := clampf((vt - end_t - 0.5) / 0.6, 0.0, 1.0)
 		if u > 0.0:
