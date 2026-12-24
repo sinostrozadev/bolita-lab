@@ -1,0 +1,24 @@
+{
+  "clave": "2027-01-03-1800-dobla-cuadrado-neon",
+  "videoId": "omVdUFtnsrg",
+  "titulo": "Every bounce doubles the balls… will the neon square burst? ⚡🤯",
+  "publishAt": "2027-01-03T21:00:00.000Z",
+  "canal": "UCi1_1_ItZCLY4axLshZcuZQ",
+  "subidoEn": "2026-12-24T21:13:53.173Z",
+  "run": "https://github.com/sinostrozadev/bolita-lab/actions/runs/51667725875",
+  "subidoAqui": true,
+  "comentario": "Every bounce doubles the balls… will the neon square burst? ⚡🤯 👇",
+  "hoja": "salida/revisiones/hojas/2027-01-03-dobla-cuadrado-neon.jpg",
+  "verificado": {
+    "videoId": "omVdUFtnsrg",
+    "titulo": "Every bounce doubles the balls… will the neon square burst? ⚡🤯",
+    "privacyStatus": "private",
+    "publishAt": "2027-01-03T21:00:00Z",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "processingStatus": "succeeded",
+    "duracion": "PT24S",
+    "regionRestriction": null,
+    "verificadoEn": "2026-12-24T21:13:53.173Z"
+  }
+}
