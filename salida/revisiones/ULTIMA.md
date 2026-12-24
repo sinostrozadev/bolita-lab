@@ -1,14 +1,14 @@
-# Revisión 2026-12-17 (ritual jueves en la nube, semana 21→27)
+# Revisión 2026-12-24 (ritual jueves en la nube, semana 28-12→03-01)
 ## Detectado
-- Semana 21→27 ya armada (8 piezas, todas subidas por la nube). Lectura 17-12: mediana 1.469, umbral 2× = 2.938; pasan rompe hielo 3.957, dobla ×2 3.728 y rompe anillos 3.397. La repetición rompe hielo-2 (14-12) llegó solo a 1.328: la receta no es solo "hielo".
-- Las 3 piezas rompe ya subidas (neón 5, arcoíris 7, hielo 6b) usan velocidades ×0,4–0,7, prohibido por el ritual vigente.
+- Mediana 1.321 (18 Shorts 10→21-12), 2× = 2.642: ninguno nuevo pasa 2×; las repeticiones de hielo/dobla quedan en 1.0–1.5 k. Paredes: 217 vistas a 48 h (bajo la mediana).
+- Rompe de 5 capas con la receta de velocidades dura 12–14 s y `anillos` ~4 s: fuera de banda; solo 6–7 capas sirven.
 ## Mejorado
-- Lectura anotada en `docs/DECISIONES.md`.
+- Lectura anotada en `docs/DECISIONES.md`; plan semanal con sección 🔒 nueva y bloque JSON actualizado.
 ## Herramientas exploradas
-- `preparar-rompe/dobla` + `ritmo-viral` para 4 candidatas; revisores Sonnet independientes (3 rondas la espiral).
+- `preparar-rompe/dobla` + `ritmo-viral`; 10 revisores Sonnet independientes + ronda 2 para 2 piezas.
 ## Agregado
-- Nada nuevo en `contenido/semana/`; 4 candidatas rechazadas en `contenido/reserva/`.
+- 6 guiones aprobados en `contenido/semana/` (lun 28, mar 29, jue 31 18:00; sáb 2 y dom 3 12:00; dom 3 18:00); 4 rechazados en `contenido/reserva/`.
 ## Pendiente
-- Vacías: vie 25 12:00 y dom 27 12:00. Falta una palanca visible nueva para rompe/dobla (el revisor marca "reutilizada" lo que solo cambia paleta). Decidir si re-producir las 3 rompe lentas.
+- Vacías: mié 30 18:00, vie 1 12:00, vie 1 18:00, sáb 2 18:00 (faltan variantes de rompe realmente distintas). Riesgo dobla 67 % (> 60 %). Las 3 rompe lentas del 14-12 siguen sin decidir.
 ## Cumplimiento
-Semillas nuevas, música sintetizada, sin marcas ni caras, no infantil; nada rechazado se produce.
+Semillas nuevas probadas con preparar-* y ritmo-viral, música sintetizada, sin marcas ni caras, no infantil; nada rechazado se produce; ≥ 2 formatos (dobla 67 %: anotado como riesgo).

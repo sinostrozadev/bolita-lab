@@ -11,6 +11,26 @@
 > **Manda el bloque JSON del final** (lo leen `estado.mts` y el panel de Santiago); la tabla es su vista legible.
 > Meta de calidad contra la que se mide cada ranura: `docs/META-REFERENTE.md`.
 
+## 🔒 Semana lun 2026-12-28 → dom 2027-01-03 · ritual en la nube jue 2026-12-24
+
+Lectura (mediana 1.321 de 18 Shorts públicos 10→21-12 con ≥ 48 h; 2× = 2.642): ninguno pasa 2× (los ganadores LmJr4vGanDw 3.962 y Nv4cWb0UlhI siguen siendo de antes); las repeticiones de hielo y dobla ×2 están en la mediana (1.0–1.5 k) → siguen como formatos fijos con variación visible (forma/paleta); sin bucles, sin largo. 6 de 10 ranuras.
+
+| Día | Hora | Formato | Pieza | semilla | Revisor | Estado |
+|---|---|---|---|---|---|---|
+| lun 2026-12-28 | 18:00 | rompe | Rompe · espiral neón 6 capas (EN) | 1409 | 4,1 | en contenido/semana, sube la nube |
+| mar 2026-12-29 | 18:00 | dobla | Dobla · cuadrado fuego ×2 (EN) | 113 | 4,0 | en contenido/semana, sube la nube |
+| mié 2026-12-30 | 18:00 | — | **vacía** (rompe fuego 6: 3,4, B9 clon de hielo-6b) | — | rechazada | contenido/reserva |
+| jue 2026-12-31 | 18:00 | dobla | Dobla · círculo arcoíris ×2, Nochevieja (EN) | 127 | 3,7→4,0 (r2) | en contenido/semana, sube la nube |
+| vie 2027-01-01 | 12:00 | — | **vacía** (dobla hexágono fuego 3,71, igual a j9LFNstT7iQ) | — | rechazada | contenido/reserva |
+| vie 2027-01-01 | 18:00 | — | **vacía** (rompe arcoíris 7 3,57, clon del 25-12) | — | rechazada | contenido/reserva |
+| sáb 2027-01-02 | 12:00 | dobla | Dobla · octógono neón ×2 (EN) | 137 | 4,0 | en contenido/semana, sube la nube |
+| sáb 2027-01-02 | 18:00 | — | **vacía** (rompe espiral hielo 6: 3,0, B9) | — | rechazada | contenido/reserva |
+| dom 2027-01-03 | 12:00 | rompe | Rompe · espiral arcoíris 6 capas (EN) | 1471 | 3,86→4,0 (r2) | en contenido/semana, sube la nube |
+| dom 2027-01-03 | 18:00 | dobla | Dobla · cuadrado neón ×2 (EN) | 149 | 4,0 | en contenido/semana, sube la nube |
+
+**Plan B fechado:** si una pieza no sale verificada, su ranura queda vacía; las rechazadas siguen en `contenido/reserva/` y no se usan sin nueva revisión. Reserva aprobada alternativa: ninguna (las 6 aprobadas ya tienen fecha).
+**Riesgo:** dobla 4/6 = 67 % (> 60 %) porque rompe con las 18:00 pasó solo 1 de 5 candidatas en banda y distinta de verdad; rompe de 5 capas con las velocidades de la receta dura 12–14 s (fuera de banda) y la forma `anillos` dura 4 s → solo 6–7 capas con ladrillos/espiral.
+
 ## 🔒 Semana lun 2026-12-21 → dom 2026-12-27 · ritual en la nube jue 2026-12-17 (corrió lun 14-12 06:22 UTC; mismas métricas API del 14-12)
 
 Lectura (mediana 1.362,5 de 16 Shorts de 30-11→11-12 con ≥ 48 h; 2× = 2.725): pasan rompe hielo 3.925, dobla círculo ×2 3.725 y rompe 3.395 → rompe hielo y dobla ×2 siguen fijos; bucles, dobla ×3 y fusión fuera; sin largo. 8 de 10 ranuras (vacías: vie 25 12:00 y dom 27 12:00, ver abajo).
@@ -314,16 +334,16 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
   "version": 1,
   "canal": "bolita-lab",
   "zona": "America/Santiago",
-  "actualizado": "2026-12-21T05:00:00Z",
+  "actualizado": "2026-12-24T21:30:00Z",
   "semanas": [
-    {
-      "inicio": "2026-12-14",
-      "fin": "2026-12-20",
-      "rol": "en-curso"
-    },
     {
       "inicio": "2026-12-21",
       "fin": "2026-12-27",
+      "rol": "en-curso"
+    },
+    {
+      "inicio": "2026-12-28",
+      "fin": "2027-01-03",
       "rol": "siguiente"
     }
   ],
@@ -1843,6 +1863,166 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
       "referente": "«1 Ball vs 100 Layers» (Th3dAkBKYTk) como control",
       "porQue": "primer largo de paredes; lectura a 48 h y 7 días contra el largo 1 Ball vs 100 Layers",
       "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-28",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "rompe",
+      "tema": "Rompe · espiral neón 6 capas (EN)",
+      "tipo": "evergreen",
+      "serie": null,
+      "contingencia": null,
+      "estado": "en-contenido-semana",
+      "guion": "contenido/semana/2026-12-28-1800-rompe-espiral-neon-6.json",
+      "videoId": null,
+      "referente": "rompe hielo / dobla ×2 (2× la mediana)",
+      "porQue": "ritual jue 24-12, semilla 1409; la nube lo sube",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-29",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "dobla",
+      "tema": "Dobla · cuadrado fuego ×2 (EN)",
+      "tipo": "evergreen",
+      "serie": null,
+      "contingencia": null,
+      "estado": "en-contenido-semana",
+      "guion": "contenido/semana/2026-12-29-1800-dobla-cuadrado-fuego.json",
+      "videoId": null,
+      "referente": "rompe hielo / dobla ×2 (2× la mediana)",
+      "porQue": "ritual jue 24-12, semilla 113; la nube lo sube",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-31",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "dobla",
+      "tema": "Dobla · círculo arcoíris ×2, Nochevieja (EN)",
+      "tipo": "evergreen",
+      "serie": null,
+      "contingencia": null,
+      "estado": "en-contenido-semana",
+      "guion": "contenido/semana/2026-12-31-1800-dobla-circulo-arcoiris.json",
+      "videoId": null,
+      "referente": "rompe hielo / dobla ×2 (2× la mediana)",
+      "porQue": "ritual jue 24-12, semilla 127; la nube lo sube",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2027-01-02",
+      "hora": "12:00",
+      "formato": "short",
+      "plantilla": "dobla",
+      "tema": "Dobla · octógono neón ×2 (EN)",
+      "tipo": "evergreen",
+      "serie": null,
+      "contingencia": null,
+      "estado": "en-contenido-semana",
+      "guion": "contenido/semana/2027-01-02-1200-dobla-octogono-neon.json",
+      "videoId": null,
+      "referente": "rompe hielo / dobla ×2 (2× la mediana)",
+      "porQue": "ritual jue 24-12, semilla 137; la nube lo sube",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2027-01-03",
+      "hora": "12:00",
+      "formato": "short",
+      "plantilla": "rompe",
+      "tema": "Rompe · espiral arcoíris 6 capas (EN)",
+      "tipo": "evergreen",
+      "serie": null,
+      "contingencia": null,
+      "estado": "en-contenido-semana",
+      "guion": "contenido/semana/2027-01-03-1200-rompe-arcoiris-6.json",
+      "videoId": null,
+      "referente": "rompe hielo / dobla ×2 (2× la mediana)",
+      "porQue": "ritual jue 24-12, semilla 1471; la nube lo sube",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2027-01-03",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "dobla",
+      "tema": "Dobla · cuadrado neón ×2 (EN)",
+      "tipo": "evergreen",
+      "serie": null,
+      "contingencia": null,
+      "estado": "en-contenido-semana",
+      "guion": "contenido/semana/2027-01-03-1800-dobla-cuadrado-neon.json",
+      "videoId": null,
+      "referente": "rompe hielo / dobla ×2 (2× la mediana)",
+      "porQue": "ritual jue 24-12, semilla 149; la nube lo sube",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2026-12-30",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": null,
+      "tema": "VACÍA (candidatas rechazadas en contenido/reserva/)",
+      "tipo": "evergreen",
+      "serie": null,
+      "contingencia": null,
+      "estado": "vacia",
+      "guion": null,
+      "videoId": null,
+      "referente": null,
+      "porQue": "ranura vacía antes que pieza mala",
+      "bloqueo": "revisor"
+    },
+    {
+      "fecha": "2027-01-01",
+      "hora": "12:00",
+      "formato": "short",
+      "plantilla": null,
+      "tema": "VACÍA (candidatas rechazadas en contenido/reserva/)",
+      "tipo": "evergreen",
+      "serie": null,
+      "contingencia": null,
+      "estado": "vacia",
+      "guion": null,
+      "videoId": null,
+      "referente": null,
+      "porQue": "ranura vacía antes que pieza mala",
+      "bloqueo": "revisor"
+    },
+    {
+      "fecha": "2027-01-01",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": null,
+      "tema": "VACÍA (candidatas rechazadas en contenido/reserva/)",
+      "tipo": "evergreen",
+      "serie": null,
+      "contingencia": null,
+      "estado": "vacia",
+      "guion": null,
+      "videoId": null,
+      "referente": null,
+      "porQue": "ranura vacía antes que pieza mala",
+      "bloqueo": "revisor"
+    },
+    {
+      "fecha": "2027-01-02",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": null,
+      "tema": "VACÍA (candidatas rechazadas en contenido/reserva/)",
+      "tipo": "evergreen",
+      "serie": null,
+      "contingencia": null,
+      "estado": "vacia",
+      "guion": null,
+      "videoId": null,
+      "referente": null,
+      "porQue": "ranura vacía antes que pieza mala",
+      "bloqueo": "revisor"
     }
   ]
 }

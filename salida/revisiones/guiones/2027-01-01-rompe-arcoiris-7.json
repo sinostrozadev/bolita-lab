@@ -1,0 +1,13 @@
+{
+  "id": "2027-01-01-rompe-arcoiris-7",
+  "promedio": 3.57,
+  "puntajes": {"gancho": 4, "claridad": 4, "creatividad": 2, "no_amontonado": 4, "sorpresa": 3, "comentario": 4, "referente": 4},
+  "bloqueantes": {"B1": false, "B2": false, "B3": false, "B4": false, "B5": false, "B6": false, "B7": false, "B8": false, "B9": true},
+  "aprobado": false,
+  "cambios": [
+    "B9: forma ladrillos + paleta arcoiris + 7 capas + vidas [1,3,9,27,81,243,729] + danos + ladrillos [3,4,5,5,6,7,7] + velocidades son identicos a la pieza ya programada 2026-12-25-1800-rompe-arcoiris-7 (semilla 815, giro 0.3). Solo cambian semilla (1319), giro (0.45) y el tema del titulo (Navidad -> Año Nuevo): contenido reutilizado a ojos de YouTube.",
+    "Cambiar algo visible de verdad: otra forma (espiral/anillos), o otra paleta (neon/hielo/fuego), o otro numero de capas (5/6) con otra escala de vidas (p.ej. 2,6,18,54,162,486,729 o 1,4,16,64,256,1024) y otro conteo de ladrillos; no basta semilla+giro.",
+    "Ojo: salida/trabajo ya tiene 2027-01-03-rompe-arcoiris-6 y -5 (misma paleta); evitar triplicar arcoiris en la semana.",
+    "Mantener titulo (53 car., cumple lo que promete) y tema Año Nuevo si se rehace con otra combinacion; ajustar 'rainbow/7 layers' al nuevo contenido."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "2027-01-01-dobla-hexagono-fuego",
+  "promedio": 3.71,
+  "puntajes": {"gancho": 4, "claridad": 4, "creatividad": 3, "no_amontonado": 4, "sorpresa": 4, "comentario": 3, "parecido_referente": 4},
+  "bloqueantes": {"B1": false, "B2": false, "B3": false, "B4": false, "B5": false, "B6": false, "B7": false, "B8": false, "B9": true},
+  "aprobado": false,
+  "cambios": [
+    "B9: forma hexagono + paleta fuego + radio 64 + achique 0.86 + x2 son idénticos a la pieza ya publicada j9LFNstT7iQ (2026-12-10, semilla 8, 2.104 vistas). Solo cambian la semilla (8 -> 131, trayectorias) y la tonica (57 -> 60, solo audible); a ojo es el mismo video y el título solo añade 'fire'. Cambiar forma o paleta a una combinación no publicada (p. ej. cuadrado/circulo/octogono con arcoiris, o hexagono con una paleta aún no usada) y/o variar radio/achique, manteniendo semilla nueva.",
+    "Comentario (3): la descripción no pide nada concreto; añadir una pregunta de adivinanza (p. ej. 'comenta en qué segundo se llena') en la descripción/localización.",
+    "Si se mantiene hexágono fuego, dejar la ranura vacía o reservar la pieza en contenido/reserva/ hasta que haya variación visible."
+  ]
+}

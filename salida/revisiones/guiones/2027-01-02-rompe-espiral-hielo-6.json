@@ -1,0 +1,13 @@
+{
+  "id": "2027-01-02-rompe-espiral-hielo-6",
+  "promedio": 3.0,
+  "puntajes": {"gancho": 3, "claridad": 3, "creatividad": 2, "no_amontonado": 4, "sorpresa": 3, "comentario": 4, "referente": 3},
+  "bloqueantes": {"B1": false, "B2": false, "B3": false, "B4": false, "B5": false, "B6": false, "B7": false, "B8": false, "B9": true},
+  "aprobado": false,
+  "cambios": [
+    "B9: es la fusion de dos piezas ya publicadas. Forma espiral + hielo + 6 capas + ladrillos [4,5,5,6,...] = espiral hielo de 294 (17-12, titulo 'Can the ball escape the ice spiral?'). Vidas [2,9,27,81,243,729], danos, ladrillos [4,5,5,6,7,7] y velocidades de la receta = identicos a rompe-hielo-6b (semilla 913, 26-12, 'guess the second'). Solo cambian semilla (1327) y giro (0,5 vs 0,55): no hay variacion visible nueva.",
+    "Titulo y descripcion repiten la pregunta de 'guess the second it breaks out' (6b) y el sujeto 'ice spiral' (294); no aporta tema nuevo.",
+    "Cambiar al menos dos ejes visibles: otra paleta (neon/arcoiris) o numero de capas distinto (5 u 8) con otra progresion de vidas, o gancho/tema distinto (p. ej. cuenta regresiva); y no combinar paleta+forma de una publicada con vidas de otra.",
+    "Si no hay variante genuina, dejar la ranura vacia (plan B: reserva con fecha en docs/PLAN-SEMANAL.md)."
+  ]
+}

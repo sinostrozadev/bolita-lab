@@ -1,0 +1,60 @@
+{
+  "plantilla": "rompe",
+  "id": "2026-12-30-rompe-fuego-6",
+  "titulo": "6 walls of fire: can the ball burn through? 🔥💥",
+  "descripcion": "A ball trapped inside layers of bricks. Every hit takes life off a brick. Guess the second it breaks out in the comments!",
+  "hashtags": [
+    "#satisfying",
+    "#simulation",
+    "#asmr",
+    "#bouncingball",
+    "#shorts"
+  ],
+  "localizaciones": {
+    "es": {
+      "titulo": "6 muros de fuego: ¿la bola los atraviesa? 🔥💥",
+      "descripcion": "Una bola atrapada entre capas de ladrillos. Cada golpe le quita vida a un ladrillo. ¡Adivina en comentarios el segundo en que sale!"
+    }
+  },
+  "props": {
+    "id": "2026-12-30-rompe-fuego-6",
+    "texto": "Guess the escape second",
+    "forma": "ladrillos",
+    "paleta": "fuego",
+    "capas": 6,
+    "vidas": [
+      2,
+      9,
+      27,
+      81,
+      243,
+      729
+    ],
+    "danos": [
+      1,
+      3,
+      9,
+      27,
+      81,
+      243
+    ],
+    "ladrillos": [
+      4,
+      5,
+      5,
+      6,
+      7,
+      7
+    ],
+    "velocidades": [
+      1200,
+      1550,
+      1950,
+      2450,
+      3050,
+      3700
+    ],
+    "giro": 0.4,
+    "semilla": 1459
+  }
+}

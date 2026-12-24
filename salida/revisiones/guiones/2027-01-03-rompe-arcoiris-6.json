@@ -1,0 +1,15 @@
+{
+  "id": "2027-01-03-rompe-arcoiris-6",
+  "promedio": 4.0,
+  "puntajes": {"gancho": 4, "claridad": 4, "creatividad": 4, "no_amontonado": 4, "sorpresa": 4, "comentario": 4, "referente": 4},
+  "bloqueantes": {"B1": false, "B2": false, "B3": false, "B4": false, "B5": false, "B6": false, "B7": false, "B8": false, "B9": false},
+  "aprobado": true,
+  "motivos": [
+    "Sin bloqueantes: titulo EN 56 car., 6 capas arcoiris = lo que se ve; semilla 1471 y titulo no estan en usados; ritmo 22,1 s / 4,57 golpes/s sin avisos; espiral+arcoiris+6 capas sin duplicado.",
+    "Sim verificado: cruces de capa a 1,3 / 3,8 / 7,6 / 18,2 / 19,5 / 21,7 s (escape f1301 de 1325). Capa 4 (vida 243) es el aguante de ~10,6 s y luego caen la capa 5 (81) en 1,3 s y la ultima (729, ladrillo de 486 aun entero) en 2,2 s: rafaga final con dos cruces en los ultimos ~3,5 s. Hay vuelco, moderado (el escape sigue siendo el desenlace esperable; sin casi-fallo)."
+  ],
+  "cambios": [],
+  "ronda": 2,
+  "revisor": "sonnet",
+  "fecha": "2026-12-24"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-31-dobla-circulo-arcoiris",
+  "promedio": 4.0,
+  "puntajes": {"gancho": 4, "claridad": 4, "creatividad": 3, "no_amontonado": 4, "sorpresa": 4, "comentario": 5, "referente": 4},
+  "bloqueantes": {"B1": false, "B2": false, "B3": false, "B4": false, "B5": false, "B6": false, "B7": false, "B8": false, "B9": false},
+  "aprobado": true,
+  "cambios": [
+    "B3 resuelto: titulo EN/ES describe lo que pasa (cada rebote duplica, revienta el anillo), <= 70 caracteres, no esta en usados.txt; 'burst' coherente con frameEstallido 1299",
+    "Comentario 5: descripcion pide adivinar el segundo exacto en que revienta; en el sim revienta en 21,65 s de 22,9 s, asi que la apuesta es verificable",
+    "Sorpresa 4: dobla no tiene capas (cruces N/A); el vuelco es el estallido en el frame 1299 (1,3 s antes del final) tras un llenado casi lineal (801 de 800 bolas), sin tocar velocidades; vuelco moderado, no gran giro",
+    "Creatividad 3 sin cambio: solo varian forma/paleta respecto a circulo-neon y hexagono-arcoiris (semilla 127 / tonica 69 no usadas); es la receta, no se critica; ritmo-viral OK (22,9 s, 37,25 divisiones/s)"
+  ],
+  "ronda": 2
+}
