@@ -1,0 +1,37 @@
+{
+ "id": "2027-01-01-bola-bucle-danubio-azul",
+ "canal": "bolita-lab",
+ "promedio": 4.0,
+ "puntajes": {
+  "gancho": 4,
+  "claridad": 5,
+  "creatividad": 3,
+  "no_amontonado": 5,
+  "sorpresa": 3,
+  "comentario": 4,
+  "parecido_referente": 4
+ },
+ "bloqueantes": {
+  "B1": false,
+  "B2": false,
+  "B3": false,
+  "B4": false,
+  "B5": false,
+  "B6": false,
+  "B7": false,
+  "B8": false,
+  "B9": false
+ },
+ "aprobado": true,
+ "motivos": [
+  "Ronda 2, re-simulada: 36/36 notas iguales a la voz superior del MIDI y a la sim (sin desfases), 19,2 s; sin acompañamiento, así que desaparece el bajo a contratiempo; CTA, descripción y comentario en masculino.",
+  "Aprobada justa (4,0): misma mecánica que los demás bucles.",
+  "Sigue habiendo dos bucles el 01-01 (12:00 y 18:00) y las decisiones del 14, 17 y 24-12 dicen 'sin bucles' (no puntúa)."
+ ],
+ "cambios": [
+  "Registrar en docs/DECISIONES.md por qué vuelve el bucle antes de programar."
+ ],
+ "revisor": "sonnet",
+ "fecha": "2026-12-27",
+ "ronda": 2
+}

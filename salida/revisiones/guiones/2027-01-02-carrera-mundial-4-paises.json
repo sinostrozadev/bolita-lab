@@ -1,0 +1,38 @@
+{
+ "id": "2027-01-02-carrera-mundial-4-paises",
+ "canal": "bolita-lab",
+ "promedio": 4.14,
+ "puntajes": {
+  "gancho": 4,
+  "claridad": 5,
+  "creatividad": 4,
+  "no_amontonado": 4,
+  "sorpresa": 5,
+  "comentario": 4,
+  "parecido_referente": 3
+ },
+ "bloqueantes": {
+  "B1": false,
+  "B2": false,
+  "B3": false,
+  "B4": false,
+  "B5": false,
+  "B6": false,
+  "B7": false,
+  "B8": false,
+  "B9": false
+ },
+ "aprobado": true,
+ "motivos": [
+  "Ronda 2, re-simulada: mismo resultado (semilla 3689922179): Argentina de 4.ª a 1.ª a los 15,1 s, gana por 0,09 s; video 21,8 s; 'Mira bien el final' es cierto.",
+  "B3 resuelto: la descripción y el comentario dicen que el Mundial sale hoy a las 19:00. Las 10 carreras del torneo existen en public/sim.",
+  "Aprobación CONDICIONADA: programar solo si el largo está verificado (privado + publishAt 2027-01-02 19:00 Chile). Hoy no lo está: el guion sigue en contenido/largos, sin registro de subida, sin carátula ni veredicto de revisor.",
+  "B2 no bloquea (variante 'remontada', formato 17). El formato ha rendido poco (se queda 19–35 %)."
+ ],
+ "cambios": [
+  "Antes de programar el Short, verificar por API el publishAt del largo; si no hay largo, quitar su mención de descripción y comentario y volver a revisar."
+ ],
+ "revisor": "sonnet",
+ "fecha": "2026-12-27",
+ "ronda": 2
+}
