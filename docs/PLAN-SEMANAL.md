@@ -23,9 +23,9 @@ Lectura (mediana 1.321 de 18 Shorts públicos 10→21-12 con ≥ 48 h; 2× = 2.6
 | jue 2026-12-31 | 18:00 | dobla | Dobla · círculo arcoíris ×2, Nochevieja (EN) | 127 | 3,7→4,0 (r2) | en contenido/semana, sube la nube |
 | vie 2027-01-01 | 12:00 | bola-bucle | «¿Qué canción toca la bolita?» · Auld Lang Syne (ES) | — | 4,0 | programado ✓ `yh3VCE5AH68` |
 | vie 2027-01-01 | 18:00 | bola-bucle | «¿Qué vals toca la bolita?» · El Danubio azul (ES) | — | 3,57→4,0 (r2) | programado ✓ `61cz14e_OEc` |
-| sáb 2027-01-02 | 12:00 | dobla | Dobla · octógono neón ×2 (EN) | 137 | 4,0 | en contenido/semana, sube la nube |
+| sáb 2027-01-02 | 12:00 | dobla | Dobla · octógono neón ×2 (EN) | 137 | 4,0 | programado ✓ `tnFEY_I0M0o` |
 | sáb 2027-01-02 | 18:00 | carrera | «¿España, Argentina, México o Perú?» · embudo del largo (ES) | 7 | 4,14 (r2) | se encola solo con el largo verificado |
-| sáb 2027-01-02 | 19:00 | torneo | **Largo** · «MUNDIAL de bolitas 🏆 Carrera de 16 países: ¿gana el tuyo?» · 10:10 | 21 | ver DECISIONES 27-12 | `producir-torneo.yml` |
+| sáb 2027-01-02 | 19:00 | torneo | **Largo** · «MUNDIAL de bolitas 🏆 Carrera de 16 países: ¿gana el tuyo?» · 10:13 | 21 | 4,14 (r3) | programado ✓ `isKKZw8fsxQ` (carátula provisional) |
 | dom 2027-01-03 | 12:00 | rompe | Rompe · espiral arcoíris 6 capas (EN) | 1471 | 3,86→4,0 (r2) | en contenido/semana, sube la nube |
 | dom 2027-01-03 | 18:00 | dobla | Dobla · cuadrado neón ×2 (EN) | 149 | 4,0 | en contenido/semana, sube la nube |
 
@@ -1875,9 +1875,9 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
       "tipo": "evergreen",
       "serie": null,
       "contingencia": null,
-      "estado": "en-contenido-semana",
+      "estado": "programado",
       "guion": "contenido/semana/2026-12-28-1800-rompe-espiral-neon-6.json",
-      "videoId": null,
+      "videoId": "ctUpsdEdYQM",
       "referente": "rompe hielo / dobla ×2 (2× la mediana)",
       "porQue": "ritual jue 24-12, semilla 1409; la nube lo sube",
       "bloqueo": null
@@ -1891,9 +1891,9 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
       "tipo": "evergreen",
       "serie": null,
       "contingencia": null,
-      "estado": "en-contenido-semana",
+      "estado": "programado",
       "guion": "contenido/semana/2026-12-29-1800-dobla-cuadrado-fuego.json",
-      "videoId": null,
+      "videoId": "3VXKXbT8RwY",
       "referente": "rompe hielo / dobla ×2 (2× la mediana)",
       "porQue": "ritual jue 24-12, semilla 113; la nube lo sube",
       "bloqueo": null
@@ -1907,9 +1907,9 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
       "tipo": "evergreen",
       "serie": null,
       "contingencia": null,
-      "estado": "en-contenido-semana",
+      "estado": "programado",
       "guion": "contenido/semana/2026-12-31-1800-dobla-circulo-arcoiris.json",
-      "videoId": null,
+      "videoId": "QvFxOVpRulw",
       "referente": "rompe hielo / dobla ×2 (2× la mediana)",
       "porQue": "ritual jue 24-12, semilla 127; la nube lo sube",
       "bloqueo": null
@@ -1923,9 +1923,9 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
       "tipo": "evergreen",
       "serie": null,
       "contingencia": null,
-      "estado": "en-contenido-semana",
+      "estado": "programado",
       "guion": "contenido/semana/2027-01-02-1200-dobla-octogono-neon.json",
-      "videoId": null,
+      "videoId": "tnFEY_I0M0o",
       "referente": "rompe hielo / dobla ×2 (2× la mediana)",
       "porQue": "ritual jue 24-12, semilla 137; la nube lo sube",
       "bloqueo": null
@@ -1939,9 +1939,9 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
       "tipo": "evergreen",
       "serie": null,
       "contingencia": null,
-      "estado": "en-contenido-semana",
+      "estado": "programado",
       "guion": "contenido/semana/2027-01-03-1200-rompe-arcoiris-6.json",
-      "videoId": null,
+      "videoId": "aywD8Mhc6Y8",
       "referente": "rompe hielo / dobla ×2 (2× la mediana)",
       "porQue": "ritual jue 24-12, semilla 1471; la nube lo sube",
       "bloqueo": null
@@ -1955,9 +1955,9 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
       "tipo": "evergreen",
       "serie": null,
       "contingencia": null,
-      "estado": "en-contenido-semana",
+      "estado": "programado",
       "guion": "contenido/semana/2027-01-03-1800-dobla-cuadrado-neon.json",
-      "videoId": null,
+      "videoId": "omVdUFtnsrg",
       "referente": "rompe hielo / dobla ×2 (2× la mediana)",
       "porQue": "ritual jue 24-12, semilla 149; la nube lo sube",
       "bloqueo": null
@@ -2014,17 +2014,33 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
       "fecha": "2027-01-02",
       "hora": "18:00",
       "formato": "short",
-      "plantilla": null,
-      "tema": "VACÍA (candidatas rechazadas en contenido/reserva/)",
+      "plantilla": "carrera",
+      "tema": "Carrera · ¿España, Argentina, México o Perú? (embudo del largo)",
       "tipo": "evergreen",
       "serie": null,
       "contingencia": null,
-      "estado": "vacia",
-      "guion": null,
+      "estado": "en-contenido-semana",
+      "guion": "contenido/semana/2027-01-02-1800-carrera-mundial-4-paises.json",
       "videoId": null,
       "referente": null,
-      "porQue": "ranura vacía antes que pieza mala",
-      "bloqueo": "revisor"
+      "porQue": "embudo del largo Mundial",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2027-01-02",
+      "hora": "19:00",
+      "formato": "largo",
+      "plantilla": "torneo",
+      "tema": "MUNDIAL de bolitas: carrera de 16 países",
+      "tipo": "evergreen",
+      "serie": null,
+      "contingencia": null,
+      "estado": "programado",
+      "guion": "contenido/semana/2027-01-02-1900-torneo-mundial.json",
+      "videoId": "isKKZw8fsxQ",
+      "referente": null,
+      "porQue": "segundo torneo: el primero es el largo con más vistas del canal",
+      "bloqueo": null
     }
   ]
 }
