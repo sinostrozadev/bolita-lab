@@ -16,7 +16,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { semillaDesde } from '../src/lib/azar';
 import type { TipoSeccion } from '../src/plantillas/carrera/tipos';
-import { GuionTorneo, NOMBRE_RONDA, T_TORNEO, type CarreraTorneo, type PlanTorneo, type Ronda, type SegmentoTorneo } from '../src/plantillas/torneo/guion';
+import { GuionTorneo, NOMBRE_RONDA, tiemposTorneo, type CarreraTorneo, type PlanTorneo, type Ronda, type SegmentoTorneo } from '../src/plantillas/torneo/guion';
 import type { GuionCarrera } from '../src/plantillas/carrera/guion';
 import type { SimulacionCarrera } from '../src/plantillas/carrera/tipos';
 import { prepararSimulacion, type Lienzo } from './simular-carrera.mjs';
@@ -115,6 +115,7 @@ const leerGuion = (ruta: string): GuionTorneo => {
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 export const prepararTorneo = (g: GuionTorneo, { soloPlan = false } = {}) => {
+  const T_TORNEO = tiemposTorneo(g);
   const base = g.semilla ?? semillaDesde(g.id);
   const colores = g.participantes.map((_, i) => colorDe(i));
   const carreras: CarreraTorneo[] = [];
@@ -175,7 +176,8 @@ export const prepararTorneo = (g: GuionTorneo, { soloPlan = false } = {}) => {
     tercero: 'Por el tercer puesto',
     final: 'La gran final',
   };
-  capitulos.push({ seg: 0, titulo: `Los 16 ${g.tema} y la llave` });
+  // Capítulos de < 10 s anulan todos los de YouTube: con la portada rápida (5,5 s) el primero abarca los octavos.
+  capitulos.push({ seg: 0, titulo: g.rapido ? `Los 16 ${g.tema} y los octavos: pasan 2 por carrera` : `Los 16 ${g.tema} y la llave` });
   poner({ tipo: 'portada', dur: T_TORNEO.portada });
   let rondaActual: Ronda | null = null;
   carreras.forEach((c, k) => {
@@ -183,7 +185,7 @@ export const prepararTorneo = (g: GuionTorneo, { soloPlan = false } = {}) => {
       rondaActual = c.ronda;
       if (k > 0) midrolls.push(t / FPS);
       if (c.ronda === 'semis') poner({ tipo: 'votacion', dur: T_TORNEO.votacion });
-      capitulos.push({ seg: t / FPS, titulo: tituloCap[c.ronda] });
+      if (!(g.rapido && k === 0)) capitulos.push({ seg: t / FPS, titulo: tituloCap[c.ronda] });
       poner({ tipo: 'ronda', dur: T_TORNEO.ronda, ronda: c.ronda });
     }
     poner({ tipo: 'presenta', dur: T_TORNEO.presenta, carrera: k });
@@ -263,7 +265,7 @@ export const prepararTorneo = (g: GuionTorneo, { soloPlan = false } = {}) => {
           pad(t0 + 0.6, dur - 0.6, 0.05);
           for (let b = 0.6; b < dur - 0.3; b += 0.5) ambos((p) => bombo(p, t0 + b, b % 1 < 0.01 ? 0.22 : 0.12));
           // tic por cada bandera que entra (la portada las presenta de a una entre 1,2 y 5,2 s)
-          for (let i = 0; i < 16; i++) tic(t0 + 1.2 + i * 0.25, 1500 + i * 40);
+          for (let i = 0; i < 16; i++) tic(t0 + (g.rapido ? 0.3 + i * 0.1 : 1.2 + i * 0.25), 1500 + i * 40);
           break;
         }
         case 'ronda': whoosh(t0); impacto(t0 + 0.4, 0.6); pad(t0 + 0.4, dur - 0.4, 0.045); break;

@@ -39,6 +39,8 @@ export const GuionTorneo = z.object({
   musica: z.object({
     octavos: z.string().optional(), cuartos: z.string().optional(), semis: z.string().optional(), final: z.string().optional(),
   }).optional(),
+  /** Interludios cortos (2026-12-27): la 1.ª carrera parte a los ~10 s en vez de 16,5 s (el torneo 1 perdió el 40 % antes del 0:50). */
+  rapido: z.boolean().optional(),
   /** Lo fija preparar desde el plan. */
   duracionFrames: z.number().int().positive().optional(),
 });
@@ -118,3 +120,7 @@ export const T_TORNEO = {
   campeon: 720,
   cierre: 360,
 } as const;
+
+/** Variante `rapido`: sin la llave vacía en la portada y con carteles, presentaciones y resultados más cortos. */
+export const T_TORNEO_RAPIDO = { ...T_TORNEO, portada: 165, ronda: 60, presenta: 75, resultado: 150 } as const;
+export const tiemposTorneo = (g: Pick<GuionTorneo, 'rapido'>) => (g.rapido ? T_TORNEO_RAPIDO : T_TORNEO);

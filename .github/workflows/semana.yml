@@ -2,7 +2,7 @@
 # y despacha el render + subida de cada pieza que falte (producir-viral.yml para rompe/dobla, producir-paredes.yml para paredes
 # (Godot), producir.yml para el resto de Shorts).
 # Los largos de Bolita: paredes-largo va por producir-paredes-largo.yml (render ~1 h, sube con la carátula GPT si está y si no con
-# la provisional; cuando llega contenido/caratulas/<clave>.png se despacha la pasada de carátula). Los demás largos: sesión local.
+# la provisional; cuando llega contenido/caratulas/<clave>.png se despacha la pasada de carátula) y torneo igual, por producir-torneo.yml. Los demás largos: sesión local.
 # Interruptor: la variable de repo BOLITA_SUBIR_API = 1 (todo) o prueba (1 pieza hasta la 1.ª subida verificada); si no, SOLO lista.
 #   Encender:  gh api -X POST repos/sinostrozadev/bolita-lab/actions/variables -f name=BOLITA_SUBIR_API -f value=1
 #   Apagar:    gh api -X PATCH repos/sinostrozadev/bolita-lab/actions/variables/BOLITA_SUBIR_API -f value=0
@@ -51,7 +51,7 @@ jobs:
       - name: Despachar lo que falte
         run: |
           set -euo pipefail
-          for w in producir.yml producir-viral.yml producir-paredes.yml producir-paredes-largo.yml; do
+          for w in producir.yml producir-viral.yml producir-paredes.yml producir-paredes-largo.yml producir-torneo.yml; do
             gh run list -R "$GITHUB_REPOSITORY" -w "$w" -L 100 --json displayTitle,status,conclusion,createdAt
           done | jq -s 'add' > runs.json
           desde=$(date -u -d '24 hours ago' +%FT%TZ)
@@ -69,13 +69,13 @@ jobs:
             clave=$(jq -r .clave <<<"$p"); ruta=$(jq -r .ruta <<<"$p"); tipo=$(jq -r .tipo <<<"$p")
             estado=$(jq -r .estado <<<"$p"); ranura=$(jq -r .ranura <<<"$p"); caratula=$(jq -r .caratula <<<"$p")
             plantilla=$(jq -r .plantilla <<<"$p")
-            if [ "$estado" = subida ] && [ "$plantilla" = paredes-largo ] && [ "$caratula" = true ] && [ "$ACTIVO" = true ]; then
+            if [ "$estado" = subida ] && [[ "$plantilla" = paredes-largo || "$plantilla" = torneo ]] && [ "$caratula" = true ] && [ "$ACTIVO" = true ]; then
               # largo de paredes ya subido (con la provisional) y llegó la carátula GPT → pasada de carátula, una vez
               reg="salida/subidas/$(echo "$clave" | sed 's/[^A-Za-z0-9_.-]/_/g').json"
               puesta=$(jq -r '.caratula.ruta // ""' "$reg" 2>/dev/null || true)
               enCursoC=$(jq --arg r "$ruta" '[.[] | select((.displayTitle | contains($r)) and (.status != "completed"))] | length' runs.json)
               if [[ "$puesta" != contenido/caratulas/"$clave".* ]] && [ "$enCursoC" -eq 0 ]; then
-                gh workflow run producir-paredes-largo.yml -R "$GITHUB_REPOSITORY" --ref master -f guion="$ruta" -f solo_caratula=true
+                gh workflow run "producir-$plantilla.yml" -R "$GITHUB_REPOSITORY" --ref master -f guion="$ruta" -f solo_caratula=true
                 resumen "- 🖼 $clave: carátula GPT → pasada de carátula despachada"
               fi
               continue
@@ -90,11 +90,12 @@ jobs:
             fallos=$(jq --arg r "$ruta" --arg d "$desde" '[.[] | select((.displayTitle | contains($r)) and .conclusion == "failure" and .createdAt > $d)] | length' runs.json)
             if [ "$enCurso" -gt 0 ]; then resumen "- … $clave: run en curso"; continue; fi
             if [ "$fallos" -ge 2 ]; then resumen "- ✗ $clave: falló $fallos veces en 24 h; no se reintenta (ver los runs)"; alarma=1; continue; fi
-            if [ "$tipo" = largo ] && [ "$plantilla" != paredes-largo ]; then resumen "- ⏸ $clave: largo de Bolita (sin render en la nube todavía): lo produce la sesión local"; continue; fi
+            if [ "$tipo" = largo ] && [ "$plantilla" != paredes-largo ] && [ "$plantilla" != torneo ]; then resumen "- ⏸ $clave: largo de Bolita (sin render en la nube todavía): lo produce la sesión local"; continue; fi
             if [ "$ACTIVO" != true ]; then resumen "- ○ $clave ($tipo, $ranura): pendiente; interruptor apagado, no se despacha"; continue; fi
             if [ "$despachados" -ge "$MAX_DESPACHOS" ]; then resumen "- ○ $clave: pendiente (tope de la corrida; va en la próxima)"; continue; fi
             case "$plantilla" in
               paredes-largo) gh workflow run producir-paredes-largo.yml -R "$GITHUB_REPOSITORY" --ref master -f guion="$ruta" -f subir=true ;;
+              torneo) gh workflow run producir-torneo.yml -R "$GITHUB_REPOSITORY" --ref master -f guion="$ruta" -f subir=true ;;
               rompe|dobla) gh workflow run producir-viral.yml -R "$GITHUB_REPOSITORY" --ref master -f guion="$ruta" -f subir=true ;;
               paredes) gh workflow run producir-paredes.yml -R "$GITHUB_REPOSITORY" --ref master -f guion="$ruta" -f subir=true ;;
               *) gh workflow run producir.yml -R "$GITHUB_REPOSITORY" --ref master -f guion="$ruta" -f subir=true ;;

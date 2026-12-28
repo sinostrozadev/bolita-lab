@@ -199,7 +199,8 @@ const Portada: React.FC<{ ctx: Ctx; dur: number }> = ({ ctx, dur }) => {
   const { fps } = useVideoConfig();
   const t = spring({ frame, fps, config: { damping: 11, stiffness: 120 } });
   // 0–6 s: título + los 16 (entran de a uno entre 1,2 y 5,2 s) + pregunta; 6,5 s → la llave vacía.
-  const aLlave = interpolate(frame, [195, 215], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const rapido = !!ctx.g.rapido; // rápida: los 16 entran entre 0,3 y 1,9 s, pregunta a los 2,3 s y sin llave vacía
+  const aLlave = rapido ? 0 : interpolate(frame, [195, 215], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const salida = interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   return (
     <AbsoluteFill style={{ opacity: salida }}>
@@ -213,7 +214,7 @@ const Portada: React.FC<{ ctx: Ctx; dur: number }> = ({ ctx, dur }) => {
         </div>
         <div style={{ position: 'absolute', top: 390, left: 110, width: W - 220, display: 'grid', gridTemplateColumns: 'repeat(8, 1fr)', rowGap: 34 }}>
           {ctx.g.participantes.map((_, i) => {
-            const e = spring({ frame: frame - 36 - i * 7.5, fps, config: { damping: 10, stiffness: 180 } });
+            const e = spring({ frame: rapido ? frame - 9 - i * 3 : frame - 36 - i * 7.5, fps, config: { damping: 10, stiffness: 180 } });
             return (
               <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, opacity: Math.min(1, e * 1.5), transform: `scale(${0.4 + 0.6 * e})` }}>
                 <Bolita ctx={ctx} i={i} tam={118} />
@@ -224,7 +225,7 @@ const Portada: React.FC<{ ctx: Ctx; dur: number }> = ({ ctx, dur }) => {
         </div>
         <div style={{
           position: 'absolute', bottom: 70, width: W, textAlign: 'center', fontFamily: TIPO.display, fontWeight: 800, fontSize: 62, color: PALETA.tinta,
-          opacity: interpolate(frame, [160, 175], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }),
+          opacity: interpolate(frame, rapido ? [68, 78] : [160, 175], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }),
         }}>{ctx.g.pregunta ?? `¿Quién gana? Comenta tu favorito 👇`}</div>
       </AbsoluteFill>
       <AbsoluteFill style={{ opacity: aLlave }}>

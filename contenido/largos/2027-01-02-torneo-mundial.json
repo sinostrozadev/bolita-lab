@@ -1,0 +1,146 @@
+{
+ "plantilla": "torneo",
+ "id": "2027-01-02-torneo-mundial",
+ "tipo": "largo",
+ "titulo": "MUNDIAL de bolitas 🏆 Carrera de 16 países: ¿gana el tuyo?",
+ "props": {
+  "id": "2027-01-02-torneo-mundial",
+  "titulo": "MUNDIAL DE BOLITAS",
+  "subtitulo": "16 países del mundo · 1 campeón",
+  "tema": "países",
+  "pregunta": "¿Quién gana? Comenta tu país 👇",
+  "participantes": [
+   {
+    "etiqueta": "ARGENTINA",
+    "icono": {
+     "tipo": "emoji",
+     "valor": "🇦🇷"
+    }
+   },
+   {
+    "etiqueta": "FRANCIA",
+    "icono": {
+     "tipo": "emoji",
+     "valor": "🇫🇷"
+    }
+   },
+   {
+    "etiqueta": "CHILE",
+    "icono": {
+     "tipo": "emoji",
+     "valor": "🇨🇱"
+    }
+   },
+   {
+    "etiqueta": "JAPÓN",
+    "icono": {
+     "tipo": "emoji",
+     "valor": "🇯🇵"
+    }
+   },
+   {
+    "etiqueta": "BRASIL",
+    "icono": {
+     "tipo": "emoji",
+     "valor": "🇧🇷"
+    }
+   },
+   {
+    "etiqueta": "ALEMANIA",
+    "icono": {
+     "tipo": "emoji",
+     "valor": "🇩🇪"
+    }
+   },
+   {
+    "etiqueta": "MÉXICO",
+    "icono": {
+     "tipo": "emoji",
+     "valor": "🇲🇽"
+    }
+   },
+   {
+    "etiqueta": "MARRUECOS",
+    "icono": {
+     "tipo": "emoji",
+     "valor": "🇲🇦"
+    }
+   },
+   {
+    "etiqueta": "ESPAÑA",
+    "icono": {
+     "tipo": "emoji",
+     "valor": "🇪🇸"
+    }
+   },
+   {
+    "etiqueta": "COLOMBIA",
+    "icono": {
+     "tipo": "emoji",
+     "valor": "🇨🇴"
+    }
+   },
+   {
+    "etiqueta": "ITALIA",
+    "icono": {
+     "tipo": "emoji",
+     "valor": "🇮🇹"
+    }
+   },
+   {
+    "etiqueta": "COREA DEL SUR",
+    "icono": {
+     "tipo": "emoji",
+     "valor": "🇰🇷"
+    }
+   },
+   {
+    "etiqueta": "PERÚ",
+    "icono": {
+     "tipo": "emoji",
+     "valor": "🇵🇪"
+    }
+   },
+   {
+    "etiqueta": "PORTUGAL",
+    "icono": {
+     "tipo": "emoji",
+     "valor": "🇵🇹"
+    }
+   },
+   {
+    "etiqueta": "URUGUAY",
+    "icono": {
+     "tipo": "emoji",
+     "valor": "🇺🇾"
+    }
+   },
+   {
+    "etiqueta": "EE. UU.",
+    "icono": {
+     "tipo": "emoji",
+     "valor": "🇺🇸"
+    }
+   }
+  ],
+  "semilla": 42,
+  "musica": {
+   "final": "oda-alegria"
+  },
+  "rapido": true
+ },
+ "descripcion": "16 países de cuatro continentes, 4 rondas y 10 carreras de bolitas con molinos, portales, trampolines, túneles y bloques que se rompen. Comenta tu país antes de la primera carrera 👇\n\nGrupo A: Argentina, Francia, Chile y Japón\nGrupo B: Brasil, Alemania, México y Marruecos\nGrupo C: España, Colombia, Italia y Corea del Sur\nGrupo D: Perú, Portugal, Uruguay y Estados Unidos\n\n{CAPITULOS}\n\nCómo funciona: en octavos corren 4 carreras de 4 y pasan las 2 primeras; en cuartos, 2 carreras de 4; semifinales, tercer puesto y final son duelos 1 contra 1. Cada carrera tiene su propia pista.\n\nEl resultado sale de una simulación física por computador (gravedad, choques y rebotes): ningún país tiene ventaja.\n\n¿Qué país falta para el próximo mundial? Déjalo en los comentarios.\nSimulación y sonido hechos en Bolita Lab; en la final suena la Oda a la alegría (Beethoven, dominio público), en arreglo propio. Banderas: Noto Color Emoji (licencia OFL).",
+ "hashtags": [
+  "#carreradebolitas",
+  "#paises",
+  "#marblerace",
+  "#bolitas",
+  "#simulacion"
+ ],
+ "idioma": "es",
+ "categoria": "24",
+ "contieneSintetico": false,
+ "_sintetico": "animación evidente hecha por código, sin personas ni lugares realistas ni voz",
+ "_semilla": "elegida entre 12 por el final más apretado (0,17 s), sin mirar quién gana",
+ "_porQue": "Torneo 1 (ifYaoZV1jlU) es el mejor largo del canal por vistas (956) y por retención (23 %, 2:27); subió a 98/80/69 vistas por día el 23–25 dic desde sugeridos de mundiales de países. Variación: 12 de los países cambian de grupo o son nuevos (8 no estaban), pistas y semilla nuevas, arranque rápido (1.ª carrera a los 10 s), final con otra música."
+}
