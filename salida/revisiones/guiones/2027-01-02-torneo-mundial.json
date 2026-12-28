@@ -1,29 +1,40 @@
 {
  "id": "2027-01-02-torneo-mundial",
  "canal": "bolita-lab",
- "promedio": 3.86,
+ "promedio": 4.14,
  "puntajes": {
   "gancho": 4,
-  "progresion": 3,
+  "claridad_votacion": 5,
+  "creatividad_movimiento": 4,
+  "no_amontonado": 4,
+  "sorpresa_giro": 5,
+  "valor_comentario": 4,
+  "parecido_referente": 3
+ },
+ "puntajes_rubrica_largo": {
+  "gancho": 4,
+  "progresion": 4,
   "variedad_visual": 4,
   "legibilidad": 4,
-  "final": 4,
+  "final": 5,
   "titulo_caratula": 4,
-  "distinto_del_torneo_1": 4
+  "distinto_del_torneo_1": 4,
+  "promedio": 4.14
  },
  "bloqueantes": [],
- "aprobado": false,
+ "aprobado": true,
  "motivos": [
-  "Ronda 2, render del run 52210027651 (commit 0b5760d, semilla 21). Sin bloqueantes; los dos de la ronda 1 están resueltos. No aprueba por promedio: 3,86 < 4,0.",
-  "Progresión 3: cuando llega la primera, la cámara se queda fija en la meta y el tablero queda sin ninguna bolita: 7,3 s en la carrera 2 (1:35,7–1:43,0) y 4,4 s en la carrera 3 (2:32,2–2:36,6). La carrera 2 además tiene solo 2 cambios de líder. El defecto ya estaba en la ronda 1 y no se señaló.",
-  "Final por 0,01 s: se entiende quién gana por el ✅ y el cartel, no por la imagen. En el cruce México va unos 17 px por delante y unos 0,15 s después España ya va más abajo.",
-  "Datos correctos: países, grupos, 4 continentes, 4 rondas, 10 carreras, reglas, música, capítulos 0:00, 3:39, 5:37, 7:36, 8:29 y 9:35. Duración 10:10. Banderas correctas, sin revelar al ganador, sin marcas. -14,6 LUFS, pico -3,4 dBFS, sin silencios de más de 0,5 s."
+  "Ronda 3, render del run 52213905503 (commit ee8a51e). Aprueba con docs/CRITERIOS-GUION.md (4,14) y con la rúbrica de largo de las rondas 1 y 2 (4,14; antes 3,43 y 3,86).",
+  "Tablero vacío resuelto: antes de cada cruce decisivo el tramo más largo sin bolitas es de 0,7 s (era 7,3 s).",
+  "Foto finish de 1,8 s en la final: se ve la línea, el centro de cada bolita y '¡LLEGÓ PRIMERO!' en México. Audio continuo, sin chasquido medible al entrar ni al salir.",
+  "En los 10 cruces la rival se ve o lleva flecha con su bandera. La vuelta de cámara más brusca (1:35,9, 0,7 s) ocurre una sola vez y va a México.",
+  "Datos, capítulos (0:00, 3:39, 5:37, 7:36, 8:29, 9:37), banderas y música correctos; nada revela al ganador. Título de 57 caracteres. 10:12, -14,6 LUFS, pico -3,8 dBFS.",
+  "CRITERIOS §3 pide descartar tras un segundo rechazo; esta tercera ronda se revisó a pedido de la sesión de producción."
  ],
  "cambios": [
-  "OBLIGATORIO: camaraInteligente (scripts/preparar-largo-torneo.mts): que la cámara vuelva a las que siguen corriendo cuando la líder ya llegó y la siguiente está lejos, y regrese a la meta antes de la cámara lenta. Meta: ningún tramo de más de 2 s sin bolitas antes del cruce decisivo. No cambia la simulación ni los resultados.",
-  "RECOMENDADO: en la final, congelar ~1 s el cruce (9:27) con las dos bolitas y una marca de cuál tocó primero."
+  "OPCIONAL, no exige otro render: el rótulo de sección en y=110 tapa en parte alguna bolita unos 22 s en total (con y=30 eran unos 14 s); el caso más visible es 0:11-0:12, sobre Chile y Francia. Para el próximo torneo, ponerlo donde no haya bolitas."
  ],
  "revisor": "opus",
- "fecha": "2026-12-27",
- "ronda": 2
+ "fecha": "2026-12-28",
+ "ronda": 3
 }

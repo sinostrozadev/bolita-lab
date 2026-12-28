@@ -550,7 +550,7 @@ const vigia = async () => {
   }
   for (const v of videos) {
     const subido = +new Date(v.snippet?.publishedAt ?? 0);
-    if (v.status?.privacyStatus === 'private' && !v.status?.publishAt && ahora - subido < 7 * 86400_000 && !/\((versi[oó]n anterior|revisar|prueba)/i.test(v.snippet?.title ?? ''))
+    if (v.status?.privacyStatus === 'private' && !v.status?.publishAt && ahora - subido < 7 * 86400_000 && !/(\((versi[oó]n anterior|revisar|prueba)|\[prueba)/i.test(v.snippet?.title ?? ''))
       problemas.push(`- **Privado sin fecha** (subido ${fmt(new Date(subido))}): ${v.id} «${v.snippet?.title}» → ¿programarlo o marcarlo "(versión anterior)"?`);
   }
   if (vacias.length) problemas.push(`- **${vacias.length} ranura(s) declaradas VACÍAS en los próximos 7 días** (no saldrá nada): ${vacias.slice(0, 15).join(' · ')}${vacias.length > 15 ? ' …' : ''}`);
