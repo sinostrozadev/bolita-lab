@@ -576,7 +576,7 @@ const Carrera169: React.FC<{ ctx: Ctx; c: CarreraTorneo }> = ({ ctx, c }) => {
             {dupla.map((b, k) => (
               <React.Fragment key={b}>
                 <div style={{ position: 'absolute', left: X(b) - 9, top: Y(b) - 9, width: 18, height: 18, borderRadius: '50%', boxSizing: 'border-box', background: k === 0 ? PALETA.neon.lima : '#FFFFFF', border: `3px solid ${PALETA.fondo}` }} />
-                <div style={{ position: 'absolute', left: X(b), top: Y(b) + (k === 0 ? R + 24 : -R - 90), transform: `translateX(-50%) scale(${0.6 + 0.4 * e})`, opacity: Math.min(1, e * 1.3), padding: '8px 24px', borderRadius: 999, whiteSpace: 'nowrap', background: k === 0 ? PALETA.neon.lima : `${PALETA.fondo}F0`, border: `3px solid ${k === 0 ? PALETA.neon.lima : PALETA.tintaSuave}`, color: k === 0 ? PALETA.fondo : PALETA.tinta, fontFamily: TIPO.display, fontWeight: 800, fontSize: 40 }}>
+                <div style={{ position: 'absolute', left: Math.max(PANEL + 110, Math.min(W - 220, X(b))), top: Y(b) + (k === 0 ? R + 24 : -R - 90), transform: `translateX(-50%) scale(${0.6 + 0.4 * e})`, opacity: Math.min(1, e * 1.3), padding: '8px 24px', borderRadius: 999, whiteSpace: 'nowrap', background: k === 0 ? PALETA.neon.lima : `${PALETA.fondo}F0`, border: `3px solid ${k === 0 ? PALETA.neon.lima : PALETA.tintaSuave}`, color: k === 0 ? PALETA.fondo : PALETA.tinta, fontFamily: TIPO.display, fontWeight: 800, fontSize: 40 }}>
                   {k === 0 ? '¡LLEGÓ PRIMERO!' : `a ${c.ventajaSeg!.toFixed(2).replace('.', ',')} s`}
                 </div>
               </React.Fragment>
