@@ -1,0 +1,28 @@
+{
+  "clave": "2027-01-02-1900-torneo-mundial",
+  "videoId": "isKKZw8fsxQ",
+  "titulo": "MUNDIAL de bolitas 🏆 Carrera de 16 países: ¿gana el tuyo?",
+  "publishAt": "2027-01-02T22:00:00.000Z",
+  "canal": "UCi1_1_ItZCLY4axLshZcuZQ",
+  "subidoEn": "2026-12-28T03:26:49.251Z",
+  "run": "https://github.com/sinostrozadev/bolita-lab/actions/runs/52215843235",
+  "subidoAqui": true,
+  "comentario": "MUNDIAL de bolitas 🏆 Carrera de 16 países: ¿gana el tuyo? 👇",
+  "hoja": "salida/revisiones/hojas/2027-01-02-torneo-mundial.jpg",
+  "verificado": {
+    "videoId": "isKKZw8fsxQ",
+    "titulo": "MUNDIAL de bolitas 🏆 Carrera de 16 países: ¿gana el tuyo?",
+    "privacyStatus": "private",
+    "publishAt": "2027-01-02T22:00:00Z",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "processingStatus": "succeeded",
+    "duracion": "PT10M13S",
+    "regionRestriction": null,
+    "verificadoEn": "2026-12-28T03:26:49.251Z"
+  },
+  "caratula": {
+    "ruta": "contenido/caratulas/provisional/2027-01-02-1900-torneo-mundial.jpg",
+    "puestaEn": "2026-12-28T03:26:49Z"
+  }
+}
