@@ -84,15 +84,19 @@ const SECCIONES_B: TipoSeccion[][] = [
 /** La final es más larga (7 secciones). */
 const LIENZO_FINAL: Partial<Lienzo> = { metaY: 15000, duracion: { min: 44, max: 70, objetivo: 54 } };
 
+/** Cuadros de video (30 fps) que dura la foto finish. */
+const CONGELA_FOTO = 54;
 const NEON_CERCANO = ['lima', 'cian', 'magenta', 'naranja', 'violeta', 'amarillo'] as const;
 
 /**
  * Cámara inteligente (frames de VIDEO, 30 fps). Objetivo por frame: encuadrar a todas las que siguen corriendo
- * (alto visible entre 1080 y ALTO_MAX: se aleja cuando se separan); desde que la líder entra a los últimos 1500 px,
- * mezcla hacia un plano fijo de la meta (meta al 68 % del alto, alto 1080) y ya no vuelve (m solo crece): se ve
- * llegar a cada una. Suavizado exponencial: aleja rápido (nunca pierde a nadie), acerca lento.
+ * (alto visible entre 1080 y ALTO_MAX: se aleja cuando se separan); cuando la primera de las que SIGUEN corriendo entra
+ * a los últimos 1500 px, mezcla hacia un plano fijo de la meta (meta al 68 % del alto, alto 1080). Tras cada llegada se
+ * queda PAUSA_META y, si las demás vienen lejos, vuelve por ellas (antes se quedaba en la meta vacía hasta 7 s).
+ * Está fija en la meta desde 1 s antes de la cámara lenta y no se mueve más tras el cruce decisivo.
  */
 const ALTO_MAX = 1750;
+const PAUSA_META = 15;
 const camaraInteligente = (sim: SimulacionCarrera, frames: number) => {
   const meta = sim.tablero.metaY, n = sim.posiciones.length;
   const top: number[] = [], alto: number[] = [];
@@ -101,11 +105,14 @@ const camaraInteligente = (sim: SimulacionCarrera, frames: number) => {
     const f = Math.min(2 * k, sim.duracionFrames - 1);
     const vivas = [...Array(n).keys()].filter((b) => sim.llegadas[b] < 0 || sim.llegadas[b] > f);
     const ys = (vivas.length ? vivas : [...Array(n).keys()]).map((b) => sim.posiciones[b][f][1]);
-    const lider = Math.max(...sim.posiciones.map((p) => Math.min(p[f][1], meta + 120)));
+    const decidida = f >= sim.camaraLenta.desde - 60;
+    const recien = sim.llegadas.some((l) => l >= 0 && l <= f && f - l < 2 * PAUSA_META);
+    const lider = decidida || recien ? meta : Math.max(...vivas.map((b) => sim.posiciones[b][f][1]));
     const y0 = Math.min(...ys) - 190, y1 = Math.max(...ys) + 250;
     let V = Math.max(1080, Math.min(ALTO_MAX, y1 - y0));
     let T = y1 - y0 > ALTO_MAX ? y1 - ALTO_MAX : (y0 + y1) / 2 - V / 2;
-    m = Math.max(m, Math.min(1, Math.max(0, (lider - (meta - 1500)) / 900)));
+    const mObj = Math.min(1, Math.max(0, (lider - (meta - 1500)) / 900));
+    m = mObj > m ? Math.min(mObj, m + 0.12) : Math.max(mObj, m - 0.06); // sin saltos al ir ni al volver
     const mm = m * m * (3 - 2 * m);
     V = V + (1080 - V) * mm;
     T = T + (meta - 1080 * 0.68 - T) * mm;
@@ -151,14 +158,18 @@ export const prepararTorneo = (g: GuionTorneo, { soloPlan = false } = {}) => {
     const lienzo = ronda === 'final' ? { ...LIENZO, ...LIENZO_FINAL } : LIENZO;
     const sim = prepararSimulacion(guionCarrera, { lienzo, pasan, sinWav: true, secciones });
     canales.push(soloPlan ? [] : sintetizarCarrera(sim, null, musica));
-    const frames = Math.ceil(sim.duracionFrames / 2);
-    const cam = camaraInteligente(sim, frames);
+    const fDec = Math.round((sim.frameDecisivo ?? sim.frameGanadora) / 2);
+    // Foto finish: si se decide por menos de 0,1 s, el cruce se congela para que se VEA quién tocó primero.
+    const congela = pasan === 1 && Number.isFinite(sim.ventajaSeg) && sim.ventajaSeg < 0.1 ? CONGELA_FOTO : 0;
+    const frames = Math.ceil(sim.duracionFrames / 2) + congela;
+    const cam = camaraInteligente(sim, frames - congela);
     const c: CarreraTorneo = {
       simId, ronda, nombre, corredores, pasan, camTop: cam.top, camAlto: cam.alto,
       orden: sim.orden.map((b) => corredores[b]),
       ventajaSeg: Number.isFinite(sim.ventajaSeg) ? sim.ventajaSeg : null,
       frames,
-      frameDecisivo: Math.round((sim.frameDecisivo ?? sim.frameGanadora) / 2),
+      frameDecisivo: fDec,
+      ...(congela ? { congela } : {}),
     };
     carreras.push(c);
     return c;
@@ -227,10 +238,11 @@ export const prepararTorneo = (g: GuionTorneo, { soloPlan = false } = {}) => {
     const total = duracionFrames / FPS + 1;
     const L = new Float32Array(Math.ceil(total * SR)), R = new Float32Array(Math.ceil(total * SR));
     const ambos = (f: (p: Float32Array, d: number) => void) => { f(L, 0); f(R, 0.004); };
-    const sumar = (src: Float32Array[], t0: number, gan: number, hasta?: number) => {
-      const off = Math.floor(t0 * SR);
+    /** Suma `src` en t0; `desde`/`hasta` (s) recortan la fuente. */
+    const sumar = (src: Float32Array[], t0: number, gan: number, hasta?: number, desde = 0) => {
+      const i0 = Math.floor(desde * SR), off = Math.floor(t0 * SR) - i0;
       const n = hasta !== undefined ? Math.min(src[0].length, Math.floor(hasta * SR)) : src[0].length;
-      for (let i = 0; i < n; i++) {
+      for (let i = i0; i < n; i++) {
         const idx = off + i;
         if (idx >= L.length) break;
         // fundido de 0,25 s al final del tramo usado
@@ -284,7 +296,18 @@ export const prepararTorneo = (g: GuionTorneo, { soloPlan = false } = {}) => {
         }
         case 'ronda': whoosh(t0); impacto(t0 + 0.4, 0.6); pad(t0 + 0.4, dur - 0.4, 0.045); break;
         case 'presenta': pad(t0, dur, 0.04); redoble(t0 + 0.6, dur - 0.9); break;
-        case 'carrera': sumar(canales[s.carrera!], t0, 0.9, dur); pad(t0 + dur - 2.6, 2.6, 0.035); break; // sin silencio tras la llegada
+        case 'carrera': {
+          const c = carreras[s.carrera!];
+          if (c.congela) {
+            const tc = c.frameDecisivo / FPS, dc = c.congela / FPS;
+            sumar(canales[s.carrera!], t0, 0.9, tc);
+            // foto finish: disparo, tensión y redoble hasta que sigue la carrera
+            impacto(t0 + tc, 0.45); tic(t0 + tc, 2600); tic(t0 + tc + 0.07, 1700);
+            pad(t0 + tc - 0.2, dc + 0.3, 0.06); redoble(t0 + tc + 0.25, dc - 0.25);
+            sumar(canales[s.carrera!], t0 + tc + dc, 0.9, dur - dc, tc);
+          } else sumar(canales[s.carrera!], t0, 0.9, dur);
+          pad(t0 + dur - 2.6, 2.6, 0.035); break; // sin silencio tras la llegada
+        }
         case 'resultado': {
           pad(t0, dur, 0.045);
           const c = carreras[s.carrera!];

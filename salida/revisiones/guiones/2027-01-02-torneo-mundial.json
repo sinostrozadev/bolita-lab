@@ -1,33 +1,29 @@
 {
  "id": "2027-01-02-torneo-mundial",
  "canal": "bolita-lab",
- "promedio": 3.43,
+ "promedio": 3.86,
  "puntajes": {
   "gancho": 4,
-  "progresion": 4,
+  "progresion": 3,
   "variedad_visual": 4,
-  "legibilidad": 3,
-  "final": 3,
-  "titulo_caratula": 3,
-  "distinto_del_torneo_1": 3
+  "legibilidad": 4,
+  "final": 4,
+  "titulo_caratula": 4,
+  "distinto_del_torneo_1": 4
  },
- "bloqueantes": [
-  "Defecto en el clímax (9:32–9:33): la final se decide por 0,17 s, pero el zoom a la meta deja a Perú tapado por el panel izquierdo (x≈226 de 1920; el panel llega a 400). Solo se ve cruzar a Colombia.",
-  "Texto cortado: en el panel de la carrera 2 de octavos, de ~1:34 a 1:46, se lee 'MARRUECO' con la S recortada junto al ✅."
- ],
+ "bloqueantes": [],
  "aprobado": false,
  "motivos": [
-  "Revisado el render del run 52207475812 (commit f812227), no los cambios posteriores sin commit de Torneo.tsx.",
-  "Datos correctos contra el plan: 16 países, grupos A–D, 4 continentes, 4 rondas, 10 carreras, reglas y Oda a la alegría configurada solo en la final. Capítulos 0:00, 3:36, 5:39, 7:32, 8:30 y 9:41, todos de más de 10 s. 10:17.",
-  "Banderas correctas; ni título, descripción, capítulos, carátula ni arranque revelan al ganador. Sin marcas ni torneos reales. Sonido -14,9 LUFS, pico -3,4 dBFS.",
-  "Carátula provisional del render: dice TORNEO (igual que el torneo 1) y la palabra tapa la bandera de Argentina.",
-  "Distinto del torneo 1 solo a medias: 9 países nuevos, otra semilla, arranque más corto y música en la final; pero las 10 carreras usan el mismo orden de obstáculos (SECCIONES_POR_CARRERA fijo), las mismas pantallas y la misma cama genérica en 9 de 10."
+  "Ronda 2, render del run 52210027651 (commit 0b5760d, semilla 21). Sin bloqueantes; los dos de la ronda 1 están resueltos. No aprueba por promedio: 3,86 < 4,0.",
+  "Progresión 3: cuando llega la primera, la cámara se queda fija en la meta y el tablero queda sin ninguna bolita: 7,3 s en la carrera 2 (1:35,7–1:43,0) y 4,4 s en la carrera 3 (2:32,2–2:36,6). La carrera 2 además tiene solo 2 cambios de líder. El defecto ya estaba en la ronda 1 y no se señaló.",
+  "Final por 0,01 s: se entiende quién gana por el ✅ y el cartel, no por la imagen. En el cruce México va unos 17 px por delante y unos 0,15 s después España ya va más abajo.",
+  "Datos correctos: países, grupos, 4 continentes, 4 rondas, 10 carreras, reglas, música, capítulos 0:00, 3:39, 5:37, 7:36, 8:29 y 9:35. Duración 10:10. Banderas correctas, sin revelar al ganador, sin marcas. -14,6 LUFS, pico -3,4 dBFS, sin silencios de más de 0,5 s."
  ],
  "cambios": [
-  "OBLIGATORIO: Torneo.tsx, Carrera169: encuadre de meta con la rival visible. El cambio sin commit lo resuelve por cálculo (Perú x≈490, Colombia x≈1655); falta commit, render y mirar 9:31–9:34.",
-  "OBLIGATORIO: Torneo.tsx, PanelVivo: bajar la letra de etiquetas de 9 o más caracteres para que quepan con ✅/❌; mirar 1:35–1:46.",
-  "OBLIGATORIO: carátula final sin texto sobre banderas y con MUNDIAL; mirar la nueva antes de subir."
+  "OBLIGATORIO: camaraInteligente (scripts/preparar-largo-torneo.mts): que la cámara vuelva a las que siguen corriendo cuando la líder ya llegó y la siguiente está lejos, y regrese a la meta antes de la cámara lenta. Meta: ningún tramo de más de 2 s sin bolitas antes del cruce decisivo. No cambia la simulación ni los resultados.",
+  "RECOMENDADO: en la final, congelar ~1 s el cruce (9:27) con las dos bolitas y una marca de cuál tocó primero."
  ],
  "revisor": "opus",
- "fecha": "2026-12-27"
+ "fecha": "2026-12-27",
+ "ronda": 2
 }

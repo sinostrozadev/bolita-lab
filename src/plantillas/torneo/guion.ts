@@ -72,6 +72,8 @@ export interface CarreraTorneo {
   frames: number;
   /** Frame de VIDEO (relativo a la carrera) en que cruza la última que clasifica. */
   frameDecisivo: number;
+  /** Foto finish: cuadros de VIDEO que el cruce decisivo queda congelado (incluidos en `frames`). */
+  congela?: number;
   /**
    * Cámara inteligente por frame de VIDEO: y del mundo en el borde superior y alto visible (px de mundo). Se aleja
    * cuando las bolitas se separan (todas en cuadro) y, cuando la líder se acerca a la meta, va a la meta y se queda.

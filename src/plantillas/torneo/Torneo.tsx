@@ -488,8 +488,12 @@ const Carrera169: React.FC<{ ctx: Ctx; c: CarreraTorneo }> = ({ ctx, c }) => {
   const sim = usarJson<SimulacionCarrera>(`sim/${c.simId}.json`, c.simId);
   const colores = useMemo(() => c.corredores.map((i) => ctx.plan.colores[i]), [c, ctx.plan.colores]);
   if (!sim) return null;
-  const f = Math.min(frame * 2, sim.duracionFrames - 1);
-  const kc = Math.min(frame, c.camTop.length - 1);
+  // Foto finish: el cruce decisivo se congela `congela` cuadros; después la carrera sigue donde iba.
+  const kFoto = frame - c.frameDecisivo;
+  const foto = !!c.congela && kFoto >= 0 && kFoto < c.congela;
+  const cuadro = !c.congela || kFoto < 0 ? frame : foto ? c.frameDecisivo : frame - c.congela;
+  const f = Math.min(cuadro * 2, sim.duracionFrames - 1);
+  const kc = Math.min(cuadro, c.camTop.length - 1);
   const cam = c.camTop[kc], altoVis = c.camAlto[kc];
   /** Escala del mundo: 1080 px de pantalla muestran `altoVis` px de mundo (se aleja si se separan). */
   const esc = H / altoVis;
@@ -540,16 +544,17 @@ const Carrera169: React.FC<{ ctx: Ctx; c: CarreraTorneo }> = ({ ctx, c }) => {
           </div>
         </div>
       </AbsoluteFill>
-      {/* Fuera de cuadro: flecha con su bandera al borde (arriba o abajo) */}
-      {!lenta && sim.posiciones.map((pos, b) => {
+      {/* Fuera de cuadro: flecha con su bandera al borde (arriba o abajo), también con el zoom de la cámara lenta */}
+      {sim.posiciones.map((pos, b) => {
         const [x, y] = pos[f];
-        const sy = (y - cam) * esc;
+        const sy = ay + ((y - cam) * esc - ay) * z;
+        const sx = Math.max(PANEL + 50, Math.min(W - 50, ax + (izq + x * esc - ax) * z));
         const llegada = sim.llegadas[b] >= 0 && sim.llegadas[b] <= f;
         if (llegada || (sy > -20 && sy < H + 20)) return null;
         const i = c.corredores[b];
         const arriba = sy <= -20;
         return (
-          <div key={`fc${b}`} style={{ position: 'absolute', left: izq + x * esc - 40, top: arriba ? 12 : H - 92, width: 80, display: 'flex', flexDirection: arriba ? 'column' : 'column-reverse', alignItems: 'center', opacity: 0.9 }}>
+          <div key={`fc${b}`} style={{ position: 'absolute', left: sx - 40, top: arriba ? 12 : H - 92, width: 80, display: 'flex', flexDirection: arriba ? 'column' : 'column-reverse', alignItems: 'center', opacity: 0.9 }}>
             <div style={{ fontFamily: TIPO.display, fontWeight: 800, fontSize: 26, color: ctx.plan.colores[i] }}>{arriba ? '▲' : '▼'}</div>
             <Bolita ctx={ctx} i={i} tam={52} />
           </div>
@@ -557,6 +562,31 @@ const Carrera169: React.FC<{ ctx: Ctx; c: CarreraTorneo }> = ({ ctx, c }) => {
       })}
       {lenta && <AbsoluteFill style={{ background: `radial-gradient(ellipse at 60% 60%, transparent 40%, ${ctx.plan.colores[c.corredores[decisiva]]}44 100%)` }} />}
       <PanelVivo ctx={ctx} c={c} sim={sim} f={f} />
+      {foto && (() => {
+        // Línea fina en la meta y, sobre cada bolita, quién la tocó primero (posiciones de la simulación, sin tocar).
+        const e = spring({ frame: kFoto - 4, fps, config: { damping: 13, stiffness: 170 } });
+        const X = (b: number) => ax + (izq + sim.posiciones[b][f][0] * esc - ax) * z;
+        const Y = (b: number) => ay + ((sim.posiciones[b][f][1] - cam) * esc - ay) * z;
+        const R = sim.tablero.radioBola * esc * z;
+        const dupla = [decisiva, sim.orden[c.pasan]];
+        return (
+          <>
+            <AbsoluteFill style={{ background: '#FFFFFF', opacity: interpolate(kFoto, [0, 7], [0.75, 0], { extrapolateRight: 'clamp' }) }} />
+            <div style={{ position: 'absolute', left: PANEL, width: W - PANEL, top: ay - 2, height: 4, background: PALETA.rojo, boxShadow: `0 0 14px ${PALETA.rojo}` }} />
+            {dupla.map((b, k) => (
+              <React.Fragment key={b}>
+                <div style={{ position: 'absolute', left: X(b) - 9, top: Y(b) - 9, width: 18, height: 18, borderRadius: '50%', boxSizing: 'border-box', background: k === 0 ? PALETA.neon.lima : '#FFFFFF', border: `3px solid ${PALETA.fondo}` }} />
+                <div style={{ position: 'absolute', left: X(b), top: Y(b) + (k === 0 ? R + 24 : -R - 90), transform: `translateX(-50%) scale(${0.6 + 0.4 * e})`, opacity: Math.min(1, e * 1.3), padding: '8px 24px', borderRadius: 999, whiteSpace: 'nowrap', background: k === 0 ? PALETA.neon.lima : `${PALETA.fondo}F0`, border: `3px solid ${k === 0 ? PALETA.neon.lima : PALETA.tintaSuave}`, color: k === 0 ? PALETA.fondo : PALETA.tinta, fontFamily: TIPO.display, fontWeight: 800, fontSize: 40 }}>
+                  {k === 0 ? '¡LLEGÓ PRIMERO!' : `a ${c.ventajaSeg!.toFixed(2).replace('.', ',')} s`}
+                </div>
+              </React.Fragment>
+            ))}
+            <div style={{ position: 'absolute', left: PANEL, width: W - PANEL, top: 110, display: 'flex', justifyContent: 'center' }}>
+              <div style={{ padding: '12px 40px', borderRadius: 999, background: `${PALETA.fondo}F0`, border: `4px solid ${PALETA.neon.amarillo}`, color: PALETA.neon.amarillo, fontFamily: TIPO.display, fontWeight: 800, fontSize: 60, transform: `scale(${0.6 + 0.4 * e})`, whiteSpace: 'nowrap' }}>📸 FOTO FINISH</div>
+            </div>
+          </>
+        );
+      })()}
       {aviso && (() => {
         const k = f - aviso.frame;
         const e = spring({ frame: Math.floor(k / 2), fps, config: { damping: 12, stiffness: 190 } });
@@ -567,7 +597,7 @@ const Carrera169: React.FC<{ ctx: Ctx; c: CarreraTorneo }> = ({ ctx, c }) => {
           ? <>💥 ¡<Nombre ctx={ctx} i={quien} /> le abrió el camino a <Nombre ctx={ctx} i={c.corredores[aviso.otra!]} />!</>
           : <>{tubo?.tipo === 'atajo' ? '⚡' : '🌀'} ¡<Nombre ctx={ctx} i={quien} /> {tubo?.tipo === 'atajo' ? 'tomó el ATAJO' : 'cayó en las VUELTAS'}!</>;
         return (
-          <div style={{ position: 'absolute', left: PANEL, width: W - PANEL, top: 30, display: 'flex', justifyContent: 'center' }}>
+          <div style={{ position: 'absolute', left: PANEL, width: W - PANEL, top: 110, display: 'flex', justifyContent: 'center' }}>
             <div style={{
               padding: '12px 30px', borderRadius: 999, background: `${PALETA.fondo}EE`, border: `3px solid ${aviso.tipo === 'camino' ? PALETA.neon.amarillo : PALETA.neon.cian}`,
               fontFamily: TIPO.display, fontWeight: 800, fontSize: 40, color: PALETA.tinta, whiteSpace: 'nowrap', opacity: op, transform: `scale(${0.8 + 0.2 * e})`,
@@ -580,7 +610,7 @@ const Carrera169: React.FC<{ ctx: Ctx; c: CarreraTorneo }> = ({ ctx, c }) => {
         const e = spring({ frame: Math.floor(k / 2), fps, config: { damping: 12, stiffness: 180 } });
         const op = interpolate(k, [0, 8, 130, 150], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
         return (
-          <div style={{ position: 'absolute', left: PANEL, width: W - PANEL, top: 30, display: 'flex', justifyContent: 'center' }}>
+          <div style={{ position: 'absolute', left: PANEL, width: W - PANEL, top: 110, display: 'flex', justifyContent: 'center' }}>
             <div style={{ padding: '10px 34px', borderRadius: 999, background: `${PALETA.fondo}EE`, border: `3px solid ${PALETA.neon.lima}`, fontFamily: TIPO.display, fontWeight: 800, fontSize: 44, color: PALETA.tinta, opacity: op, transform: `scale(${0.7 + 0.3 * e})`, whiteSpace: 'nowrap' }}>
               {secs[sec].titulo} <span style={{ color: PALETA.tintaSuave, fontSize: 30 }}>· sección {sec + 1} de {secs.length}</span>
             </div>
@@ -800,7 +830,7 @@ const CierreTorneo: React.FC<{ ctx: Ctx; dur: number }> = ({ ctx, dur }) => {
       <Fondo tinte={PALETA.neon.lima} />
       <div style={{ position: 'absolute', top: 90, left: 120, width: 900, transform: `translateX(${(1 - e) * -60}px)` }}>
         <div style={{ fontSize: 76, color: PALETA.tinta, lineHeight: 1.05 }}>¿Qué torneo hacemos ahora?</div>
-        <div style={{ fontSize: 44, color: PALETA.neon.amarillo, marginTop: 24, lineHeight: 1.3 }}>Comenta: comidas, animales, planetas… 👇</div>
+        <div style={{ fontSize: 44, color: PALETA.neon.amarillo, marginTop: 24, lineHeight: 1.3, whiteSpace: 'nowrap' }}>¿Comidas, animales, planetas? 👇</div>
         <div style={{ fontSize: 40, color: PALETA.tintaSuave, marginTop: 40, lineHeight: 1.3 }}>¿Tu {ctx.g.tema === 'países' ? 'país' : 'favorito'} llegó lejos? Cuéntanos en qué ronda quedó.</div>
       </div>
       {/* Zona libre a la derecha para la pantalla final de YouTube (video sugerido + suscribirse). */}
