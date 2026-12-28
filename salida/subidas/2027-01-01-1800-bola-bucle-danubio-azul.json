@@ -1,0 +1,24 @@
+{
+  "clave": "2027-01-01-1800-bola-bucle-danubio-azul",
+  "videoId": "61cz14e_OEc",
+  "titulo": "¿Qué vals toca la bolita? 🎻 · clásico de Año Nuevo",
+  "publishAt": "2027-01-01T21:00:00.000Z",
+  "canal": "UCi1_1_ItZCLY4axLshZcuZQ",
+  "subidoEn": "2026-12-28T02:04:40.111Z",
+  "run": "https://github.com/sinostrozadev/bolita-lab/actions/runs/52206252742",
+  "subidoAqui": true,
+  "comentario": null,
+  "hoja": "salida/revisiones/hojas/2026-12-27-bola-bucle-danubio-azul.jpg",
+  "verificado": {
+    "videoId": "61cz14e_OEc",
+    "titulo": "¿Qué vals toca la bolita? 🎻 · clásico de Año Nuevo",
+    "privacyStatus": "private",
+    "publishAt": "2027-01-01T21:00:00Z",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "processingStatus": "succeeded",
+    "duracion": "PT20S",
+    "regionRestriction": null,
+    "verificadoEn": "2026-12-28T02:04:40.111Z"
+  }
+}
