@@ -24,7 +24,7 @@ Lectura (mediana 1.321 de 18 Shorts públicos 10→21-12 con ≥ 48 h; 2× = 2.6
 | vie 2027-01-01 | 12:00 | bola-bucle | «¿Qué canción toca la bolita?» · Auld Lang Syne (ES) | — | 4,0 | programado ✓ `yh3VCE5AH68` |
 | vie 2027-01-01 | 18:00 | bola-bucle | «¿Qué vals toca la bolita?» · El Danubio azul (ES) | — | 3,57→4,0 (r2) | programado ✓ `61cz14e_OEc` |
 | sáb 2027-01-02 | 12:00 | dobla | Dobla · octógono neón ×2 (EN) | 137 | 4,0 | programado ✓ `tnFEY_I0M0o` |
-| sáb 2027-01-02 | 18:00 | carrera | «¿España, Argentina, México o Perú?» · embudo del largo (ES) | 7 | 4,14 (r2) | se encola solo con el largo verificado |
+| sáb 2027-01-02 | 18:00 | carrera | «¿España, Argentina, México o Perú?» · embudo del largo (ES) | 7 | 4,14 (r2) | programado ✓ `1s9wfwSji9c` |
 | sáb 2027-01-02 | 19:00 | torneo | **Largo** · «MUNDIAL de bolitas 🏆 Carrera de 16 países: ¿gana el tuyo?» · 10:13 | 21 | 4,14 (r3) | programado ✓ `isKKZw8fsxQ` (carátula provisional) |
 | dom 2027-01-03 | 12:00 | rompe | Rompe · espiral arcoíris 6 capas (EN) | 1471 | 3,86→4,0 (r2) | en contenido/semana, sube la nube |
 | dom 2027-01-03 | 18:00 | dobla | Dobla · cuadrado neón ×2 (EN) | 149 | 4,0 | en contenido/semana, sube la nube |
@@ -2019,9 +2019,9 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
       "tipo": "evergreen",
       "serie": null,
       "contingencia": null,
-      "estado": "en-contenido-semana",
+      "estado": "programado",
       "guion": "contenido/semana/2027-01-02-1800-carrera-mundial-4-paises.json",
-      "videoId": null,
+      "videoId": "1s9wfwSji9c",
       "referente": null,
       "porQue": "embudo del largo Mundial",
       "bloqueo": null
