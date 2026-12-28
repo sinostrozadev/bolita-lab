@@ -1,0 +1,37 @@
+{
+ "id": "2027-01-01-bola-bucle-auld-lang-syne",
+ "canal": "bolita-lab",
+ "promedio": 4.0,
+ "puntajes": {
+  "gancho": 4,
+  "claridad": 5,
+  "creatividad": 3,
+  "no_amontonado": 5,
+  "sorpresa": 3,
+  "comentario": 4,
+  "parecido_referente": 4
+ },
+ "bloqueantes": {
+  "B1": false,
+  "B2": false,
+  "B3": false,
+  "B4": false,
+  "B5": false,
+  "B6": false,
+  "B7": false,
+  "B8": false,
+  "B9": false
+ },
+ "aprobado": true,
+ "motivos": [
+  "28 alturas iguales a la voz superior de Horetzky; ritmo con puntillo parejo, declarado en la partitura; 32 pulsos a 100 bpm = 19,2 s; tradicional, dominio público; reconocible.",
+  "Aprobada justa (4,0). En Chile se conoce más como canción de despedida que de Año Nuevo, y sale 18 h después de la medianoche.",
+  "Estrategia (no puntúa): las decisiones del 14, 17 y 24-12 dicen 'sin bucles' (bajo la mediana del canal); esta pieza las contradice y requiere registrar el cambio y el motivo en docs/DECISIONES.md."
+ ],
+ "cambios": [
+  "Recomendado: programarla el 31-12 12:00 (si está libre) en vez del 01-01 18:00; además evita dos bucles el mismo día. Si se mueve, cambiar el id y el nombre del archivo y re-preparar.",
+  "El comentario promete 'Mañana dejo la respuesta': nada lo automatiza; anotar la tarea en el PLAN-SEMANAL (respuesta en la partitura) o quitar la promesa."
+ ],
+ "revisor": "sonnet",
+ "fecha": "2026-12-27"
+}

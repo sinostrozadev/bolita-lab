@@ -1,0 +1,132 @@
+{
+ "nombre": "Auld Lang Syne",
+ "autor": "Tradicional escocesa (s. XVIII)",
+ "fuente": "Mutopia Project, pieza 1121 (F. Horetzky, 1796–1870, dominio público), voz superior, compases 1–8",
+ "midi": "https://www.mutopiaproject.org/ftp/HoretzkyF/horetzky31/horetzky31.mid",
+ "pasaje": "estrofa completa (anacrusa + 8 compases). Alturas idénticas a Horetzky; ritmo con puntillo parejo (negra con puntillo + corchea) según https://thesession.org/tunes/12441, donde Horetzky lo adorna en los compases 2 y 3",
+ "tempo_bpm": 100,
+ "verificacion": "Alturas y ritmo extraídos por script del MIDI (voz superior por instante de ataque; duración = distancia al ataque siguiente) el 2026-12-27. Composición de dominio público; solo se usan sus notas; síntesis propia.",
+ "nombres_notas": "A4 D5 D5 D5 F#5 E5 D5 E5 F#5 D5 D5 F#5 A5 B5 D6 A5 F#5 F#5 D5 E5 D5 E5 F#5 D5 B4 B4 A4 D5",
+ "pulsos": 32.0,
+ "segundos": 19.2,
+ "melodiaNotas": {
+  "bpm": 100,
+  "compas": 4,
+  "tonica": 2,
+  "menor": false,
+  "notas": [
+   [
+    69,
+    1
+   ],
+   [
+    74,
+    1.5
+   ],
+   [
+    74,
+    0.5
+   ],
+   [
+    74,
+    1
+   ],
+   [
+    78,
+    1
+   ],
+   [
+    76,
+    1.5
+   ],
+   [
+    74,
+    0.5
+   ],
+   [
+    76,
+    1
+   ],
+   [
+    78,
+    1
+   ],
+   [
+    74,
+    1.5
+   ],
+   [
+    74,
+    0.5
+   ],
+   [
+    78,
+    1
+   ],
+   [
+    81,
+    1
+   ],
+   [
+    83,
+    3
+   ],
+   [
+    86,
+    1
+   ],
+   [
+    81,
+    1.5
+   ],
+   [
+    78,
+    0.5
+   ],
+   [
+    78,
+    1
+   ],
+   [
+    74,
+    1
+   ],
+   [
+    76,
+    1.5
+   ],
+   [
+    74,
+    0.5
+   ],
+   [
+    76,
+    1
+   ],
+   [
+    78,
+    1
+   ],
+   [
+    74,
+    1.5
+   ],
+   [
+    71,
+    0.5
+   ],
+   [
+    71,
+    1
+   ],
+   [
+    69,
+    1
+   ],
+   [
+    74,
+    3
+   ]
+  ]
+ }
+}

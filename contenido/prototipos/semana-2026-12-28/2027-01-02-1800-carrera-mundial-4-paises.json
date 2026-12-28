@@ -1,0 +1,60 @@
+{
+ "plantilla": "carrera",
+ "id": "2027-01-02-carrera-mundial-4-paises",
+ "titulo": "¿España, Argentina, México o Perú? Elige tu bolita ya 🏁",
+ "descripcion": "Elige tu país ANTES de la largada y comenta cuál elegiste 👇 Cuatro bolitas, una carrera corta y física real calculada por computador.\n\nEl MUNDIAL DE BOLITAS completo, con 16 países, sale hoy a las 19:00 (Chile) en el canal: 10 carreras hasta la gran final 🏆\n#Shorts",
+ "hashtags": [
+  "#shorts",
+  "#carreradebolitas",
+  "#paises",
+  "#bolitas",
+  "#marblerace"
+ ],
+ "idioma": "es",
+ "contieneSintetico": false,
+ "comentario": "¿Qué país elegiste? 👇 El Mundial de bolitas con 16 países sale hoy a las 19:00 (Chile) en el canal 🏆",
+ "props": {
+  "id": "2027-01-02-carrera-mundial-4-paises",
+  "gancho": "¿España, Argentina, México o Perú?",
+  "ganchoAbajo": "Mira bien el final 😱",
+  "tema": "países",
+  "remontada": true,
+  "cartel": "ELIGE TU PAÍS ANTES DE LA LARGADA 👇",
+  "llamado": false,
+  "semilla": 7,
+  "participantes": [
+   {
+    "etiqueta": "ESPAÑA",
+    "color": "amarillo",
+    "icono": {
+     "tipo": "emoji",
+     "valor": "🇪🇸"
+    }
+   },
+   {
+    "etiqueta": "ARGENTINA",
+    "color": "cian",
+    "icono": {
+     "tipo": "emoji",
+     "valor": "🇦🇷"
+    }
+   },
+   {
+    "etiqueta": "MÉXICO",
+    "color": "lima",
+    "icono": {
+     "tipo": "emoji",
+     "valor": "🇲🇽"
+    }
+   },
+   {
+    "etiqueta": "PERÚ",
+    "color": "magenta",
+    "icono": {
+     "tipo": "emoji",
+     "valor": "🇵🇪"
+    }
+   }
+  ]
+ }
+}

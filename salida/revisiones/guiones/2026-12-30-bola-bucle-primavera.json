@@ -1,0 +1,37 @@
+{
+ "id": "2026-12-30-bola-bucle-primavera",
+ "canal": "bolita-lab",
+ "promedio": 4.0,
+ "puntajes": {
+  "gancho": 4,
+  "claridad": 5,
+  "creatividad": 3,
+  "no_amontonado": 5,
+  "sorpresa": 3,
+  "comentario": 4,
+  "parecido_referente": 4
+ },
+ "bloqueantes": {
+  "B1": false,
+  "B2": false,
+  "B3": false,
+  "B4": false,
+  "B5": false,
+  "B6": false,
+  "B7": false,
+  "B8": false,
+  "B9": false
+ },
+ "aprobado": true,
+ "motivos": [
+  "73/73 notas coinciden en altura y ritmo con el violín solista del MIDI; 115 bpm reconocible; 19,8 s; sim sin desfases; Vivaldi en dominio público; no publicada antes como bucle.",
+  "Mecánica igual a los bucles anteriores (una bola en anillo): creatividad y sorpresa justas.",
+  "Estrategia (no puntúa): las decisiones del 14, 17 y 24-12 dicen 'sin bucles' (bajo la mediana del canal); esta pieza las contradice y requiere registrar el cambio y el motivo en docs/DECISIONES.md."
+ ],
+ "cambios": [
+  "Opcional: El comentario promete 'Mañana dejo la respuesta': nada lo automatiza; anotar la tarea en el PLAN-SEMANAL (respuesta en la partitura) o quitar la promesa.",
+  "Registrar en docs/DECISIONES.md por qué vuelve el bucle antes de programar."
+ ],
+ "revisor": "sonnet",
+ "fecha": "2026-12-27"
+}

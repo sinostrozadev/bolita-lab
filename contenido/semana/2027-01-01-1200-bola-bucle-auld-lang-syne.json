@@ -1,0 +1,147 @@
+{
+ "plantilla": "bola",
+ "id": "2027-01-01-bola-bucle-auld-lang-syne",
+ "titulo": "¿Qué canción toca la bolita? 🎆 · suena a medianoche",
+ "descripcion": "Cada rebote de la bolita de neón toca la siguiente nota de una melodía de dominio público. ¿Cuál es? Escríbela en los comentarios 👇 Se repite en bucle: vuelve a escucharla.\nSimulación y sonido hechos en Bolita Lab. #Shorts",
+ "hashtags": [
+  "#shorts",
+  "#adivinalacancion",
+  "#musica",
+  "#bolita",
+  "#satisfying"
+ ],
+ "idioma": "es",
+ "contieneSintetico": false,
+ "props": {
+  "id": "2027-01-01-bola-bucle-auld-lang-syne",
+  "gancho": "¿Qué canción de Año Nuevo es? 🎆",
+  "modo": "crecer",
+  "bolas": 1,
+  "timbre": "campana",
+  "juego": {
+   "tipo": "bucle",
+   "pregunta": "¿Qué canción de Año Nuevo es? 🎆"
+  },
+  "melodiaNotas": {
+   "bpm": 100,
+   "compas": 4,
+   "tonica": 2,
+   "menor": false,
+   "notas": [
+    [
+     69,
+     1
+    ],
+    [
+     74,
+     1.5
+    ],
+    [
+     74,
+     0.5
+    ],
+    [
+     74,
+     1
+    ],
+    [
+     78,
+     1
+    ],
+    [
+     76,
+     1.5
+    ],
+    [
+     74,
+     0.5
+    ],
+    [
+     76,
+     1
+    ],
+    [
+     78,
+     1
+    ],
+    [
+     74,
+     1.5
+    ],
+    [
+     74,
+     0.5
+    ],
+    [
+     78,
+     1
+    ],
+    [
+     81,
+     1
+    ],
+    [
+     83,
+     3
+    ],
+    [
+     86,
+     1
+    ],
+    [
+     81,
+     1.5
+    ],
+    [
+     78,
+     0.5
+    ],
+    [
+     78,
+     1
+    ],
+    [
+     74,
+     1
+    ],
+    [
+     76,
+     1.5
+    ],
+    [
+     74,
+     0.5
+    ],
+    [
+     76,
+     1
+    ],
+    [
+     78,
+     1
+    ],
+    [
+     74,
+     1.5
+    ],
+    [
+     71,
+     0.5
+    ],
+    [
+     71,
+     1
+    ],
+    [
+     69,
+     1
+    ],
+    [
+     74,
+     3
+    ]
+   ]
+  }
+ },
+ "comentario": "¿Qué canción de Año Nuevo es? Escríbela aquí 👇"
+}
