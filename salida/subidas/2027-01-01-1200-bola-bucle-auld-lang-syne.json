@@ -1,0 +1,24 @@
+{
+  "clave": "2027-01-01-1200-bola-bucle-auld-lang-syne",
+  "videoId": "yh3VCE5AH68",
+  "titulo": "¿Qué canción toca la bolita? 🎆 · suena a medianoche",
+  "publishAt": "2027-01-01T15:00:00.000Z",
+  "canal": "UCi1_1_ItZCLY4axLshZcuZQ",
+  "subidoEn": "2026-12-28T02:03:06.186Z",
+  "run": "https://github.com/sinostrozadev/bolita-lab/actions/runs/52206031869",
+  "subidoAqui": true,
+  "comentario": null,
+  "hoja": "salida/revisiones/hojas/2026-12-27-bola-bucle-auld-lang-syne.jpg",
+  "verificado": {
+    "videoId": "yh3VCE5AH68",
+    "titulo": "¿Qué canción toca la bolita? 🎆 · suena a medianoche",
+    "privacyStatus": "private",
+    "publishAt": "2027-01-01T15:00:00Z",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "processingStatus": "succeeded",
+    "duracion": "PT20S",
+    "regionRestriction": null,
+    "verificadoEn": "2026-12-28T02:03:06.185Z"
+  }
+}
