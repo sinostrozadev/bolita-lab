@@ -199,7 +199,7 @@ const Portada: React.FC<{ ctx: Ctx; dur: number }> = ({ ctx, dur }) => {
   const { fps } = useVideoConfig();
   const t = spring({ frame, fps, config: { damping: 11, stiffness: 120 } });
   // 0–6 s: título + los 16 (entran de a uno entre 1,2 y 5,2 s) + pregunta; 6,5 s → la llave vacía.
-  const rapido = !!ctx.g.rapido; // rápida: los 16 entran entre 0,3 y 1,9 s, pregunta a los 2,3 s y sin llave vacía
+  const rapido = !!ctx.g.rapido; // rápida: los 16 ya están en el primer cuadro, pregunta a los 2,3 s y sin llave vacía
   const aLlave = rapido ? 0 : interpolate(frame, [195, 215], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const salida = interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   return (
@@ -214,7 +214,7 @@ const Portada: React.FC<{ ctx: Ctx; dur: number }> = ({ ctx, dur }) => {
         </div>
         <div style={{ position: 'absolute', top: 390, left: 110, width: W - 220, display: 'grid', gridTemplateColumns: 'repeat(8, 1fr)', rowGap: 34 }}>
           {ctx.g.participantes.map((_, i) => {
-            const e = spring({ frame: rapido ? frame - 9 - i * 3 : frame - 36 - i * 7.5, fps, config: { damping: 10, stiffness: 180 } });
+            const e = spring({ frame: rapido ? 30 + frame : frame - 36 - i * 7.5, fps, config: { damping: 10, stiffness: 180 } });
             return (
               <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, opacity: Math.min(1, e * 1.5), transform: `scale(${0.4 + 0.6 * e})` }}>
                 <Bolita ctx={ctx} i={i} tam={118} />
@@ -473,7 +473,7 @@ const PanelVivo: React.FC<{ ctx: Ctx; c: CarreraTorneo; sim: SimulacionCarrera; 
           <div key={b} style={{ position: 'absolute', left: 24, right: 20, top: TOP + p * FILA + (p >= c.pasan - 0.001 && n > c.pasan ? 26 : 0), height: FILA - 12, display: 'flex', alignItems: 'center', gap: 14 }}>
             <span style={{ width: 44, fontSize: 36, color: PALETA.tintaSuave }}>{lugar + 1}.º</span>
             <Bolita ctx={ctx} i={i} tam={62} />
-            <span style={{ flex: 1, fontSize: ctx.g.participantes[i].etiqueta.length > 9 ? 24 : ctx.g.participantes[i].etiqueta.length > 7 ? 28 : 32, color: ctx.plan.colores[i], whiteSpace: 'nowrap', overflow: 'hidden' }}>{ctx.g.participantes[i].etiqueta}</span>
+            <span style={{ flex: 1, fontSize: ctx.g.participantes[i].etiqueta.length > 10 ? 21 : ctx.g.participantes[i].etiqueta.length > 8 ? 24 : ctx.g.participantes[i].etiqueta.length > 7 ? 27 : 32, color: ctx.plan.colores[i], whiteSpace: 'nowrap', overflow: 'hidden' }}>{ctx.g.participantes[i].etiqueta}</span>
             {llego && <span style={{ fontSize: 30, fontFamily: FUENTE_EMOJI }}>{pasa ? '✅' : '❌'}</span>}
           </div>
         );
@@ -498,8 +498,15 @@ const Carrera169: React.FC<{ ctx: Ctx; c: CarreraTorneo }> = ({ ctx, c }) => {
   const decisiva = sim.orden[c.pasan - 1];
   const fDec = sim.frameDecisivo ?? sim.frameGanadora;
   // Zoom a la meta en la cámara lenta, anclado en la x de la que decide.
-  const z = interpolate(f, [sim.camaraLenta.desde, sim.camaraLenta.desde + 26], [1, ZOOM_META], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic) });
-  const ax = izq + sim.posiciones[decisiva][Math.min(fDec, sim.duracionFrames - 1)][0] * esc;
+  // La rival (la primera que queda fuera) tiene que verse en el cruce: el ancla se corre y, si no caben las dos, el zoom baja.
+  const enDec = (b: number) => izq + sim.posiciones[b][Math.min(fDec, sim.duracionFrames - 1)][0] * esc;
+  const xs = [enDec(decisiva), ...(sim.orden[c.pasan] !== undefined ? [enDec(sim.orden[c.pasan])] : [])];
+  const L = PANEL + 90, R = W - 90;
+  const zMeta = Math.max(1, Math.min(ZOOM_META, (R - L) / Math.max(1, Math.max(...xs) - Math.min(...xs))));
+  const z = interpolate(f, [sim.camaraLenta.desde, sim.camaraLenta.desde + 26], [1, zMeta], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic) });
+  const ax = zMeta > 1.001
+    ? Math.min((zMeta * Math.min(...xs) - L) / (zMeta - 1), Math.max((zMeta * Math.max(...xs) - R) / (zMeta - 1), xs[0]))
+    : xs[0];
   const ay = (sim.tablero.metaY - cam) * esc;
   // Sección en la que va la líder: su rótulo arriba (2,5 s al entrar).
   const liderY = Math.max(...sim.posiciones.map((p) => p[f][1]));
@@ -793,11 +800,11 @@ const CierreTorneo: React.FC<{ ctx: Ctx; dur: number }> = ({ ctx, dur }) => {
       <Fondo tinte={PALETA.neon.lima} />
       <div style={{ position: 'absolute', top: 90, left: 120, width: 900, transform: `translateX(${(1 - e) * -60}px)` }}>
         <div style={{ fontSize: 76, color: PALETA.tinta, lineHeight: 1.05 }}>¿Qué torneo hacemos ahora?</div>
-        <div style={{ fontSize: 44, color: PALETA.neon.amarillo, marginTop: 24, lineHeight: 1.3 }}>Comenta: comidas, animales, equipos de fútbol, marcas… 👇</div>
+        <div style={{ fontSize: 44, color: PALETA.neon.amarillo, marginTop: 24, lineHeight: 1.3 }}>Comenta: comidas, animales, planetas… 👇</div>
         <div style={{ fontSize: 40, color: PALETA.tintaSuave, marginTop: 40, lineHeight: 1.3 }}>¿Tu {ctx.g.tema === 'países' ? 'país' : 'favorito'} llegó lejos? Cuéntanos en qué ronda quedó.</div>
       </div>
       {/* Zona libre a la derecha para la pantalla final de YouTube (video sugerido + suscribirse). */}
-      <div style={{ position: 'absolute', right: 120, top: 330, width: 620, height: 350, borderRadius: 24, border: `3px dashed ${PALETA.tinta}22` }} />
+      <div style={{ position: 'absolute', right: 120, top: 330, width: 620, height: 350, borderRadius: 24 }} />
       <div style={{ position: 'absolute', left: 120, bottom: 120, display: 'flex', alignItems: 'center', gap: 20 }}>
         <div style={{ width: 90, height: 90, borderRadius: '50%', background: PALETA.neon.lima, boxShadow: `0 0 40px ${PALETA.neon.lima}` }} />
         <div>
@@ -851,14 +858,14 @@ export const MiniaturaTorneo: React.FC<GuionTorneo> = (g) => {
         <div key={k} style={{ position: 'absolute', left: 560 + (k % 8) * 92 + (Math.floor(k / 8) % 2) * 46, top: 40 + Math.floor(k / 8) * 150, width: 18, height: 18, borderRadius: '50%', background: '#9C9CD0', boxShadow: '0 0 12px #9D5CFF88' }} />
       ))}
       {muestra.map((i, k) => (
-        <Bolita key={i} ctx={ctx} i={i} tam={k < 4 ? 150 : 120} style={{ position: 'absolute', left: 600 + (k % 4) * 165 + az() * 30, top: (k < 4 ? 110 : 400) + az() * 60 }} />
+        <Bolita key={i} ctx={ctx} i={i} tam={k < 4 ? 150 : 120} style={{ position: 'absolute', left: 655 + (k % 4) * 152 + az() * 14, top: (k < 4 ? 110 : 400) + az() * 60 }} />
       ))}
       <div style={{ position: 'absolute', left: 40, top: 60, width: 560, fontFamily: TIPO.display, fontWeight: 800, lineHeight: 0.95 }}>
-        <div style={{ fontSize: 150, color: '#FFD34D', textShadow: '0 6px 0 #000, 0 0 40px #FFD34D88' }}>TORNEO</div>
+        <div style={{ fontSize: /MUNDIAL/.test(g.titulo) ? 124 : 144, color: '#FFD34D', textShadow: '0 6px 0 #000, 0 0 40px #FFD34D88' }}>{/MUNDIAL/.test(g.titulo) ? 'MUNDIAL' : 'TORNEO'}</div>
         <div style={{ fontSize: 96, color: PALETA.tinta, textShadow: '0 5px 0 #000' }}>16 {g.tema.toUpperCase()}</div>
         <div style={{ display: 'inline-block', marginTop: 26, padding: '10px 22px', background: PALETA.rojo, borderRadius: 14, fontSize: 70, color: '#FFFFFF', transform: 'rotate(-3deg)' }}>¿QUIÉN GANA?</div>
       </div>
-      <div style={{ position: 'absolute', right: 30, bottom: 20, fontSize: 130 }}>🏆</div>
+      <div style={{ position: 'absolute', left: 190, bottom: 40, fontSize: 190 }}>🏆</div>
     </AbsoluteFill>
   );
 };

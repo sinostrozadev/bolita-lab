@@ -123,13 +123,15 @@
     }
    }
   ],
-  "semilla": 42,
+  "semilla": 21,
+  "pistas": "b",
   "musica": {
+   "semis": "canon",
    "final": "oda-alegria"
   },
   "rapido": true
  },
- "descripcion": "16 países de cuatro continentes, 4 rondas y 10 carreras de bolitas con molinos, portales, trampolines, túneles y bloques que se rompen. Comenta tu país antes de la primera carrera 👇\n\nGrupo A: Argentina, Francia, Chile y Japón\nGrupo B: Brasil, Alemania, México y Marruecos\nGrupo C: España, Colombia, Italia y Corea del Sur\nGrupo D: Perú, Portugal, Uruguay y Estados Unidos\n\n{CAPITULOS}\n\nCómo funciona: en octavos corren 4 carreras de 4 y pasan las 2 primeras; en cuartos, 2 carreras de 4; semifinales, tercer puesto y final son duelos 1 contra 1. Cada carrera tiene su propia pista.\n\nEl resultado sale de una simulación física por computador (gravedad, choques y rebotes): ningún país tiene ventaja.\n\n¿Qué país falta para el próximo mundial? Déjalo en los comentarios.\nSimulación y sonido hechos en Bolita Lab; en la final suena la Oda a la alegría (Beethoven, dominio público), en arreglo propio. Banderas: Noto Color Emoji (licencia OFL).",
+ "descripcion": "16 países de cuatro continentes, 4 rondas y 10 carreras de bolitas con molinos, portales, trampolines, túneles y bloques que se rompen. Comenta tu país antes de la primera carrera 👇\n\nGrupo A: Argentina, Francia, Chile y Japón\nGrupo B: Brasil, Alemania, México y Marruecos\nGrupo C: España, Colombia, Italia y Corea del Sur\nGrupo D: Perú, Portugal, Uruguay y Estados Unidos\n\n{CAPITULOS}\n\nCómo funciona: en octavos corren 4 carreras de 4 y pasan las 2 primeras; en cuartos, 2 carreras de 4; semifinales, tercer puesto y final son duelos 1 contra 1. Cada carrera tiene su propia pista.\n\nEl resultado sale de una simulación física por computador (gravedad, choques y rebotes): ningún país tiene ventaja.\n\n¿Qué país falta para el próximo mundial? Déjalo en los comentarios.\nSimulación y sonido hechos en Bolita Lab; en las semifinales suena el Canon de Pachelbel y en la final, la Oda a la alegría de Beethoven (dominio público, arreglos propios). Banderas: Noto Color Emoji (licencia OFL).",
  "hashtags": [
   "#carreradebolitas",
   "#paises",
@@ -141,6 +143,6 @@
  "categoria": "24",
  "contieneSintetico": false,
  "_sintetico": "animación evidente hecha por código, sin personas ni lugares realistas ni voz",
- "_semilla": "elegida entre 12 por el final más apretado (0,17 s), sin mirar quién gana",
- "_porQue": "Torneo 1 (ifYaoZV1jlU) es el mejor largo del canal por vistas (956) y por retención (23 %, 2:27); subió a 98/80/69 vistas por día el 23–25 dic desde sugeridos de mundiales de países. Variación: 12 de los países cambian de grupo o son nuevos (8 no estaban), pistas y semilla nuevas, arranque rápido (1.ª carrera a los 10 s), final con otra música."
+ "_semilla": "elegida entre 16 por el final más apretado (0,01 s), sin mirar quién gana",
+ "_porQue": "Torneo 1 (ifYaoZV1jlU) es el mejor largo del canal por vistas (956) y por retención (23 %, 2:27); subió a 98/80/69 vistas por día el 23–25 dic desde sugeridos de mundiales de países. Variación: 9 países no estaban, otras combinaciones de obstáculos en las 10 carreras y semilla nueva, arranque rápido (1.ª carrera a los 10 s), semis y final con otra música."
 }

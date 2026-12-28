@@ -25,7 +25,7 @@ Lectura (mediana 1.321 de 18 Shorts públicos 10→21-12 con ≥ 48 h; 2× = 2.6
 | vie 2027-01-01 | 18:00 | bola-bucle | «¿Qué vals toca la bolita?» · El Danubio azul (ES) | — | 3,57→4,0 (r2) | en contenido/semana, sube la nube (agregada 27-12) |
 | sáb 2027-01-02 | 12:00 | dobla | Dobla · octógono neón ×2 (EN) | 137 | 4,0 | en contenido/semana, sube la nube |
 | sáb 2027-01-02 | 18:00 | carrera | «¿España, Argentina, México o Perú?» · embudo del largo (ES) | 7 | 4,14 (r2) | se encola solo con el largo verificado |
-| sáb 2027-01-02 | 19:00 | torneo | **Largo** · «MUNDIAL de bolitas 🏆 Carrera de 16 países: ¿gana el tuyo?» · 10:17 | 42 | ver DECISIONES 27-12 | `producir-torneo.yml` |
+| sáb 2027-01-02 | 19:00 | torneo | **Largo** · «MUNDIAL de bolitas 🏆 Carrera de 16 países: ¿gana el tuyo?» · 10:10 | 21 | ver DECISIONES 27-12 | `producir-torneo.yml` |
 | dom 2027-01-03 | 12:00 | rompe | Rompe · espiral arcoíris 6 capas (EN) | 1471 | 3,86→4,0 (r2) | en contenido/semana, sube la nube |
 | dom 2027-01-03 | 18:00 | dobla | Dobla · cuadrado neón ×2 (EN) | 149 | 4,0 | en contenido/semana, sube la nube |
 

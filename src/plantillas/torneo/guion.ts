@@ -41,6 +41,8 @@ export const GuionTorneo = z.object({
   }).optional(),
   /** Interludios cortos (2026-12-27): la 1.ª carrera parte a los ~10 s en vez de 16,5 s (el torneo 1 perdió el 40 % antes del 0:50). */
   rapido: z.boolean().optional(),
+  /** Juego de pistas: `b` cambia qué obstáculos trae cada carrera y su orden (para no repetir el recorrido del torneo 1). */
+  pistas: z.enum(['a', 'b']).optional(),
   /** Lo fija preparar desde el plan. */
   duracionFrames: z.number().int().positive().optional(),
 });

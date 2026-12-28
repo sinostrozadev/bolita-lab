@@ -1,0 +1,33 @@
+{
+ "id": "2027-01-02-torneo-mundial",
+ "canal": "bolita-lab",
+ "promedio": 3.43,
+ "puntajes": {
+  "gancho": 4,
+  "progresion": 4,
+  "variedad_visual": 4,
+  "legibilidad": 3,
+  "final": 3,
+  "titulo_caratula": 3,
+  "distinto_del_torneo_1": 3
+ },
+ "bloqueantes": [
+  "Defecto en el clímax (9:32–9:33): la final se decide por 0,17 s, pero el zoom a la meta deja a Perú tapado por el panel izquierdo (x≈226 de 1920; el panel llega a 400). Solo se ve cruzar a Colombia.",
+  "Texto cortado: en el panel de la carrera 2 de octavos, de ~1:34 a 1:46, se lee 'MARRUECO' con la S recortada junto al ✅."
+ ],
+ "aprobado": false,
+ "motivos": [
+  "Revisado el render del run 52207475812 (commit f812227), no los cambios posteriores sin commit de Torneo.tsx.",
+  "Datos correctos contra el plan: 16 países, grupos A–D, 4 continentes, 4 rondas, 10 carreras, reglas y Oda a la alegría configurada solo en la final. Capítulos 0:00, 3:36, 5:39, 7:32, 8:30 y 9:41, todos de más de 10 s. 10:17.",
+  "Banderas correctas; ni título, descripción, capítulos, carátula ni arranque revelan al ganador. Sin marcas ni torneos reales. Sonido -14,9 LUFS, pico -3,4 dBFS.",
+  "Carátula provisional del render: dice TORNEO (igual que el torneo 1) y la palabra tapa la bandera de Argentina.",
+  "Distinto del torneo 1 solo a medias: 9 países nuevos, otra semilla, arranque más corto y música en la final; pero las 10 carreras usan el mismo orden de obstáculos (SECCIONES_POR_CARRERA fijo), las mismas pantallas y la misma cama genérica en 9 de 10."
+ ],
+ "cambios": [
+  "OBLIGATORIO: Torneo.tsx, Carrera169: encuadre de meta con la rival visible. El cambio sin commit lo resuelve por cálculo (Perú x≈490, Colombia x≈1655); falta commit, render y mirar 9:31–9:34.",
+  "OBLIGATORIO: Torneo.tsx, PanelVivo: bajar la letra de etiquetas de 9 o más caracteres para que quepan con ✅/❌; mirar 1:35–1:46.",
+  "OBLIGATORIO: carátula final sin texto sobre banderas y con MUNDIAL; mirar la nueva antes de subir."
+ ],
+ "revisor": "opus",
+ "fecha": "2026-12-27"
+}

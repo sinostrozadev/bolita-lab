@@ -44,7 +44,7 @@ const LIENZO: Partial<Lienzo> = {
 const colorDe = (i: number) => {
   const g = Math.floor(i / 4), j = i % 4;
   const h = (12 + g * 22.5 + j * 90) % 360;
-  return hslAHex(h, 100, 60);
+  return hslAHex(h, 100, h > 215 && h < 275 ? 72 : 60); // los azules puros no se leen sobre negro
 };
 const hslAHex = (h: number, s: number, l: number) => {
   s /= 100; l /= 100;
@@ -67,6 +67,19 @@ const SECCIONES_POR_CARRERA: TipoSeccion[][] = [
   ['bloques', 'portales', 'molinos', 'trampolines', 'tuneles'],
   ['plataformas', 'bumpers', 'portales', 'tuneles', 'molinos'],
   ['bloques', 'molinos', 'portales', 'bumpers', 'trampolines', 'tuneles', 'plataformas'],
+];
+/** Juego `b` (2026-12-27): mismas piezas, otras combinaciones y otro orden en las 10 carreras. */
+const SECCIONES_B: TipoSeccion[][] = [
+  ['molinos', 'portales', 'bumpers', 'bloques', 'plataformas'],
+  ['tuneles', 'plataformas', 'molinos', 'trampolines', 'bloques'],
+  ['trampolines', 'bumpers', 'tuneles', 'plataformas', 'portales'],
+  ['bumpers', 'bloques', 'portales', 'molinos', 'tuneles'],
+  ['plataformas', 'trampolines', 'bumpers', 'portales', 'molinos'],
+  ['bloques', 'tuneles', 'plataformas', 'bumpers', 'trampolines'],
+  ['portales', 'molinos', 'trampolines', 'tuneles', 'bumpers'],
+  ['molinos', 'bloques', 'plataformas', 'portales', 'trampolines'],
+  ['tuneles', 'trampolines', 'bloques', 'molinos', 'plataformas'],
+  ['trampolines', 'plataformas', 'tuneles', 'bloques', 'bumpers', 'portales', 'molinos'],
 ];
 /** La final es más larga (7 secciones). */
 const LIENZO_FINAL: Partial<Lienzo> = { metaY: 15000, duracion: { min: 44, max: 70, objetivo: 54 } };
@@ -133,7 +146,8 @@ export const prepararTorneo = (g: GuionTorneo, { soloPlan = false } = {}) => {
       extras: true,
       ...(musica ? { musica } : {}),
     } as GuionCarrera;
-    const secciones = SECCIONES_POR_CARRERA[(k - 1) % SECCIONES_POR_CARRERA.length];
+    const juego = g.pistas === 'b' ? SECCIONES_B : SECCIONES_POR_CARRERA;
+    const secciones = juego[(k - 1) % juego.length];
     const lienzo = ronda === 'final' ? { ...LIENZO, ...LIENZO_FINAL } : LIENZO;
     const sim = prepararSimulacion(guionCarrera, { lienzo, pasan, sinWav: true, secciones });
     canales.push(soloPlan ? [] : sintetizarCarrera(sim, null, musica));
@@ -265,12 +279,12 @@ export const prepararTorneo = (g: GuionTorneo, { soloPlan = false } = {}) => {
           pad(t0 + 0.6, dur - 0.6, 0.05);
           for (let b = 0.6; b < dur - 0.3; b += 0.5) ambos((p) => bombo(p, t0 + b, b % 1 < 0.01 ? 0.22 : 0.12));
           // tic por cada bandera que entra (la portada las presenta de a una entre 1,2 y 5,2 s)
-          for (let i = 0; i < 16; i++) tic(t0 + (g.rapido ? 0.3 + i * 0.1 : 1.2 + i * 0.25), 1500 + i * 40);
+          for (let i = 0; i < 16; i++) tic(t0 + (g.rapido ? 0.1 + i * 0.1 : 1.2 + i * 0.25), 1500 + i * 40);
           break;
         }
         case 'ronda': whoosh(t0); impacto(t0 + 0.4, 0.6); pad(t0 + 0.4, dur - 0.4, 0.045); break;
         case 'presenta': pad(t0, dur, 0.04); redoble(t0 + 0.6, dur - 0.9); break;
-        case 'carrera': sumar(canales[s.carrera!], t0, 0.9, dur); break;
+        case 'carrera': sumar(canales[s.carrera!], t0, 0.9, dur); pad(t0 + dur - 2.6, 2.6, 0.035); break; // sin silencio tras la llegada
         case 'resultado': {
           pad(t0, dur, 0.045);
           const c = carreras[s.carrera!];
