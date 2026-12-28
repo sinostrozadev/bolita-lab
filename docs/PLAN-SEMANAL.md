@@ -19,10 +19,10 @@ Lectura (mediana 1.321 de 18 Shorts públicos 10→21-12 con ≥ 48 h; 2× = 2.6
 |---|---|---|---|---|---|---|
 | lun 2026-12-28 | 18:00 | rompe | Rompe · espiral neón 6 capas (EN) | 1409 | 4,1 | en contenido/semana, sube la nube |
 | mar 2026-12-29 | 18:00 | dobla | Dobla · cuadrado fuego ×2 (EN) | 113 | 4,0 | en contenido/semana, sube la nube |
-| mié 2026-12-30 | 18:00 | bola-bucle | «¿Qué canción toca la bolita?» · La primavera (Vivaldi) (ES) | — | 4,0 | en contenido/semana, sube la nube (agregada 27-12) |
+| mié 2026-12-30 | 18:00 | bola-bucle | «¿Qué canción toca la bolita?» · La primavera (Vivaldi) (ES) | — | 4,0 | programado ✓ `30rmNmXgMME` |
 | jue 2026-12-31 | 18:00 | dobla | Dobla · círculo arcoíris ×2, Nochevieja (EN) | 127 | 3,7→4,0 (r2) | en contenido/semana, sube la nube |
-| vie 2027-01-01 | 12:00 | bola-bucle | «¿Qué canción toca la bolita?» · Auld Lang Syne (ES) | — | 4,0 | en contenido/semana, sube la nube (agregada 27-12) |
-| vie 2027-01-01 | 18:00 | bola-bucle | «¿Qué vals toca la bolita?» · El Danubio azul (ES) | — | 3,57→4,0 (r2) | en contenido/semana, sube la nube (agregada 27-12) |
+| vie 2027-01-01 | 12:00 | bola-bucle | «¿Qué canción toca la bolita?» · Auld Lang Syne (ES) | — | 4,0 | programado ✓ `yh3VCE5AH68` |
+| vie 2027-01-01 | 18:00 | bola-bucle | «¿Qué vals toca la bolita?» · El Danubio azul (ES) | — | 3,57→4,0 (r2) | programado ✓ `61cz14e_OEc` |
 | sáb 2027-01-02 | 12:00 | dobla | Dobla · octógono neón ×2 (EN) | 137 | 4,0 | en contenido/semana, sube la nube |
 | sáb 2027-01-02 | 18:00 | carrera | «¿España, Argentina, México o Perú?» · embudo del largo (ES) | 7 | 4,14 (r2) | se encola solo con el largo verificado |
 | sáb 2027-01-02 | 19:00 | torneo | **Largo** · «MUNDIAL de bolitas 🏆 Carrera de 16 países: ¿gana el tuyo?» · 10:10 | 21 | ver DECISIONES 27-12 | `producir-torneo.yml` |
@@ -331,7 +331,8 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
 
 ## Plan (JSON)
 
-```json{
+```json
+{
   "version": 1,
   "canal": "bolita-lab",
   "zona": "America/Santiago",
@@ -1965,49 +1966,49 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
       "fecha": "2026-12-30",
       "hora": "18:00",
       "formato": "short",
-      "plantilla": null,
-      "tema": "VACÍA (candidatas rechazadas en contenido/reserva/)",
+      "plantilla": "bola",
+      "tema": "Bucle ES · La primavera (Vivaldi)",
       "tipo": "evergreen",
       "serie": null,
       "contingencia": null,
-      "estado": "vacia",
-      "guion": null,
-      "videoId": null,
+      "estado": "programado",
+      "guion": "contenido/semana/2026-12-30-1800-bola-bucle-primavera.json",
+      "videoId": "30rmNmXgMME",
       "referente": null,
-      "porQue": "ranura vacía antes que pieza mala",
-      "bloqueo": "revisor"
+      "porQue": "ranura vacía rellenada el 27-12; melodía verificada contra MIDI; publishAt verificado por API",
+      "bloqueo": null
     },
     {
       "fecha": "2027-01-01",
       "hora": "12:00",
       "formato": "short",
-      "plantilla": null,
-      "tema": "VACÍA (candidatas rechazadas en contenido/reserva/)",
+      "plantilla": "bola",
+      "tema": "Bucle ES · Auld Lang Syne",
       "tipo": "evergreen",
       "serie": null,
       "contingencia": null,
-      "estado": "vacia",
-      "guion": null,
-      "videoId": null,
+      "estado": "programado",
+      "guion": "contenido/semana/2027-01-01-1200-bola-bucle-auld-lang-syne.json",
+      "videoId": "yh3VCE5AH68",
       "referente": null,
-      "porQue": "ranura vacía antes que pieza mala",
-      "bloqueo": "revisor"
+      "porQue": "ranura vacía rellenada el 27-12; melodía verificada contra MIDI; publishAt verificado por API",
+      "bloqueo": null
     },
     {
       "fecha": "2027-01-01",
       "hora": "18:00",
       "formato": "short",
-      "plantilla": null,
-      "tema": "VACÍA (candidatas rechazadas en contenido/reserva/)",
+      "plantilla": "bola",
+      "tema": "Bucle ES · El Danubio azul (Strauss)",
       "tipo": "evergreen",
       "serie": null,
       "contingencia": null,
-      "estado": "vacia",
-      "guion": null,
-      "videoId": null,
+      "estado": "programado",
+      "guion": "contenido/semana/2027-01-01-1800-bola-bucle-danubio-azul.json",
+      "videoId": "61cz14e_OEc",
       "referente": null,
-      "porQue": "ranura vacía antes que pieza mala",
-      "bloqueo": "revisor"
+      "porQue": "ranura vacía rellenada el 27-12; melodía verificada contra MIDI; publishAt verificado por API",
+      "bloqueo": null
     },
     {
       "fecha": "2027-01-02",
