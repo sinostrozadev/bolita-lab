@@ -1,0 +1,24 @@
+{
+  "clave": "2026-12-30-1800-bola-bucle-primavera",
+  "videoId": "30rmNmXgMME",
+  "titulo": "¿Qué canción toca la bolita? 🎵 · la oíste en mil esperas",
+  "publishAt": "2026-12-30T21:00:00.000Z",
+  "canal": "UCi1_1_ItZCLY4axLshZcuZQ",
+  "subidoEn": "2026-12-28T02:03:25.518Z",
+  "run": "https://github.com/sinostrozadev/bolita-lab/actions/runs/52206023538",
+  "subidoAqui": true,
+  "comentario": null,
+  "hoja": "salida/revisiones/hojas/2026-12-27-bola-bucle-primavera.jpg",
+  "verificado": {
+    "videoId": "30rmNmXgMME",
+    "titulo": "¿Qué canción toca la bolita? 🎵 · la oíste en mil esperas",
+    "privacyStatus": "private",
+    "publishAt": "2026-12-30T21:00:00Z",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "processingStatus": "succeeded",
+    "duracion": "PT20S",
+    "regionRestriction": null,
+    "verificadoEn": "2026-12-28T02:03:25.518Z"
+  }
+}
