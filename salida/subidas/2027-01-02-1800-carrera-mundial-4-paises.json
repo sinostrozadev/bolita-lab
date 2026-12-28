@@ -1,0 +1,24 @@
+{
+  "clave": "2027-01-02-1800-carrera-mundial-4-paises",
+  "videoId": "1s9wfwSji9c",
+  "titulo": "¿España, Argentina, México o Perú? Elige tu bolita ya 🏁",
+  "publishAt": "2027-01-02T21:00:00.000Z",
+  "canal": "UCi1_1_ItZCLY4axLshZcuZQ",
+  "subidoEn": "2026-12-28T03:34:44.517Z",
+  "run": "https://github.com/sinostrozadev/bolita-lab/actions/runs/52217434362",
+  "subidoAqui": true,
+  "comentario": null,
+  "hoja": "salida/revisiones/hojas/2026-12-28-carrera-mundial-4-paises.jpg",
+  "verificado": {
+    "videoId": "1s9wfwSji9c",
+    "titulo": "¿España, Argentina, México o Perú? Elige tu bolita ya 🏁",
+    "privacyStatus": "private",
+    "publishAt": "2027-01-02T21:00:00Z",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "processingStatus": "succeeded",
+    "duracion": "PT22S",
+    "regionRestriction": null,
+    "verificadoEn": "2026-12-28T03:34:44.516Z"
+  }
+}
