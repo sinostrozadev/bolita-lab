@@ -1,0 +1,38 @@
+{
+  "id": "2027-01-09-rompe-fuego-7",
+  "canal": "bolita-lab",
+  "promedio": 3.86,
+  "puntajes": {
+    "gancho": 4,
+    "claridad": 4,
+    "creatividad_movimiento": 3,
+    "no_amontonado": 4,
+    "sorpresa_giro": 4,
+    "valor_comentario": 5,
+    "parecido_referente": 3
+  },
+  "bloqueantes": {
+    "B1": false,
+    "B2": false,
+    "B3": false,
+    "B4": false,
+    "B5": false,
+    "B6": false,
+    "B7": false,
+    "B8": false,
+    "B9": false
+  },
+  "aprobado": false,
+  "motivos": [
+    "Promedio 3,86 < 4,0. Sin bloqueantes: título 58 car., semilla 1631 nueva, sim 19,7 s (escape f1156), sin marcas/caras.",
+    "Muy cercano a lo ya publicado: ladrillos+fuego (2026-12-19-rompe-lava, reserva rompe-fuego-6) y el mismo título-molde 'guess the second' de 2026-12-26-rompe-hielo-6b / espiral-neon-6. Lo único visible nuevo es la paleta fuego con 7 capas y vidas irregulares; el movimiento no aporta figura distinta."
+  ],
+  "cambios": [
+    "Diferenciar visiblemente: forma o capa distinta (p.ej. otra forma con fuego, o giro/vidas que cambien el ritmo de rotura de forma perceptible) en vez de ladrillos+fuego otra vez",
+    "Variar el molde del título (no repetir 'guess the second it … escapes' de hielo-6b/neon-6), p.ej. pedir un rango '¿antes o después de 15 s?'",
+    "Considerar subir un 5.º criterio: insinuar el estado final en el frame 0 (cold open) para el gancho"
+  ],
+  "revisor": "sonnet",
+  "fecha": "2026-12-31",
+  "estado_santiago": "pendiente"
+}

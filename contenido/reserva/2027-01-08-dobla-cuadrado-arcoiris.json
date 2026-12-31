@@ -1,0 +1,30 @@
+{
+  "plantilla": "dobla",
+  "id": "2027-01-08-dobla-cuadrado-arcoiris",
+  "titulo": "Rainbow square doubles every bounce: guess the second it bursts 🌈⏱️",
+  "descripcion": "One ball. Every time a ball hits the wall, it splits in two. 1 → 2 → 4 → 8 → … How long until the container is full? Real physics, no editing tricks. Guess the second it bursts in the comments! Comment your guess before the end!",
+  "hashtags": [
+    "#satisfying",
+    "#simulation",
+    "#asmr",
+    "#bouncingball",
+    "#shorts"
+  ],
+  "localizaciones": {
+    "es": {
+      "titulo": "El cuadrado arcoíris se duplica: ¿en qué segundo revienta? 🌈⏱️",
+      "descripcion": "Una bola. Cada vez que una bola choca con la pared, se parte en dos. 1 → 2 → 4 → 8 → … ¿Cuánto falta para que se llene? Física real, sin trucos. ¡Adivina en comentarios el segundo en que revienta! ¡Comenta tu apuesta antes del final!"
+    }
+  },
+  "props": {
+    "id": "2027-01-08-dobla-cuadrado-arcoiris",
+    "gancho": "Every bounce = ×2",
+    "forma": "cuadrado",
+    "paleta": "arcoiris",
+    "regla": "x2",
+    "radio": 64,
+    "achique": 0.86,
+    "tonica": 60,
+    "semilla": 173
+  }
+}

@@ -1,0 +1,5 @@
+{"id":"2027-01-07-dobla-hexagono-hielo","promedio":3.57,
+"puntajes":{"gancho":4,"claridad":4,"creatividad_movimiento":2,"no_amontonado":4,"sorpresa_giro":3,"valor_comentario":4,"parecido_referente":4},
+"bloqueantes":{"B1":false,"B3":false,"B4":false,"B5":false,"B6":false,"B8":false,"B9":true},
+"aprobado":false,
+"cambios":["B9/novedad: hexagono+hielo ya se publicó el 2026-12-15 (semilla 5); solo cambia la semilla (163), nada visible distinto. Cambiar forma o paleta a una combinación no usada (p.ej. octogono/cuadrado/circulo con arcoiris que falte, o hexagono+paleta nueva) o usar regla x3.","Si se mantiene forma+paleta, variar de forma visible (regla x3, radio/achique distintos) y re-medir preparar+ritmo-viral.","Título y esquema zod OK (≤70, distinto); mantener título nuevo con la combinación nueva."]}

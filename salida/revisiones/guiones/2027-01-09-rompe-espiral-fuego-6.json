@@ -1,0 +1,8 @@
+{"id":"2027-01-09-rompe-espiral-fuego-6","promedio":3.43,
+"puntajes":{"gancho":3,"claridad":4,"creatividad_movimiento":3,"no_amontonado":4,"sorpresa_giro":3,"valor_comentario":4,"parecido_referente":3},
+"bloqueantes":{"B1":false,"B2":false,"B3":false,"B4":false,"B5":false,"B6":false,"B7":false,"B8":false,"B9":true},
+"aprobado":false,
+"cambios":["B9: forma+paleta+capas (espiral/fuego/6) idénticas a la ya publicada 2026-12-08-rompe-espiral (fuego, 6 capas) y a la reserva 2026-12-25-rompe-espiral-lava; además vidas/danos/velocidades/ladrillos/giro son copia exacta de la publicada 2026-12-28-rompe-espiral-neon-6 (solo cambia paleta y semilla) y es la 3.ª espiral de 6 capas en 2 semanas; no hay nada visible nuevo salvo el color",
+"Cambiar algo visible de verdad: p. ej. forma 'anillos' con paleta fuego (nunca publicada), o espiral con 5 o 7 capas y otra curva de vidas/giro; no repetir la curva 2-9-27-81-243-729",
+"Título cumple lo que promete (≤70, distinto), pero 'does it break free?' repite el patrón 'escape the spiral'; variar el gancho (p. ej. cuenta de vidas o la apuesta de segundo) para subir gancho y sorpresa",
+"Si se mantiene, aclarar en el texto/descripción qué se adivina (el segundo de salida) también en el título para mejorar valor de comentario"]}

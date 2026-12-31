@@ -1,0 +1,6 @@
+{"id":"2027-01-04-rompe-fuego-6","promedio":3.71,
+"puntajes":{"gancho":4,"claridad":4,"creatividad_movimiento":3,"no_amontonado":4,"sorpresa_giro":3,"valor_comentario":4,"parecido_referente":4},
+"bloqueantes":{"B1":false,"B2":false,"B3":false,"B4":false,"B5":false,"B6":false,"B7":false,"B8":false,"B9":false},
+"aprobado":false,
+"motivos":["Ronda 2: título 6 muros de fuego/guess the second ≤70, cumple lo que promete (texto y descripción piden adivinar el segundo), semilla 1611 nueva, sim 18,6 s, B8 ok.","Mejoras reales (vidas no geométricas, ladrillos 3-8 por capa, giro 0.8) pero la combinación ladrillos+fuego+6 capas sigue siendo la del guion rechazado en reserva y de 2026-12-19-rompe-lava; el título es la misma fórmula que 2026-12-26-rompe-hielo-6b cambiando hielo por fuego. Lo visible distinto es solo la curva de números y la densidad de ladrillos: creatividad 3 y giro 3 (final de escape sin vuelco propio).","Promedio 3,71 < 4,0."],
+"cambios":["Cambiar forma o paleta a una combinación no usada (p. ej. ladrillos con brasa/selva, o círculo/hexágono con capas) en vez de ladrillos+fuego","Dar un vuelco en los últimos 3-6 s con la curva de vidas (p. ej. capa externa muy dura o penúltima casi vacía) para que el escape no sea previsible","Variar la fórmula del título respecto a hielo-6b (otro gancho que no sea 'N capas: adivina el segundo')"]}

@@ -1,0 +1,60 @@
+{
+  "plantilla": "rompe",
+  "id": "2027-01-09-rompe-espiral-fuego-6",
+  "titulo": "A fire spiral traps the ball… does it break free? 🔥🌀",
+  "descripcion": "A ball trapped inside layers of bricks. Every hit takes life off a brick. Guess the second it breaks out in the comments!",
+  "hashtags": [
+    "#satisfying",
+    "#simulation",
+    "#asmr",
+    "#bouncingball",
+    "#shorts"
+  ],
+  "localizaciones": {
+    "es": {
+      "titulo": "Una espiral de fuego atrapa la bola… ¿se libera? 🔥🌀",
+      "descripcion": "Una bola atrapada entre capas de ladrillos. Cada golpe le quita vida a un ladrillo. ¡Adivina en comentarios el segundo en que sale!"
+    }
+  },
+  "props": {
+    "id": "2027-01-09-rompe-espiral-fuego-6",
+    "texto": "Spiral of fire: escape?",
+    "forma": "espiral",
+    "paleta": "fuego",
+    "capas": 6,
+    "vidas": [
+      2,
+      9,
+      27,
+      81,
+      243,
+      729
+    ],
+    "danos": [
+      1,
+      3,
+      9,
+      27,
+      81,
+      243
+    ],
+    "velocidades": [
+      1200,
+      1550,
+      1950,
+      2450,
+      3050,
+      3700
+    ],
+    "giro": 0.5,
+    "semilla": 1551,
+    "ladrillos": [
+      4,
+      5,
+      5,
+      6,
+      7,
+      7
+    ]
+  }
+}

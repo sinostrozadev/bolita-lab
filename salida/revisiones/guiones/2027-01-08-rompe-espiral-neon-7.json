@@ -1,0 +1,7 @@
+{"id":"2027-01-08-rompe-espiral-neon-7","canal":"bolita-lab","promedio":3.71,
+"puntajes":{"gancho":4,"claridad":4,"creatividad_movimiento":3,"no_amontonado":4,"sorpresa_giro":3,"valor_comentario":4,"parecido_referente":4},
+"bloqueantes":{"B1":false,"B3":false,"B4":false,"B5":false,"B6":false,"B8":false,"B9":false},
+"aprobado":false,
+"motivos":["Casi calco de 2026-12-28-rompe-espiral-neon-6 (misma forma, paleta y título 'N neon layers in a spiral: guess/which second…'); lo único visible distinto es 7 capas en vez de 6 y las vidas (2,4,16,32,128,300,800 vs 2,9,27,81,243,729).","Mismo gancho 'adivina el segundo' ya usado en hielo-6b y neon-6: fórmula repetida, sorpresa y creatividad flojas (3).","Título 62 car., semilla 1621 nueva, 21,6 s, sin marcas/caras, no infantil: OK."],
+"cambios":["Cambiar paleta o forma frente a espiral-neon-6 (p. ej. espiral fuego/lava 7 o neón con otra forma), o diferir esta pieza varias semanas","Variar el título/gancho (no repetir 'guess the second' una tercera vez; p. ej. apuesta por la capa donde se atasca)","Usar vidas con un cuello de botella visible en la capa 5–6 para dar vuelco en los últimos segundos"],
+"revisor":"sonnet","fecha":"2026-12-31","estado_santiago":"pendiente"}

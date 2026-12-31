@@ -1,0 +1,7 @@
+{"id":"2027-01-10-rompe-arcoiris-6","canal":"bolita-lab","promedio":3.43,
+"puntajes":{"gancho":3,"claridad":4,"creatividad_movimiento":3,"no_amontonado":4,"sorpresa_giro":3,"valor_comentario":4,"parecido_referente":3},
+"bloqueantes":{"B1":false,"B2":false,"B3":true,"B4":false,"B5":false,"B6":false,"B7":false,"B8":false,"B9":true},
+"aprobado":false,
+"motivos":["B3: el titulo 'who breaks first?' plantea ladrillos vs bola, pero lo que ocurre es si la bola sale; no promete ni nombra la adivinanza del segundo que si trae la descripcion","B9: ladrillos+arcoiris ya publicado 3 veces (2026-12-01-rompe-v2, 2026-12-13-rompe-7-capas, 2026-12-25-rompe-arcoiris-7) y espiral+arcoiris el 01-03; solo cambian semilla y 6 capas vs 7, casi nada visible distinto; vidas/ladrillos casi iguales a 12-25"],
+"cambios":["Cambiar forma o paleta a una combinacion no usada (p.ej. anillos+arcoiris, anillos+neon, o espiral+fuego) para que se vea distinto","Titulo fiel: 'Guess the second the ball breaks out of 6 rainbow rings' (<=70), alineado con el texto del frame 0","Texto de gancho con intriga/apuesta ('Guess the escape second') en vez de 'will it escape?' generico","Variar vidas/danos/velocidades respecto al 12-25 (no repetir la progresion x3)"],
+"revisor":"sonnet","fecha":"2026-12-31","estado_santiago":"pendiente"}

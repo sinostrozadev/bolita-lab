@@ -1,0 +1,64 @@
+{
+  "plantilla": "rompe",
+  "id": "2027-01-08-rompe-espiral-neon-7",
+  "titulo": "7 neon layers in a spiral: guess the second it breaks out ⚡⏱️",
+  "descripcion": "A ball trapped inside layers of bricks. Every hit takes life off a brick. Guess the second it breaks out in the comments!",
+  "hashtags": [
+    "#satisfying",
+    "#simulation",
+    "#asmr",
+    "#bouncingball",
+    "#shorts"
+  ],
+  "localizaciones": {
+    "es": {
+      "titulo": "7 capas de neón en espiral: adivina el segundo en que sale ⚡⏱️",
+      "descripcion": "Una bola atrapada entre capas de ladrillos. Cada golpe le quita vida a un ladrillo. ¡Adivina en comentarios el segundo en que sale!"
+    }
+  },
+  "props": {
+    "id": "2027-01-08-rompe-espiral-neon-7",
+    "texto": "Guess the escape second",
+    "forma": "espiral",
+    "paleta": "neon",
+    "capas": 7,
+    "vidas": [
+      2,
+      4,
+      16,
+      32,
+      128,
+      300,
+      800
+    ],
+    "danos": [
+      1,
+      2,
+      6,
+      12,
+      50,
+      120,
+      300
+    ],
+    "velocidades": [
+      1250,
+      1550,
+      1900,
+      2300,
+      2750,
+      3250,
+      3800
+    ],
+    "giro": 0.9,
+    "semilla": 1621,
+    "ladrillos": [
+      4,
+      4,
+      5,
+      6,
+      6,
+      7,
+      9
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "plantilla": "rompe",
+  "id": "2027-01-06-rompe-espiral-hielo-7",
+  "titulo": "7 ice layers in a spiral: which second does it escape? 🧊⏱️",
+  "descripcion": "A ball trapped inside layers of bricks. Every hit takes life off a brick. Guess the second it breaks out in the comments!",
+  "hashtags": [
+    "#satisfying",
+    "#simulation",
+    "#asmr",
+    "#bouncingball",
+    "#shorts"
+  ],
+  "localizaciones": {
+    "es": {
+      "titulo": "7 capas de hielo en espiral: ¿en qué segundo escapa? 🧊⏱️",
+      "descripcion": "Una bola atrapada entre capas de ladrillos. Cada golpe le quita vida a un ladrillo. ¡Adivina en comentarios el segundo en que sale!"
+    }
+  },
+  "props": {
+    "id": "2027-01-06-rompe-espiral-hielo-7",
+    "texto": "Guess the escape second",
+    "forma": "espiral",
+    "paleta": "hielo",
+    "capas": 7,
+    "vidas": [
+      1,
+      2,
+      10,
+      40,
+      60,
+      500,
+      900
+    ],
+    "danos": [
+      1,
+      1,
+      4,
+      15,
+      30,
+      150,
+      300
+    ],
+    "velocidades": [
+      1250,
+      1550,
+      1900,
+      2300,
+      2750,
+      3250,
+      3800
+    ],
+    "giro": 0.7,
+    "semilla": 1601,
+    "ladrillos": [
+      3,
+      3,
+      5,
+      6,
+      6,
+      8,
+      8
+    ]
+  }
+}

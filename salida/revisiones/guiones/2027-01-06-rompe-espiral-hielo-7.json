@@ -1,0 +1,5 @@
+{"id":"2027-01-06-rompe-espiral-hielo-7","canal":"bolita-lab","aprobado":true,"bloqueantes":{"B1":false,"B2":false,"B3":false,"B4":false,"B5":false,"B6":false,"B7":false,"B8":false,"B9":false},
+"puntajes":{"gancho":4,"claridad":4,"creatividad_movimiento":3,"no_amontonado":4,"sorpresa_giro":4,"valor_comentario":5,"parecido_referente":4},
+"promedio":4.0,"motivos":["Título 56 car., distinto; adivinar el segundo (escape a los ~20,2 s) pide comentario concreto","Semilla 1601 nueva; curva de vidas, giro 0.7 y ladrillos 3-8 distintos de espiral-hielo previos","Aprobada en el umbral: forma+paleta (espiral hielo) ya usadas 3 veces y fórmula del título repite la de espiral-neon-6; creatividad 3"],
+"cambios":["Opcional: en próximas piezas evitar repetir espiral+hielo y la fórmula 'which second' tan seguido"],
+"revisor":"sonnet","fecha":"2026-12-31","ronda":2,"estado_santiago":"pendiente"}

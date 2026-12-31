@@ -11,6 +11,26 @@
 > **Manda el bloque JSON del final** (lo leen `estado.mts` y el panel de Santiago); la tabla es su vista legible.
 > Meta de calidad contra la que se mide cada ranura: `docs/META-REFERENTE.md`.
 
+## 🔒 Semana lun 2027-01-04 → dom 2027-01-10 · ritual en la nube jue 2026-12-31
+
+Lectura (mediana 1.078 de 19 Shorts públicos 17→28-12 con ≥ 48 h; 2× = 2.156): ninguno pasa 2× (rompe/dobla en 1.0–1.5 k; paredes 224–329). Sin cambios de reparto: rompe hielo/dobla ×2 siguen fijos; sin bucles ni largo. Nota: `3VXKXbT8RwY` (dobla cuadrado fuego, 29-12 18:00) marcaba 3 vistas a las 48 h exactas (aún sin lectura fiable). **2 de 10 ranuras**: casi todo lo nuevo repetía forma+paleta ya publicadas (B9) y se rechazó.
+
+| Día | Hora | Formato | Pieza | semilla | Revisor | Estado |
+|---|---|---|---|---|---|---|
+| lun 2027-01-04 | 18:00 | — | vacía (rompe fuego 6 rechazado 3,43→3,71) | — | — | vacía |
+| mar 2027-01-05 | 18:00 | dobla | Dobla · octógono arcoíris ×2 (EN) | 167 | 4,0 | en contenido/semana, sube la nube |
+| mié 2027-01-06 | 18:00 | rompe | Rompe · espiral hielo 7 capas «which second does it escape?» (EN) | 1601 | 3,57→4,0 (r2) | en contenido/semana, sube la nube |
+| jue 2027-01-07 | 18:00 | — | vacía (dobla hexágono hielo rechazado: clon del 15-12) | — | — | vacía |
+| vie 2027-01-08 | 12:00 | — | vacía | — | — | vacía |
+| vie 2027-01-08 | 18:00 | — | vacía (rompe neón 7 y espiral neón 7 rechazados; dobla cuadrado arcoíris 3,86 en r3, sin bloqueantes) | — | — | vacía |
+| sáb 2027-01-09 | 12:00 | — | vacía | — | — | vacía |
+| sáb 2027-01-09 | 18:00 | — | vacía (hexágono fuego, espiral fuego 6 y fuego 7 rechazados) | — | — | vacía |
+| dom 2027-01-10 | 12:00 | — | vacía | — | — | vacía |
+| dom 2027-01-10 | 18:00 | — | vacía (rompe arcoíris 6 rechazado) | — | — | vacía |
+
+**Plan B fechado:** no hay reserva aprobada. La única candidata casi aprobada es `contenido/reserva/2027-01-08-dobla-cuadrado-arcoiris.json` (3,86; solo falla el promedio por creatividad/giro 3): si Santiago la acepta, fecha alternativa vie 08-01 18:00 (`2027-01-08-1800-dobla-cuadrado-arcoiris.json`). El resto de la reserva NO se usa sin nueva revisión.
+**Riesgo:** semana casi vacía (2/10). Con la receta fija (velocidades/radio/achique prohibidos) las combinaciones forma+paleta de dobla están agotadas (solo quedaba cuadrado arcoíris) y rompe repite curvas; hace falta un formato/mecánica nueva o relajar B9 para llenar ranuras. Formatos: dobla 1, rompe 1 (50/50).
+
 ## 🔒 Semana lun 2026-12-28 → dom 2027-01-03 · ritual en la nube jue 2026-12-24
 
 Lectura (mediana 1.321 de 18 Shorts públicos 10→21-12 con ≥ 48 h; 2× = 2.642): ninguno pasa 2× (los ganadores LmJr4vGanDw 3.962 y Nv4cWb0UlhI siguen siendo de antes); las repeticiones de hielo y dobla ×2 están en la mediana (1.0–1.5 k) → siguen como formatos fijos con variación visible (forma/paleta); sin bucles, sin largo. 6 de 10 ranuras.
@@ -336,16 +356,16 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
   "version": 1,
   "canal": "bolita-lab",
   "zona": "America/Santiago",
-  "actualizado": "2026-12-24T21:30:00Z",
+  "actualizado": "2026-12-31T21:30:00Z",
   "semanas": [
-    {
-      "inicio": "2026-12-21",
-      "fin": "2026-12-27",
-      "rol": "en-curso"
-    },
     {
       "inicio": "2026-12-28",
       "fin": "2027-01-03",
+      "rol": "en-curso"
+    },
+    {
+      "inicio": "2027-01-04",
+      "fin": "2027-01-10",
       "rol": "siguiente"
     }
   ],
@@ -2040,6 +2060,38 @@ Las compilaciones quedan descartadas. Producción: `contenido/largos/<id>.json` 
       "videoId": "isKKZw8fsxQ",
       "referente": null,
       "porQue": "segundo torneo: el primero es el largo con más vistas del canal",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2027-01-05",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "dobla",
+      "tema": "Dobla · octógono arcoíris ×2 (EN)",
+      "tipo": "evergreen",
+      "serie": null,
+      "contingencia": null,
+      "estado": "en-semana",
+      "guion": "contenido/semana/2027-01-05-1800-dobla-octogono-arcoiris.json",
+      "videoId": null,
+      "referente": null,
+      "porQue": "ritual 31-12; revisor 4,0; sube la nube",
+      "bloqueo": null
+    },
+    {
+      "fecha": "2027-01-06",
+      "hora": "18:00",
+      "formato": "short",
+      "plantilla": "rompe",
+      "tema": "Rompe · espiral hielo 7 capas (EN)",
+      "tipo": "evergreen",
+      "serie": null,
+      "contingencia": null,
+      "estado": "en-semana",
+      "guion": "contenido/semana/2027-01-06-1800-rompe-espiral-hielo-7.json",
+      "videoId": null,
+      "referente": null,
+      "porQue": "ritual 31-12; revisor 4,0 (r2); sube la nube",
       "bloqueo": null
     }
   ]

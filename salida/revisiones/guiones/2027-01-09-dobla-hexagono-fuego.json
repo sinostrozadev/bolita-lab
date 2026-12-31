@@ -1,0 +1,5 @@
+{"id":"2027-01-09-dobla-hexagono-fuego","promedio":3.43,
+"puntajes":{"gancho":4,"claridad":4,"creatividad_movimiento":2,"no_amontonado":4,"sorpresa_giro":3,"valor_comentario":4,"parecido_referente":3},
+"bloqueantes":{"B1":false,"B2":false,"B3":false,"B4":false,"B5":false,"B6":false,"B7":false,"B8":false,"B9":true},
+"aprobado":false,
+"cambios":["B9: hexágono+fuego ya publicado (2026-12-10-dobla-hexagono, semilla 8) con los mismos radio 64, achique 0.86, regla x2 y gancho; solo cambian semilla y tónica, no es visible. También hay un hexágono-fuego rechazado en reserva (2027-01-01).","Cambiar forma+paleta a una combinación no publicada (p. ej. octógono+arcoíris, cuadrado+arcoíris o círculo+hielo ya usado: elegir una libre) o regla x3 con otra forma; variar radio/achique de forma notable.","Título/descripción OK (≤70, distinto, 'adivina el segundo' pide comentar); zod válido. Si se mantiene la promesa 'adivina el segundo', conservarla."]}
